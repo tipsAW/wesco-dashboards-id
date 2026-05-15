@@ -12,3 +12,5 @@ Sitio estatico para publicar el dashboard y analisis formal de WESCO I+D.
 Codigo de ingreso: `MIA381`.
 
 Los datos se leen desde Firebase Firestore.
+
+Actualizacion de despliegue: acceso privado del dashboard con codigo.
