@@ -53,12 +53,13 @@ body.authLocked #filtersPage,body.authLocked .pageWrap{display:none!important}
 .managerMark{display:flex;align-items:center;gap:11px;font-weight:900;color:var(--blue-dark);font-size:15px;text-transform:uppercase}.managerMark:before{content:"";width:34px;height:18px;border-radius:4px;background:var(--yellow);display:inline-block}
 .managerTitle h2{margin:4px 0 0;color:var(--blue-dark);font-size:23px;line-height:1.05}.managerTitle p{margin:5px 0 0;color:var(--muted);font-size:11.2px;line-height:1.32;max-width:560px}
 .managerMeta{text-align:right;color:var(--muted);font-size:11.5px;line-height:1.4;min-width:300px}
-.managerKpis{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.managerKpi{border:1px solid var(--line);border-radius:14px;background:#fff;padding:9px 10px;min-height:76px}.managerKpi span{display:block;color:var(--muted);font-size:9.4px;font-weight:900;text-transform:uppercase;line-height:1.18}.managerKpi b{display:block;color:var(--blue-dark);font-size:18px;line-height:1.05;margin-top:6px}.managerKpi small{display:block;color:var(--muted);font-size:9.6px;line-height:1.18;margin-top:4px}
+.managerKpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.managerKpi{border:1px solid var(--line);border-radius:14px;background:#fff;padding:9px 10px;min-height:76px}.managerKpi span{display:block;color:var(--muted);font-size:9.4px;font-weight:900;text-transform:uppercase;line-height:1.18}.managerKpi b{display:block;color:var(--blue-dark);font-size:18px;line-height:1.05;margin-top:6px}.managerKpi small{display:block;color:var(--muted);font-size:9.6px;line-height:1.18;margin-top:4px}
 .managerGrid{display:grid;grid-template-columns:1.08fr .92fr;gap:9px;min-height:0}.managerCard{border:1px solid var(--line);border-radius:15px;background:#fff;padding:9px;display:flex;flex-direction:column;min-height:0}.managerCard h3{margin:0;color:var(--blue-dark);font-size:14.2px}.managerCard p{margin:3px 0 6px;color:var(--muted);font-size:9.8px;line-height:1.18}.managerChart{flex:1;min-height:0;border-radius:12px;background:#fbfcff;overflow:hidden}.managerChart svg{width:100%;height:100%;display:block}
 .managerTableWrap{flex:1;overflow:hidden;border:1px solid #e4eaf5;border-radius:12px}.managerTableWrap table{font-size:10.5px}.managerTableWrap th,.managerTableWrap td{padding:5.7px 7px}.managerTableWrap th{font-size:9.4px}.riskHigh{color:var(--red);font-weight:900}.riskOk{color:var(--green);font-weight:900}.managerFooter{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:10px}.managerFooter strong{color:var(--blue-dark)}
+#improvementSheet{width:1123px;height:794px;border-radius:18px;page:dashPage}.improveInner{height:100%;padding:15px;display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;gap:9px}.compareControls{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;border:1px solid var(--line);border-radius:14px;background:#fbfcff;padding:10px}.miniFields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.miniFields label{display:block;color:var(--muted);font-size:9px;font-weight:900;text-transform:uppercase;margin-bottom:4px}.miniFields input{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff}.quickBtns{display:flex;gap:7px;flex-wrap:wrap}.quickBtns .btn{padding:8px 10px;border-radius:10px;font-size:11px}.compareKpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.compareKpi{border:1px solid var(--line);border-radius:14px;background:#fff;padding:9px 10px;min-height:78px}.compareKpi span{display:block;color:var(--muted);font-size:9px;font-weight:900;text-transform:uppercase}.compareKpi b{display:block;color:var(--blue-dark);font-size:17px;line-height:1.05;margin-top:6px}.compareKpi small{display:block;color:var(--muted);font-size:9.5px;line-height:1.18;margin-top:4px}.deltaGood{color:var(--green)!important}.deltaBad{color:var(--red)!important}.compareGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;min-height:0}.compareCard{border:1px solid var(--line);border-radius:15px;background:#fff;padding:9px;display:flex;flex-direction:column;min-height:0}.compareCard h3{margin:0;color:var(--blue-dark);font-size:14.2px}.compareCard p{margin:3px 0 6px;color:var(--muted);font-size:9.8px}.compareChart{flex:1;min-height:0;border-radius:12px;background:#fbfcff;overflow:hidden}.compareChart svg{width:100%;height:100%;display:block}.compareSummary{display:grid;grid-template-columns:1fr 1fr;gap:9px}.summaryBox{border:1px solid var(--line);border-radius:12px;background:#fafcff;padding:9px;font-size:10.4px;line-height:1.28}.summaryBox b{color:var(--blue-dark)}
 #emptyState{display:none;align-items:center;justify-content:center;text-align:center;font-weight:800;color:var(--muted);border:1px dashed var(--line);border-radius:12px;background:#fbfcff;height:100%}
 @page dashPage{size:A4 landscape;margin:8mm} @page analysisPage{size:A4 portrait;margin:8mm}
-@media print{body{background:#fff!important} #authPage,#filtersPage,.topbar{display:none!important} .pageWrap{padding:0!important;display:block!important} .sheet{box-shadow:none!important;border:none!important;border-radius:0!important} body.printDash #analysisWrap,body.printDash #managerWrap{display:none!important} body.printManager #dashboardWrap,body.printManager #analysisWrap{display:none!important} body.printAnalysis #dashboardWrap,body.printAnalysis #managerWrap{display:none!important} }
+@media print{body{background:#fff!important} #authPage,#filtersPage,.topbar{display:none!important} .pageWrap{padding:0!important;display:block!important} .sheet{box-shadow:none!important;border:none!important;border-radius:0!important} body.printDash #analysisWrap,body.printDash #managerWrap,body.printDash #improvementWrap{display:none!important} body.printManager #dashboardWrap,body.printManager #analysisWrap,body.printManager #improvementWrap{display:none!important} body.printAnalysis #dashboardWrap,body.printAnalysis #managerWrap,body.printAnalysis #improvementWrap{display:none!important} body.printImprove #dashboardWrap,body.printImprove #managerWrap,body.printImprove #analysisWrap{display:none!important} }
 </style>
 </head>
 <body class="authLocked">
@@ -101,8 +102,9 @@ body.authLocked #filtersPage,body.authLocked .pageWrap{display:none!important}
       <div class="actionGroup">
         <span class="pill">Datos desde Firebase</span>
         <span class="pill" id="sourceStatus">Conectando base...</span>
-        <button class="btn secondary" id="openDash">Dashboard jefe</button>
+        <button class="btn secondary" id="openDash">Dashboard area</button>
         <button class="btn primary" id="openManager">Dashboard Gerencial</button>
+        <button class="btn secondary" id="openImprove">Mejora Continua</button>
       </div>
     </div>
   </div>
@@ -114,6 +116,7 @@ body.authLocked #filtersPage,body.authLocked .pageWrap{display:none!important}
     <div class="actions">
       <button class="btn secondary" id="backFilters1">Filtros</button>
       <button class="btn secondary" id="openManagerFromDash">Dashboard Gerencial</button>
+      <button class="btn secondary" id="openImproveFromDash">Mejora Continua</button>
       <button class="btn secondary" id="openAnalysis">Informe</button>
       <button class="btn yellow" id="saveDashPng">Imagen</button>
       <button class="btn primary" id="saveDashPdf">PDF</button>
@@ -198,7 +201,8 @@ body.authLocked #filtersPage,body.authLocked .pageWrap{display:none!important}
     <strong>Dashboard Gerencial</strong>
     <div class="actions">
       <button class="btn secondary" id="backFiltersM">Filtros</button>
-      <button class="btn secondary" id="openDashFromManager">Dashboard jefe</button>
+      <button class="btn secondary" id="openDashFromManager">Dashboard area</button>
+      <button class="btn secondary" id="openImproveFromManager">Mejora Continua</button>
       <button class="btn secondary" id="openAnalysisFromManager">Informe</button>
       <button class="btn yellow" id="saveManagerPng">Imagen</button>
       <button class="btn primary" id="saveManagerPdf">PDF</button>
@@ -223,7 +227,6 @@ body.authLocked #filtersPage,body.authLocked .pageWrap{display:none!important}
         <div class="managerKpi"><span>Mediana de duracion</span><b id="mgMedianCycle">0 h</b><small>Referencia estable del proceso</small></div>
         <div class="managerKpi"><span>Actividad mas larga</span><b id="mgLongest">0 h</b><small id="mgLongestSub"></small></div>
         <div class="managerKpi"><span>Proceso dominante</span><b id="mgDominant">-</b><small id="mgDominantSub"></small></div>
-        <div class="managerKpi"><span>Visitas</span><b id="mgVisits">0 h</b><small id="mgVisitsSub"></small></div>
         <div class="managerKpi"><span>Multidia / no estandar</span><b id="mgMultiday">0%</b><small id="mgMultidaySub"></small></div>
       </div>
 
@@ -268,13 +271,87 @@ body.authLocked #filtersPage,body.authLocked .pageWrap{display:none!important}
   </div>
 </section>
 
+<section id="improvementWrap" class="pageWrap">
+  <div class="topbar">
+    <strong>Mejora Continua</strong>
+    <div class="actions">
+      <button class="btn secondary" id="backFiltersC">Filtros</button>
+      <button class="btn secondary" id="openDashFromImprove">Dashboard area</button>
+      <button class="btn secondary" id="openManagerFromImprove">Dashboard Gerencial</button>
+      <button class="btn secondary" id="openAnalysisFromImprove">Informe</button>
+      <button class="btn yellow" id="saveImprovePng">Imagen</button>
+      <button class="btn primary" id="saveImprovePdf">PDF</button>
+    </div>
+  </div>
+  <div id="improvementSheet" class="sheet">
+    <div class="improveInner">
+      <div class="managerHead">
+        <div>
+          <div class="managerMark">WESCO Pinturas | I+D</div>
+          <div class="managerTitle">
+            <h2>Mejora Continua</h2>
+            <p>Comparacion entre el periodo actual filtrado y un periodo historico escogido para ver cambios reales en I+D.</p>
+          </div>
+        </div>
+        <div class="managerMeta" id="mcMeta"></div>
+      </div>
+      <div class="compareControls">
+        <div>
+          <h3 style="margin:0 0 6px;color:var(--blue-dark);font-size:13px">Periodo actual</h3>
+          <div class="miniFields">
+            <div><label>Desde</label><input type="date" id="mcCurrentStart" disabled /></div>
+            <div><label>Hasta</label><input type="date" id="mcCurrentEnd" disabled /></div>
+          </div>
+        </div>
+        <div>
+          <h3 style="margin:0 0 6px;color:var(--blue-dark);font-size:13px">Periodo a comparar</h3>
+          <div class="miniFields">
+            <div><label>Desde</label><input type="date" id="mcCompareStart" /></div>
+            <div><label>Hasta</label><input type="date" id="mcCompareEnd" /></div>
+          </div>
+        </div>
+        <div class="quickBtns">
+          <button class="btn secondary" id="mcPrevWeek">Semana</button>
+          <button class="btn secondary" id="mcPrevFortnight">Quincena</button>
+          <button class="btn secondary" id="mcPrevMonth">Mes</button>
+        </div>
+      </div>
+      <div class="compareKpis">
+        <div class="compareKpi"><span>Horas registradas</span><b id="mcHours">0 h</b><small id="mcHoursDelta"></small></div>
+        <div class="compareKpi"><span>Cobertura</span><b id="mcCoverage">0%</b><small id="mcCoverageDelta"></small></div>
+        <div class="compareKpi"><span>Actividades</span><b id="mcActivities">0</b><small id="mcActivitiesDelta"></small></div>
+        <div class="compareKpi"><span>Tiempo medio</span><b id="mcAvg">0 h</b><small id="mcAvgDelta"></small></div>
+        <div class="compareKpi"><span>Brecha</span><b id="mcGap">0 h</b><small id="mcGapDelta"></small></div>
+        <div class="compareKpi"><span>Dominante</span><b id="mcDominant">-</b><small id="mcDominantSub"></small></div>
+      </div>
+      <div class="compareGrid">
+        <div class="compareCard">
+          <h3>Comparativo de indicadores</h3>
+          <p>Actual frente al periodo seleccionado.</p>
+          <div class="compareChart" id="mcBars"></div>
+        </div>
+        <div class="compareCard">
+          <h3>Cambio en distribucion del tiempo</h3>
+          <p>Nucleo, soporte, visitas y brecha sin trazabilidad.</p>
+          <div class="compareChart" id="mcMix"></div>
+        </div>
+      </div>
+      <div class="compareSummary">
+        <div class="summaryBox" id="mcSummary"></div>
+        <div class="summaryBox" id="mcActions"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="analysisWrap" class="pageWrap">
   <div class="topbar" style="width:794px">
     <strong>Informe | A4 vertical</strong>
     <div class="actions">
       <button class="btn secondary" id="backFilters2">Filtros</button>
-      <button class="btn secondary" id="openDash2">Dashboard jefe</button>
+      <button class="btn secondary" id="openDash2">Dashboard area</button>
       <button class="btn secondary" id="openManagerFromAnalysis">Dashboard Gerencial</button>
+      <button class="btn secondary" id="openImproveFromAnalysis">Mejora Continua</button>
       <button class="btn yellow" id="saveAnalysisPng">Imagen</button>
       <button class="btn primary" id="saveAnalysisPdf">PDF</button>
     </div>
@@ -341,6 +418,16 @@ let rawActivities = [];
 let unsubscribeCloud = null;
 const OPERATORS = ["Alexis", "Andrew", "Erick", "Joss", "Rafa", "Steffy"];
 const REDUCED_SCHEDULE = new Set(["Alexis", "Erick"]);
+const NON_WORKING_DAYS = new Set([
+  '2026-01-01',
+  '2026-02-16','2026-02-17',
+  '2026-04-03',
+  '2026-05-01','2026-05-25',
+  '2026-08-10',
+  '2026-10-09',
+  '2026-11-02','2026-11-03',
+  '2026-12-25'
+]);
 let MIN_DATE = localDateIso();
 let MAX_DATE = localDateIso();
 const PIE_COLORS = ['#f2cd00','#26489a','#3d60b7','#768fcd','#a9b9e3','#c7d3ef','#1c3679','#ffe47a'];
@@ -359,14 +446,19 @@ function gapText(hours){return hours>=0?`${fmt(hours,1)} h sin trazabilidad`:`${
 function parseDate(s){const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d)}
 function isoWeekKey(d){let x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));let day=x.getUTCDay()||7;x.setUTCDate(x.getUTCDate()+4-day);let y=new Date(Date.UTC(x.getUTCFullYear(),0,1));let w=Math.ceil((((x-y)/86400000)+1)/7);return x.getUTCFullYear()+'-'+String(w).padStart(2,'0')}
 function datesBetween(a,b){let out=[]; let d=parseDate(a), end=parseDate(b); while(d<=end){out.push(new Date(d)); d.setDate(d.getDate()+1)} return out}
+function addDaysIso(iso,days){let d=parseDate(iso); d.setDate(d.getDate()+days); return localDateIso(d)}
+function shiftMonthsIso(iso,months){let d=parseDate(iso), day=d.getDate(); d.setDate(1); d.setMonth(d.getMonth()+months); d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate())); return localDateIso(d)}
+function rangeDaysInclusive(start,end){return Math.max(1,Math.round((parseDate(end)-parseDate(start))/86400000)+1)}
 function isWeekday(d){let day=d.getDay(); return day>=1 && day<=5}
+function isHoliday(d){return NON_WORKING_DAYS.has(localDateIso(d))}
+function isBusinessDay(d){return isWeekday(d) && !isHoliday(d)}
 function expectedForOperator(op,start,end){
-  let days=datesBetween(start,end).filter(isWeekday);
+  let days=datesBetween(start,end).filter(isBusinessDay);
   if(!REDUCED_SCHEDULE.has(op)) return days.length*8;
   return days.length*6;
 }
 function expectedForDate(selected,date){
-  let d=parseDate(date); if(!isWeekday(d)) return 0;
+  let d=parseDate(date); if(!isBusinessDay(d)) return 0;
   return selected.reduce((s,op)=>s+(REDUCED_SCHEDULE.has(op) ? 6 : 8),0);
 }
 function groupSum(list,key){let m={}; list.forEach(r=>{let label=r[key]||'Sin clasificar'; m[label]=(m[label]||0)+r.horas}); return Object.entries(m).map(([label,value])=>({label,value})).sort((a,b)=>b.value-a.value)}
@@ -553,7 +645,11 @@ async function connectFirestore(){
   }
 }
 function selectedOps(){ return [...document.querySelectorAll('#opChecks input:checked')].map(x=>x.value) }
-function filteredData(){ let a=$('startDate').value||MIN_DATE, b=$('endDate').value||MAX_DATE, ops=new Set(selectedOps()); return DATA.filter(r=>r.fecha>=a && r.fecha<=b && ops.has(r.operador)) }
+function dataForRange(start,end,ops){
+  const selected=new Set(ops);
+  return DATA.filter(r=>r.fecha>=start && r.fecha<=end && selected.has(r.operador));
+}
+function filteredData(){ return dataForRange($('startDate').value||MIN_DATE, $('endDate').value||MAX_DATE, selectedOps()) }
 function uniqueActivities(list){
   const map = new Map();
   list.forEach(r=>{ if(!map.has(r.actividadId)) map.set(r.actividadId, r); });
@@ -650,10 +746,10 @@ function drawManagerBars(id,items,opts={}){
   });
   el.appendChild(svg);
 }
-function computeMetrics(){
-  let start=$('startDate').value||MIN_DATE, end=$('endDate').value||MAX_DATE, ops=selectedOps(), data=filteredData();
+function computeMetricsForRange(start,end,ops){
+  let data=dataForRange(start,end,ops);
   let totalUsed=data.reduce((s,r)=>s+r.horas,0), totalAvailable=ops.reduce((s,op)=>s+expectedForOperator(op,start,end),0);
-  let workdays=datesBetween(start,end).filter(isWeekday).length, daysWithRecords=[...new Set(data.map(r=>r.fecha))].length;
+  let workdays=datesBetween(start,end).filter(isBusinessDay).length, daysWithRecords=[...new Set(data.map(r=>r.fecha))].length;
   let coverage=totalAvailable?totalUsed/totalAvailable*100:0, gapPct=totalAvailable?100-coverage:0;
   let gapHours=totalAvailable-totalUsed;
   let processTotals=groupSum(data,'proceso');
@@ -667,7 +763,7 @@ function computeMetrics(){
     return {operator:op, used, available, efficacy, efficiency, aph, weightedAph, acts, weightedActs, focus};
   }).sort((a,b)=>b.efficacy-a.efficacy);
   let dailyMap={}; data.forEach(r=>dailyMap[r.fecha]=(dailyMap[r.fecha]||0)+r.horas);
-  let days=datesBetween(start,end).filter(isWeekday).map(d=>{
+  let days=datesBetween(start,end).filter(isBusinessDay).map(d=>{
     let dateStr=d.toISOString().slice(0,10), used=dailyMap[dateStr]||0, expected=expectedForDate(ops,dateStr), cov=expected?used/expected*100:0;
     return {date:dateStr, used, expected, coverage:cov};
   });
@@ -675,6 +771,9 @@ function computeMetrics(){
   let topEffective=[...rank].sort((a,b)=>b.efficacy-a.efficacy)[0]||null;
   let coreHours=categoryTotals.find(x=>String(x.label).indexOf('Nucleo')>=0)?.value||0;
   return {start,end,ops,data,totalUsed,totalAvailable,coverage,gapPct,gapHours,workdays,daysWithRecords,processTotals,categoryTotals,rank,days,topEfficient,topEffective,coreHours,teamWeightedPerHour};
+}
+function computeMetrics(){
+  return computeMetricsForRange($('startDate').value||MIN_DATE, $('endDate').value||MAX_DATE, selectedOps());
 }
 function drawOperatorCoverage(data){
   const el=$('operatorChart'); el.innerHTML='';
@@ -770,8 +869,6 @@ function renderManager(m){
   $('mgLongestSub').textContent=longest?trunc(longest.proceso,34):'Sin datos';
   $('mgDominant').textContent=dominant?trunc(dominant.label,18):'-';
   $('mgDominantSub').textContent=dominant?`${pct(dominant.share,0)} del tiempo | ${dominant.count} acts.`:'Sin datos';
-  $('mgVisits').textContent=`${fmt(gm.visitHours,1)} h`;
-  $('mgVisitsSub').textContent=gm.visitActivities.length?`${gm.visitActivities.length} actividades fuera de planta`:'Sin visitas registradas';
   $('mgMultiday').textContent=pct(gm.activities.length?gm.multi.length/gm.activities.length*100:0,0);
   $('mgMultidaySub').textContent=`${gm.multi.length} actividades pasaron de un dia`;
   drawManagerBars('mgProcessBars', gm.processStats.slice(0,7).map(x=>({label:x.label,value:x.hours})));
@@ -814,6 +911,7 @@ function renderDashboard(){
   $('dashFooter').textContent=`Disponibles: ${fmt(m.totalAvailable,1)} h · Registradas: ${fmt(m.totalUsed,1)} h · Cobertura: ${pct(m.coverage,0)} · Brecha: ${gapText(m.gapHours)} · Días: ${m.daysWithRecords}`;
   renderManager(m);
   renderManagementAnalysis(m);
+  if($('improvementWrap') && $('improvementWrap').style.display==='block') renderImprovement();
 }
 function renderAnalysis(m){
   $('docMeta').textContent=`Periodo analizado: ${m.start} a ${m.end} · Operadores: ${m.ops.join(', ')} · Días con registro: ${m.daysWithRecords}`;
@@ -882,6 +980,113 @@ function renderManagementAnalysis(m){
     `<div class="finding"><b>Visitas y trazabilidad:</b> visitas registradas: ${fmt(gm.visitHours,1)} h. ${traceSentence} Ambos puntos deben cerrarse para que la lectura mensual sea defendible.</div>`
   ].join('');
 }
+function deltaText(diff,d=1,unit=''){
+  const sign=diff>0?'+':'';
+  return `${sign}${fmt(diff,d)}${unit}`;
+}
+function setDelta(id,diff,unit='',goodWhenUp=true,d=1){
+  const el=$(id);
+  el.textContent=`${deltaText(diff,d,unit)} vs periodo comparado`;
+  el.className=diff===0?'':((diff>0)===goodWhenUp?'deltaGood':'deltaBad');
+}
+function ensureImprovementDates(){
+  const start=$('startDate').value||MIN_DATE, end=$('endDate').value||MAX_DATE;
+  $('mcCurrentStart').value=start;
+  $('mcCurrentEnd').value=end;
+  $('mcCompareStart').min=MIN_DATE;
+  $('mcCompareStart').max=MAX_DATE;
+  $('mcCompareEnd').min=MIN_DATE;
+  $('mcCompareEnd').max=MAX_DATE;
+  if(!$('mcCompareStart').value || !$('mcCompareEnd').value){
+    const days=rangeDaysInclusive(start,end);
+    const prevEnd=addDaysIso(start,-1);
+    const prevStart=addDaysIso(prevEnd,-days+1);
+    $('mcCompareStart').value=prevStart<MIN_DATE?MIN_DATE:prevStart;
+    $('mcCompareEnd').value=prevEnd<MIN_DATE?MIN_DATE:prevEnd;
+  }
+}
+function setPreviousWindow(days){
+  const start=$('startDate').value||MIN_DATE;
+  const prevEnd=addDaysIso(start,-1);
+  const prevStart=addDaysIso(prevEnd,-days+1);
+  $('mcCompareStart').value=prevStart<MIN_DATE?MIN_DATE:prevStart;
+  $('mcCompareEnd').value=prevEnd<MIN_DATE?MIN_DATE:prevEnd;
+  renderImprovement();
+}
+function setPreviousMonthWindow(){
+  const start=$('startDate').value||MIN_DATE, end=$('endDate').value||MAX_DATE;
+  $('mcCompareStart').value=shiftMonthsIso(start,-1);
+  $('mcCompareEnd').value=shiftMonthsIso(end,-1);
+  renderImprovement();
+}
+function drawCompareBars(id,rows){
+  const el=$(id); el.innerHTML='';
+  const w=el.clientWidth||520, h=el.clientHeight||190, m={t:18,r:24,b:28,l:140}, iw=w-m.l-m.r, rowH=(h-m.t-m.b)/Math.max(1,rows.length);
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('viewBox',`0 0 ${w} ${h}`); svg.setAttribute('preserveAspectRatio','none');
+  const add=(tag,attrs,text='')=>{ let n=document.createElementNS('http://www.w3.org/2000/svg',tag); Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v)); if(text) n.textContent=text; svg.appendChild(n); return n; };
+  const max=Math.max(1,...rows.flatMap(r=>[r.current||0,r.previous||0]));
+  rows.forEach((r,i)=>{
+    const y=m.t+i*rowH+3, barH=Math.max(7,Math.min(10,rowH*.28));
+    const prevW=((r.previous||0)/max)*iw, curW=((r.current||0)/max)*iw;
+    add('text',{x:10,y:y+rowH*.54,'font-size':9.3,fill:'#152443','font-weight':800},trunc(r.label,24));
+    add('rect',{x:m.l,y:y+2,width:iw,height:barH,rx:5,fill:'#edf2f8'});
+    add('rect',{x:m.l,y:y+2,width:prevW,height:barH,rx:5,fill:'#9fb1d8'});
+    add('rect',{x:m.l,y:y+barH+6,width:iw,height:barH,rx:5,fill:'#fff4b8'});
+    add('rect',{x:m.l,y:y+barH+6,width:curW,height:barH,rx:5,fill:'#26489a'});
+    add('text',{x:m.l+Math.max(prevW,curW)+7,y:y+barH+11,'font-size':8.9,fill:'#627291','font-weight':800},`${fmt(r.current,r.d||1)}${r.unit||''}`);
+  });
+  const ly=h-10, lx=Math.max(160,w-220);
+  add('rect',{x:lx,y:ly-8,width:9,height:9,rx:2,fill:'#9fb1d8'}); add('text',{x:lx+14,y:ly,'font-size':9,fill:'#152443'},'Comparado');
+  add('rect',{x:lx+92,y:ly-8,width:9,height:9,rx:2,fill:'#26489a'}); add('text',{x:lx+106,y:ly,'font-size':9,fill:'#152443'},'Actual');
+  el.appendChild(svg);
+}
+function mixValue(gm,label){
+  return gm.mix.find(x=>x.label===label)?.value||0;
+}
+function renderImprovement(){
+  ensureImprovementDates();
+  const ops=selectedOps();
+  const start=$('startDate').value||MIN_DATE, end=$('endDate').value||MAX_DATE;
+  let compareStart=$('mcCompareStart').value||start, compareEnd=$('mcCompareEnd').value||end;
+  if(compareStart>compareEnd){
+    const tmp=compareStart; compareStart=compareEnd; compareEnd=tmp;
+    $('mcCompareStart').value=compareStart; $('mcCompareEnd').value=compareEnd;
+  }
+  const current=computeMetricsForRange(start,end,ops);
+  const previous=computeMetricsForRange(compareStart,compareEnd,ops);
+  const cg=buildManagerMetrics(current), pg=buildManagerMetrics(previous);
+  const dominant=cg.processStats[0]||null, previousDominant=pg.processStats[0]||null;
+  $('mcMeta').innerHTML=`<strong>Actual:</strong> ${start} a ${end}<br/><strong>Comparado:</strong> ${compareStart} a ${compareEnd}<br/><strong>Dias laborables:</strong> ${current.workdays} actual | ${previous.workdays} comparado`;
+  $('mcHours').textContent=`${fmt(current.totalUsed,1)} h`;
+  setDelta('mcHoursDelta',current.totalUsed-previous.totalUsed,' h',true,1);
+  $('mcCoverage').textContent=pct(current.coverage,0);
+  setDelta('mcCoverageDelta',current.coverage-previous.coverage,' pp',true,0);
+  $('mcActivities').textContent=cg.activities.length;
+  setDelta('mcActivitiesDelta',cg.activities.length-pg.activities.length,' acts.',true,0);
+  $('mcAvg').textContent=`${fmt(cg.avg,1)} h`;
+  setDelta('mcAvgDelta',cg.avg-pg.avg,' h',false,1);
+  $('mcGap').textContent=`${fmt(Math.max(0,current.gapHours),1)} h`;
+  setDelta('mcGapDelta',Math.max(0,current.gapHours)-Math.max(0,previous.gapHours),' h',false,1);
+  $('mcDominant').textContent=dominant?trunc(dominant.label,18):'-';
+  $('mcDominantSub').textContent=previousDominant?`Antes: ${trunc(previousDominant.label,22)}`:'Sin comparativo';
+  drawCompareBars('mcBars',[
+    {label:'Horas registradas',current:current.totalUsed,previous:previous.totalUsed,unit:' h',d:1},
+    {label:'Cobertura',current:current.coverage,previous:previous.coverage,unit:'%',d:0},
+    {label:'Actividades',current:cg.activities.length,previous:pg.activities.length,unit:'',d:0},
+    {label:'Tiempo medio',current:cg.avg,previous:pg.avg,unit:' h',d:1},
+    {label:'Brecha',current:Math.max(0,current.gapHours),previous:Math.max(0,previous.gapHours),unit:' h',d:1}
+  ]);
+  const mixLabels=['Nucleo I+D','Soporte / gestion','Visitas','Brecha sin trazabilidad'];
+  drawCompareBars('mcMix',mixLabels.map(label=>({label,current:mixValue(cg,label),previous:mixValue(pg,label),unit:' h',d:1})));
+  const coverageDiff=current.coverage-previous.coverage;
+  const gapDiff=Math.max(0,current.gapHours)-Math.max(0,previous.gapHours);
+  const avgDiff=cg.avg-pg.avg;
+  const dominantText=dominant?`${dominant.label} concentra ${pct(dominant.share,0)} del tiempo actual`:'no hay un proceso dominante por falta de datos';
+  $('mcSummary').innerHTML=`<b>Lectura:</b> ${dominantText}. La cobertura cambio ${deltaText(coverageDiff,0,' pp')} y el tiempo medio cambio ${deltaText(avgDiff,1,' h')} frente al periodo comparado.`;
+  const actionGap=gapDiff>0?'priorizar cierre de registros pendientes y revisar dias sin trazabilidad':'mantener el control de trazabilidad alcanzado';
+  const actionTime=avgDiff>0?'revisar causas de demora en actividades finalizadas':'documentar practicas que redujeron duraciones';
+  $('mcActions').innerHTML=`<b>Mejora continua:</b> ${actionGap}. Tambien conviene ${actionTime}, especialmente en ${dominant?dominant.label:'los frentes principales'}.`;
+}
 async function exportElement(elementId, filename, orientation){
   const el=$(elementId);
   if(!window.html2canvas){window.print(); return;}
@@ -896,9 +1101,10 @@ function show(page){
   $('filtersPage').style.display=page==='filters'?'flex':'none';
   $('dashboardWrap').style.display=page==='dash'?'block':'none';
   $('managerWrap').style.display=page==='manager'?'block':'none';
+  $('improvementWrap').style.display=page==='improve'?'block':'none';
   $('analysisWrap').style.display=page==='analysis'?'block':'none';
-  document.body.classList.remove('printAnalysis','printDash','printManager');
-  document.body.classList.add(page==='analysis'?'printAnalysis':(page==='manager'?'printManager':'printDash'));
+  document.body.classList.remove('printAnalysis','printDash','printManager','printImprove');
+  document.body.classList.add(page==='analysis'?'printAnalysis':(page==='manager'?'printManager':(page==='improve'?'printImprove':'printDash')));
   if(page!=='filters') setTimeout(renderDashboard,50);
 }
 function unlockDashboard(){
@@ -944,16 +1150,28 @@ function canOpenView(){
 }
 $('openDash').onclick=()=>{ if(canOpenView()) show('dash'); };
 $('openManager').onclick=()=>{ if(canOpenView()) show('manager'); };
-$('backFilters1').onclick=$('backFilters2').onclick=$('backFiltersM').onclick=()=>show('filters');
+$('openImprove').onclick=()=>{ if(canOpenView()) show('improve'); };
+$('backFilters1').onclick=$('backFilters2').onclick=$('backFiltersM').onclick=$('backFiltersC').onclick=()=>show('filters');
 $('openAnalysis').onclick=()=>show('analysis');
 $('openDash2').onclick=()=>show('dash');
 $('openManagerFromDash').onclick=$('openManagerFromAnalysis').onclick=()=>show('manager');
+$('openImproveFromDash').onclick=$('openImproveFromManager').onclick=$('openImproveFromAnalysis').onclick=()=>show('improve');
 $('openDashFromManager').onclick=()=>show('dash');
 $('openAnalysisFromManager').onclick=()=>show('analysis');
+$('openDashFromImprove').onclick=()=>show('dash');
+$('openManagerFromImprove').onclick=()=>show('manager');
+$('openAnalysisFromImprove').onclick=()=>show('analysis');
+$('mcCompareStart').addEventListener('change',renderImprovement);
+$('mcCompareEnd').addEventListener('change',renderImprovement);
+$('mcPrevWeek').onclick=()=>setPreviousWindow(7);
+$('mcPrevFortnight').onclick=()=>setPreviousWindow(15);
+$('mcPrevMonth').onclick=setPreviousMonthWindow;
 $('saveDashPng').onclick=()=>exportElement('dashSheet','dashboard_comparativo_wesco_v3.png','landscape');
 $('saveDashPdf').onclick=()=>exportElement('dashSheet','dashboard_comparativo_wesco_v3.pdf','landscape');
 $('saveManagerPng').onclick=()=>exportElement('managerSheet','dashboard_gerencial_wesco_v1.png','landscape');
 $('saveManagerPdf').onclick=()=>exportElement('managerSheet','dashboard_gerencial_wesco_v1.pdf','landscape');
+$('saveImprovePng').onclick=()=>exportElement('improvementSheet','mejora_continua_wesco_v1.png','landscape');
+$('saveImprovePdf').onclick=()=>exportElement('improvementSheet','mejora_continua_wesco_v1.pdf','landscape');
 $('saveAnalysisPng').onclick=()=>exportElement('analysisSheet','informe_gerencial_wesco_v3.png','portrait');
 $('saveAnalysisPdf').onclick=()=>exportElement('analysisSheet','informe_gerencial_wesco_v3.pdf','portrait');
 $('dashboardAccessBtn').onclick=validateDashboardAccess;
@@ -962,6 +1180,7 @@ if(sessionStorage.getItem(DASHBOARD_ACCESS_KEY)==='1') unlockDashboard();
 else setTimeout(()=>$('dashboardAccessCode').focus(),80);
 if(location.hash==='#dashboard') show('dash');
 if(location.hash==='#manager') show('manager');
+if(location.hash==='#improvement') show('improve');
 if(location.hash==='#analysis') show('analysis');
 </script>
 </body>
