@@ -118,7 +118,6 @@ body.authLocked #filtersPage,body.authLocked .pageWrap{display:none!important}
       <button class="btn secondary" id="openManagerFromDash">Dashboard Gerencial</button>
       <button class="btn secondary" id="openImproveFromDash">Mejora Continua</button>
       <button class="btn secondary" id="openAnalysis">Informe</button>
-      <button class="btn yellow" id="saveDashPng">Imagen</button>
       <button class="btn primary" id="saveDashPdf">PDF</button>
     </div>
   </div>
@@ -146,7 +145,7 @@ body.authLocked #filtersPage,body.authLocked .pageWrap{display:none!important}
         <div class="kpi"><div class="label">Cobertura</div><div class="value good" id="kCoverage">0%</div><div class="sub">% de horas disponibles efectivamente registradas</div></div>
         <div class="kpi"><div class="label">Brecha</div><div class="value accent" id="kGap">0%</div><div class="sub" id="kGapSub"></div></div>
         <div class="kpi"><div class="label">Más eficiente</div><div class="value" id="kEfficient">-</div><div class="sub" id="kEfficientSub"></div></div>
-        <div class="kpi"><div class="label">Más eficaz</div><div class="value" id="kEffective">-</div><div class="sub" id="kEffectiveSub"></div></div>
+        <div class="kpi"><div class="label">Horas adicionales</div><div class="value accent" id="kExtraHours">0</div><div class="sub" id="kExtraHoursSub"></div></div>
       </div>
 
       <div class="grid2">
@@ -169,10 +168,10 @@ body.authLocked #filtersPage,body.authLocked .pageWrap{display:none!important}
       <div class="grid2">
         <div class="card">
           <div class="cardHead">
-            <div><div class="cardTitle">Evolución diaria de cobertura</div><div class="cardSub">La línea azul muestra el <strong>% de capacidad diaria registrada</strong>. La línea amarilla punteada representa el <strong>100% esperado</strong>, facilitando la lectura inmediata del cumplimiento diario.</div></div>
-            <div class="chip">lectura diaria</div>
+            <div><div class="cardTitle">Numero de tareas completadas</div><div class="cardSub">Cantidad de actividades terminadas por operador dentro del periodo seleccionado.</div></div>
+            <div class="chip">tareas cerradas</div>
           </div>
-          <div class="chart" id="dailyLine"></div>
+          <div class="chart" id="completedTasksChart"></div>
         </div>
         <div class="card">
           <div class="cardHead">
@@ -204,7 +203,6 @@ body.authLocked #filtersPage,body.authLocked .pageWrap{display:none!important}
       <button class="btn secondary" id="openDashFromManager">Dashboard area</button>
       <button class="btn secondary" id="openImproveFromManager">Mejora Continua</button>
       <button class="btn secondary" id="openAnalysisFromManager">Informe</button>
-      <button class="btn yellow" id="saveManagerPng">Imagen</button>
       <button class="btn primary" id="saveManagerPdf">PDF</button>
     </div>
   </div>
@@ -279,7 +277,6 @@ body.authLocked #filtersPage,body.authLocked .pageWrap{display:none!important}
       <button class="btn secondary" id="openDashFromImprove">Dashboard area</button>
       <button class="btn secondary" id="openManagerFromImprove">Dashboard Gerencial</button>
       <button class="btn secondary" id="openAnalysisFromImprove">Informe</button>
-      <button class="btn yellow" id="saveImprovePng">Imagen</button>
       <button class="btn primary" id="saveImprovePdf">PDF</button>
     </div>
   </div>
@@ -352,7 +349,6 @@ body.authLocked #filtersPage,body.authLocked .pageWrap{display:none!important}
       <button class="btn secondary" id="openDash2">Dashboard area</button>
       <button class="btn secondary" id="openManagerFromAnalysis">Dashboard Gerencial</button>
       <button class="btn secondary" id="openImproveFromAnalysis">Mejora Continua</button>
-      <button class="btn yellow" id="saveAnalysisPng">Imagen</button>
       <button class="btn primary" id="saveAnalysisPdf">PDF</button>
     </div>
   </div>
@@ -418,6 +414,10 @@ let rawActivities = [];
 let unsubscribeCloud = null;
 const OPERATORS = ["Alexis", "Andrew", "Erick", "Joss", "Rafa", "Steffy"];
 const REDUCED_SCHEDULE = new Set(["Alexis", "Erick"]);
+const STANDARD_DAY_START_HOUR = 7;
+const STANDARD_DAY_START_MINUTE = 30;
+const STANDARD_DAY_END_HOUR = 16;
+const STANDARD_DAY_END_MINUTE = 0;
 const NON_WORKING_DAYS = new Set([
   '2026-01-01',
   '2026-02-16','2026-02-17',
@@ -449,6 +449,38 @@ function datesBetween(a,b){let out=[]; let d=parseDate(a), end=parseDate(b); whi
 function addDaysIso(iso,days){let d=parseDate(iso); d.setDate(d.getDate()+days); return localDateIso(d)}
 function shiftMonthsIso(iso,months){let d=parseDate(iso), day=d.getDate(); d.setDate(1); d.setMonth(d.getMonth()+months); d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate())); return localDateIso(d)}
 function rangeDaysInclusive(start,end){return Math.max(1,Math.round((parseDate(end)-parseDate(start))/86400000)+1)}
+function dateAtTime(dateStr,hour,minute=0){const [y,m,d]=String(dateStr).split('-').map(Number); return new Date(y,m-1,d,hour,minute,0,0)}
+function splitSegmentMs(startAt,endAt){
+  const start=new Date(startAt), end=new Date(endAt);
+  if(!startAt || !endAt || !Number.isFinite(start.getTime()) || !Number.isFinite(end.getTime()) || end<=start) return {totalMs:0,standardMs:0,outsideMs:0};
+  let cursor=new Date(start), totalMs=0, standardMs=0;
+  while(cursor<end){
+    const date=localDateIso(cursor);
+    const nextDay=dateAtTime(addDaysIso(date,1),0,0);
+    const partEnd=end<nextDay?end:nextDay;
+    const ms=Math.max(0,partEnd-cursor);
+    const standardStart=dateAtTime(date,STANDARD_DAY_START_HOUR,STANDARD_DAY_START_MINUTE);
+    const standardEnd=dateAtTime(date,STANDARD_DAY_END_HOUR,STANDARD_DAY_END_MINUTE);
+    const std=Math.max(0,Math.min(partEnd,standardEnd)-Math.max(cursor,standardStart));
+    totalMs+=ms; standardMs+=std; cursor=partEnd;
+  }
+  return {totalMs,standardMs,outsideMs:Math.max(0,totalMs-standardMs)};
+}
+function resolveLogHours(log={}){
+  let totalMs=Number(log.ms)||0;
+  let standardMs=Number(log.standardMs);
+  let outsideMs=Number(log.outsideMs);
+  if((!Number.isFinite(standardMs) || !Number.isFinite(outsideMs)) && log.startAt && log.endAt){
+    const split=splitSegmentMs(log.startAt,log.endAt);
+    if(!totalMs) totalMs=split.totalMs;
+    if(!Number.isFinite(standardMs)) standardMs=split.standardMs;
+    if(!Number.isFinite(outsideMs)) outsideMs=split.outsideMs;
+  }
+  if(!Number.isFinite(standardMs)) standardMs=totalMs;
+  if(!Number.isFinite(outsideMs)) outsideMs=0;
+  if(totalMs>0 && standardMs===0 && outsideMs===0) standardMs=totalMs;
+  return {hours:Math.max(0,standardMs)/3600000, extraHours:Math.max(0,outsideMs)/3600000};
+}
 function isWeekday(d){let day=d.getDay(); return day>=1 && day<=5}
 function isHoliday(d){return NON_WORKING_DAYS.has(localDateIso(d))}
 function isBusinessDay(d){return isWeekday(d) && !isHoliday(d)}
@@ -513,6 +545,10 @@ function isFinishedActivity(raw){
   if(/TERMINADO|FINALIZADO|FINALIZADA|COMPLETADO|COMPLETADA|CERRADO|CERRADA|DONE|FINISHED/.test(status)) return true;
   return Boolean(raw.endAt||raw.endedAt||raw.fechaFin||raw.endTime);
 }
+function isDeletedActivity(raw){
+  const status=normalizedText(raw.status||raw.estado);
+  return /ELIMINADO|ELIMINADA|DELETED|BORRADO|BORRADA/.test(status);
+}
 function activityHours(task){
   let ms=Number(task.elapsedMs)||0;
   if(task.status==='EN CURSO' && task.activeStartAt){ ms += Math.max(0, Date.now()-new Date(task.activeStartAt).getTime()); }
@@ -523,6 +559,7 @@ function baseActivityRow(raw, fecha, horas, meta={}){
   const operador=raw.operator||raw.operador;
   const processRaw=raw.process||raw.proceso||'Sin proceso';
   const log=meta.log||{};
+  const extraHoras=Number(meta.extraHoras)||0;
   return {
     actividadId: raw.id || raw._id || `${operador}-${raw.startAt||raw.createdAt||fecha}-${raw.product||raw.producto||''}`,
     operador,
@@ -535,6 +572,7 @@ function baseActivityRow(raw, fecha, horas, meta={}){
     finalizada: isFinishedActivity(raw),
     pausa: isPauseEntry(raw, log),
     horas: Number.isFinite(Number(horas)) ? Number(horas) : 0,
+    extraHoras,
     descripcion: raw.notes||raw.descripcion||'',
     dificultad: raw.difficulty||'Sin asignar',
     dificultadPeso: difficultyWeight(raw.difficulty)
@@ -543,16 +581,25 @@ function baseActivityRow(raw, fecha, horas, meta={}){
 function normalizeActivity(raw){
   const operador=raw.operator||raw.operador;
   const fecha=raw.date||raw.fecha||(raw.startAt?String(raw.startAt).slice(0,10):'');
+  if(isDeletedActivity(raw)) return null;
   if(!operador || !fecha) return null;
   if(Array.isArray(raw.workLog) && raw.workLog.length){
-    const rows = raw.workLog.map(log=>baseActivityRow(raw, log.date || (log.startAt?String(log.startAt).slice(0,10):fecha), (Number(log.ms)||0)/3600000, {log})).filter(r=>r.horas>0);
+    const rows = raw.workLog.map(log=>{
+      const hours=resolveLogHours(log);
+      return baseActivityRow(raw, log.date || (log.startAt?String(log.startAt).slice(0,10):fecha), hours.hours, {log, extraHoras:hours.extraHours});
+    }).filter(r=>r.horas>0 || r.extraHoras>0);
     if(raw.status==='EN CURSO' && raw.activeStartAt){
-      rows.push(baseActivityRow(raw, localDateIso(new Date(raw.activeStartAt)), Math.max(0, Date.now()-new Date(raw.activeStartAt).getTime())/3600000));
+      const active=resolveLogHours({startAt:raw.activeStartAt,endAt:new Date().toISOString()});
+      rows.push(baseActivityRow(raw, localDateIso(new Date(raw.activeStartAt)), active.hours, {extraHoras:active.extraHours}));
     }
     return rows.length ? rows : [baseActivityRow(raw, fecha, 0)];
   }
+  const rawStandardMs=Number(raw.standardMs), rawOutsideMs=Number(raw.outsideMs);
+  if(Number.isFinite(rawStandardMs) || Number.isFinite(rawOutsideMs)){
+    return baseActivityRow(raw, fecha, Math.max(0,rawStandardMs||0)/3600000, {extraHoras:Math.max(0,rawOutsideMs||0)/3600000});
+  }
   const horas=Number(raw.horas ?? activityHours(raw));
-  return baseActivityRow(raw, fecha, horas);
+  return baseActivityRow(raw, fecha, horas, {extraHoras:0});
 }
 function setSourceStatus(text){ const el=$('sourceStatus'); if(el) el.textContent=text; }
 function syncCalendarLimit(){
@@ -749,6 +796,7 @@ function drawManagerBars(id,items,opts={}){
 function computeMetricsForRange(start,end,ops){
   let data=dataForRange(start,end,ops);
   let totalUsed=data.reduce((s,r)=>s+r.horas,0), totalAvailable=ops.reduce((s,op)=>s+expectedForOperator(op,start,end),0);
+  let totalExtraHours=data.reduce((s,r)=>s+(Number(r.extraHoras)||0),0);
   let workdays=datesBetween(start,end).filter(isBusinessDay).length, daysWithRecords=[...new Set(data.map(r=>r.fecha))].length;
   let coverage=totalAvailable?totalUsed/totalAvailable*100:0, gapPct=totalAvailable?100-coverage:0;
   let gapHours=totalAvailable-totalUsed;
@@ -769,8 +817,13 @@ function computeMetricsForRange(start,end,ops){
   });
   let topEfficient=[...rank].sort((a,b)=>b.efficiency-a.efficiency)[0]||null;
   let topEffective=[...rank].sort((a,b)=>b.efficacy-a.efficacy)[0]||null;
+  let completedByOperator=ops.map(op=>{
+    const rows=data.filter(r=>r.operador===op && r.finalizada && !r.pausa);
+    return {operator:op,count:uniqueActivities(rows).length};
+  });
+  let totalCompleted=completedByOperator.reduce((s,r)=>s+r.count,0);
   let coreHours=categoryTotals.find(x=>String(x.label).indexOf('Nucleo')>=0)?.value||0;
-  return {start,end,ops,data,totalUsed,totalAvailable,coverage,gapPct,gapHours,workdays,daysWithRecords,processTotals,categoryTotals,rank,days,topEfficient,topEffective,coreHours,teamWeightedPerHour};
+  return {start,end,ops,data,totalUsed,totalAvailable,totalExtraHours,coverage,gapPct,gapHours,workdays,daysWithRecords,processTotals,categoryTotals,rank,days,topEfficient,topEffective,completedByOperator,totalCompleted,coreHours,teamWeightedPerHour};
 }
 function computeMetrics(){
   return computeMetricsForRange($('startDate').value||MIN_DATE, $('endDate').value||MAX_DATE, selectedOps());
@@ -812,6 +865,29 @@ function drawProcessPie(data,totalHours){
   let angle=-Math.PI/2; slices.forEach((d,i)=>{ let a=(d.value/(totalHours||1))*Math.PI*2; let x1=cx+Math.cos(angle)*r, y1=cy+Math.sin(angle)*r; let x2=cx+Math.cos(angle+a)*r, y2=cy+Math.sin(angle+a)*r; let large=a>Math.PI?1:0; let path=`M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} Z`; add('path',{d:path,fill:PIE_COLORS[i%PIE_COLORS.length],stroke:'#fff','stroke-width':2}); angle+=a; });
   add('circle',{cx,cy,r:34,fill:'#fff'}); add('text',{x:cx,y:cy-1,'text-anchor':'middle','font-size':19,fill:'#26489a','font-weight':900},fmt(totalHours,1)); add('text',{x:cx,y:cy+16,'text-anchor':'middle','font-size':10.5,fill:'#627291'},'horas');
   slices.forEach((d,i)=>{ let y=30+i*18; add('rect',{x:206,y:y-10,width:10,height:10,rx:2,fill:PIE_COLORS[i%PIE_COLORS.length]}); add('text',{x:222,y:y,'font-size':9.6,fill:'#152443','font-weight':700},`${trunc(d.label,23)} · ${fmt((d.value/(totalHours||1))*100,0)}%`); });
+  el.appendChild(svg);
+}
+function drawCompletedTasks(data){
+  const el=$('completedTasksChart'); el.innerHTML='';
+  const w=el.clientWidth||560, h=el.clientHeight||210, m={t:18,r:18,b:50,l:44}, iw=w-m.l-m.r, ih=h-m.t-m.b;
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('viewBox',`0 0 ${w} ${h}`); svg.setAttribute('preserveAspectRatio','none');
+  const add=(tag,attrs,text='')=>{ let n=document.createElementNS('http://www.w3.org/2000/svg',tag); Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v)); if(text) n.textContent=text; svg.appendChild(n); return n; };
+  const maxCount=Math.max(1,...data.map(d=>d.count||0));
+  const scaleMax=Math.max(1,Math.ceil(maxCount/2)*2);
+  const ticks=Array.from({length:Math.min(5,scaleMax)+1},(_,i)=>Math.round(i*scaleMax/Math.min(5,scaleMax))).filter((v,i,a)=>a.indexOf(v)===i);
+  ticks.forEach(v=>{ const y=m.t+ih-(v/scaleMax)*ih; add('line',{x1:m.l,y1:y,x2:w-m.r,y2:y,stroke:'#e5ebf5','stroke-width':1}); add('text',{x:m.l-8,y:y+4,'text-anchor':'end','font-size':9.5,fill:'#657592'},v); });
+  add('line',{x1:m.l,y1:m.t+ih,x2:w-m.r,y2:m.t+ih,stroke:'#cfd9ea','stroke-width':1.2});
+  const groupW=iw/Math.max(1,data.length), barW=Math.min(42,groupW*.48);
+  data.forEach((d,i)=>{
+    const gx=m.l+i*groupW+groupW/2;
+    const barH=(d.count/scaleMax)*ih;
+    const x=gx-barW/2, y=m.t+ih-barH;
+    add('rect',{x,y:m.t,width:barW,height:ih,rx:8,fill:'#edf2f8'});
+    add('rect',{x,y,width:barW,height:Math.max(d.count?10:0,barH),rx:8,fill:'#26489a'});
+    add('text',{x:gx,y:y-6,'text-anchor':'middle','font-size':11,fill:'#26489a','font-weight':900},d.count);
+    add('text',{x:gx,y:h-27,'text-anchor':'middle','font-size':10.5,fill:'#152443','font-weight':800},d.operator);
+  });
+  add('text',{x:12,y:m.t+ih/2,transform:`rotate(-90 12 ${m.t+ih/2})`,'text-anchor':'middle','font-size':9.5,fill:'#627291','font-weight':800},'Numero de tareas');
   el.appendChild(svg);
 }
 function drawDailyLine(days){
@@ -900,15 +976,15 @@ function renderDashboard(){
   $('kGapSub').innerHTML=gapText(m.gapHours);
   $('kEfficient').textContent=m.topEfficient?m.topEfficient.operator:'-';
   $('kEfficientSub').innerHTML=m.topEfficient?`${pct(m.topEfficient.efficiency,0)} de eficiencia relativa · ${fmt(m.topEfficient.weightedAph,2)} pts./h`:'Sin datos';
-  $('kEffective').textContent=m.topEffective?m.topEffective.operator:'-';
-  $('kEffectiveSub').innerHTML=m.topEffective?`${pct(m.topEffective.efficacy,0)} de cobertura sobre su disponibilidad`:'Sin datos';
+  $('kExtraHours').textContent=fmt(m.totalExtraHours,1);
+  $('kExtraHoursSub').innerHTML=m.totalExtraHours>0?'Tiempo registrado fuera de 7:30 a 16:00':'Sin horas fuera de horario';
   drawOperatorCoverage(m.rank);
   drawProcessPie(m.processTotals,m.totalUsed);
-  drawDailyLine(m.days);
+  drawCompletedTasks(m.completedByOperator);
   $('matrixBox').style.display=m.rank.length?'block':'none';
   $('emptyState').style.display=m.rank.length?'none':'flex';
   $('matrixBody').innerHTML=m.rank.map(r=>`<tr><td class="name">${r.operator}</td><td>${fmt(r.available,1)}</td><td>${fmt(r.used,1)}</td><td><strong>${pct(r.efficacy,0)}</strong></td><td>${pct(r.efficiency,0)}</td><td>${fmt(r.weightedAph,2)}</td></tr>`).join('');
-  $('dashFooter').textContent=`Disponibles: ${fmt(m.totalAvailable,1)} h · Registradas: ${fmt(m.totalUsed,1)} h · Cobertura: ${pct(m.coverage,0)} · Brecha: ${gapText(m.gapHours)} · Días: ${m.daysWithRecords}`;
+  $('dashFooter').textContent=`Disponibles: ${fmt(m.totalAvailable,1)} h · Registradas: ${fmt(m.totalUsed,1)} h · Adicionales: ${fmt(m.totalExtraHours,1)} h · Cobertura: ${pct(m.coverage,0)} · Brecha: ${gapText(m.gapHours)} · Tareas completadas: ${m.totalCompleted}`;
   renderManager(m);
   renderManagementAnalysis(m);
   if($('improvementWrap') && $('improvementWrap').style.display==='block') renderImprovement();
@@ -932,7 +1008,7 @@ function renderAnalysis(m){
     `<div class="finding"><b>Cobertura global:</b> el equipo registró ${pct(m.coverage,0)} de sus horas disponibles. ${m.gapHours>=0?'Esto significa que una parte de la capacidad del periodo aún no queda trazada documentalmente.':'El valor supera la capacidad estándar y debe validarse como posible hora extra, acumulación de registros o inconsistencia de captura.'}</div>`,
     `<div class="finding"><b>Lectura por operador:</b> ${m.topEffective?m.topEffective.operator:'-'} presenta la mayor cobertura frente a disponibilidad (${m.topEffective?pct(m.topEffective.efficacy,0):'-'}), mientras ${m.topEfficient?m.topEfficient.operator:'-'} lidera la eficiencia relativa (${m.topEfficient?pct(m.topEfficient.efficiency,0):'-'} del promedio del equipo).</div>`,
     `<div class="finding"><b>Principal concentración de trabajo:</b> ${dom?dom.label:'-'} absorbe ${dom?pct((dom.value/(m.totalUsed||1))*100,0):'-'} de las horas registradas, por lo que debe revisarse como frente prioritario de mejora.</div>`,
-    `<div class="finding"><b>Evolución diaria:</b> ${highestDay?highestDay.date:'-'} alcanzó ${highestDay?pct(highestDay.coverage,0):'-'} de cobertura diaria. Si un día supera 100%, debe tratarse como dato a validar antes de asumir mayor desempeño.</div>`,
+    `<div class="finding"><b>Tareas completadas:</b> en el periodo se cerraron ${m.totalCompleted||0} actividades. Este dato ayuda a leer volumen de salida junto con cobertura y eficiencia, sin depender de la evolucion diaria de cobertura.</div>`,
     `${lowest?`<div class="finding"><b>Oportunidad puntual:</b> ${lowest.operator} muestra la cobertura más baja (${pct(lowest.efficacy,0)}); conviene revisar carga real y disciplina de registro.</div>`:''}`
   ].join('');
 }
@@ -1166,13 +1242,9 @@ $('mcCompareEnd').addEventListener('change',renderImprovement);
 $('mcPrevWeek').onclick=()=>setPreviousWindow(7);
 $('mcPrevFortnight').onclick=()=>setPreviousWindow(15);
 $('mcPrevMonth').onclick=setPreviousMonthWindow;
-$('saveDashPng').onclick=()=>exportElement('dashSheet','dashboard_comparativo_wesco_v3.png','landscape');
 $('saveDashPdf').onclick=()=>exportElement('dashSheet','dashboard_comparativo_wesco_v3.pdf','landscape');
-$('saveManagerPng').onclick=()=>exportElement('managerSheet','dashboard_gerencial_wesco_v1.png','landscape');
 $('saveManagerPdf').onclick=()=>exportElement('managerSheet','dashboard_gerencial_wesco_v1.pdf','landscape');
-$('saveImprovePng').onclick=()=>exportElement('improvementSheet','mejora_continua_wesco_v1.png','landscape');
 $('saveImprovePdf').onclick=()=>exportElement('improvementSheet','mejora_continua_wesco_v1.pdf','landscape');
-$('saveAnalysisPng').onclick=()=>exportElement('analysisSheet','informe_gerencial_wesco_v3.png','portrait');
 $('saveAnalysisPdf').onclick=()=>exportElement('analysisSheet','informe_gerencial_wesco_v3.pdf','portrait');
 $('dashboardAccessBtn').onclick=validateDashboardAccess;
 $('dashboardAccessCode').addEventListener('keydown',e=>{ if(e.key==='Enter') validateDashboardAccess(); });
