@@ -60,7 +60,7 @@ body.authLocked #filtersPage,body.authLocked .pageWrap{display:none!important}
 #emptyState{display:none;align-items:center;justify-content:center;text-align:center;font-weight:800;color:var(--muted);border:1px dashed var(--line);border-radius:12px;background:#fbfcff;height:100%}
 @page dashPage{size:A4 landscape;margin:8mm} @page analysisPage{size:A4 portrait;margin:8mm}
 @media print{body{background:#fff!important} #authPage,#filtersPage,.topbar{display:none!important} .pageWrap{padding:0!important;display:block!important} .sheet{box-shadow:none!important;border:none!important;border-radius:0!important} body.printDash #analysisWrap,body.printDash #managerWrap,body.printDash #improvementWrap,body.printDash #productDetailWrap{display:none!important} body.printManager #dashboardWrap,body.printManager #analysisWrap,body.printManager #improvementWrap,body.printManager #productDetailWrap{display:none!important} body.printAnalysis #dashboardWrap,body.printAnalysis #managerWrap,body.printAnalysis #improvementWrap,body.printAnalysis #productDetailWrap{display:none!important} body.printImprove #dashboardWrap,body.printImprove #managerWrap,body.printImprove #analysisWrap,body.printImprove #productDetailWrap{display:none!important} body.printDetail #dashboardWrap,body.printDetail #managerWrap,body.printDetail #analysisWrap,body.printDetail #improvementWrap{display:none!important} }
-.drillHint{font-size:9px;fill:#627291;font-weight:800}.drillCursor{cursor:pointer}.detailSheet{width:1123px;min-height:794px;border-radius:18px;padding:15px}.detailInner{display:grid;grid-template-rows:auto auto minmax(0,260px) minmax(0,1fr) auto;gap:10px}.detailControls{display:flex;justify-content:space-between;align-items:end;gap:14px;border:1px solid var(--line);border-radius:14px;background:#fbfcff;padding:10px}.detailControls .field{min-width:230px}.detailControls input{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}.detailKpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.detailKpi{border:1px solid var(--line);border-radius:14px;background:#fff;padding:9px 10px;min-height:72px}.detailKpi span{display:block;color:var(--muted);font-size:9.4px;font-weight:900;text-transform:uppercase;line-height:1.18}.detailKpi b{display:block;color:var(--blue-dark);font-size:18px;line-height:1.05;margin-top:6px}.detailKpi small{display:block;color:var(--muted);font-size:9.5px;line-height:1.18;margin-top:4px}.detailGrid{display:grid;grid-template-columns:1.08fr .92fr;gap:9px;min-height:0}.detailCard{border:1px solid var(--line);border-radius:15px;background:#fff;padding:9px;display:flex;flex-direction:column;min-height:0}.detailCard h3{margin:0;color:var(--blue-dark);font-size:14.2px}.detailCard p{margin:3px 0 6px;color:var(--muted);font-size:9.8px;line-height:1.18}.detailChart{flex:1;min-height:0;border-radius:12px;background:#fbfcff;overflow:hidden}.detailChart svg{width:100%;height:100%;display:block}.detailTableWrap{flex:1;overflow:hidden;border:1px solid #e4eaf5;border-radius:12px}.detailTableWrap table{font-size:10.5px}.detailTableWrap th,.detailTableWrap td{padding:5.7px 7px}.detailTableWrap th{font-size:9.4px}.detailFooter{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:10px}.detailFooter strong{color:var(--blue-dark)}
+.drillHint{font-size:9px;fill:#627291;font-weight:800}.drillCursor{cursor:pointer}.detailSheet{width:1123px;height:794px;border-radius:18px;padding:15px}.detailInner{height:100%;display:grid;grid-template-rows:auto auto auto minmax(0,205px) minmax(0,1fr) auto;gap:10px}.detailControls{display:flex;justify-content:space-between;align-items:end;gap:14px;border:1px solid var(--line);border-radius:14px;background:#fbfcff;padding:10px}.detailControls .field{min-width:230px}.detailControls input{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}.detailKpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:stretch}.detailKpi{border:1px solid var(--line);border-radius:14px;background:#fff;padding:9px 10px;min-height:72px}.detailKpi span{display:block;color:var(--muted);font-size:9.4px;font-weight:900;text-transform:uppercase;line-height:1.18}.detailKpi b{display:block;color:var(--blue-dark);font-size:18px;line-height:1.05;margin-top:6px}.detailKpi small{display:block;color:var(--muted);font-size:9.5px;line-height:1.18;margin-top:4px}.detailGrid{display:grid;grid-template-columns:1.08fr .92fr;gap:9px;min-height:0}.detailFull{min-height:0}.detailCard{border:1px solid var(--line);border-radius:15px;background:#fff;padding:9px;display:flex;flex-direction:column;min-height:0}.detailCard h3{margin:0;color:var(--blue-dark);font-size:14.2px}.detailCard p{margin:3px 0 6px;color:var(--muted);font-size:9.8px;line-height:1.18}.detailChart{flex:1;min-height:0;border-radius:12px;background:#fbfcff;overflow:hidden}.detailChart svg{width:100%;height:100%;display:block}.detailTableWrap{flex:1;overflow:auto;border:1px solid #e4eaf5;border-radius:12px}.detailTableWrap table{font-size:10.5px}.detailTableWrap th,.detailTableWrap td{padding:5.7px 7px}.detailTableWrap th{font-size:9.4px}.detailFooter{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:10px}.detailFooter strong{color:var(--blue-dark)}
 </style>
 </head>
 <body class="authLocked">
@@ -323,8 +323,7 @@ body.authLocked #filtersPage,body.authLocked .pageWrap{display:none!important}
         </div>
       </div>
 
-      <div class="detailGrid">
-        <div class="detailCard">
+      <div class="detailCard detailFull">
           <h3>Lectura por producto</h3>
           <p>Productos ordenados por numero de reformulaciones.</p>
           <div class="detailTableWrap">
@@ -333,17 +332,6 @@ body.authLocked #filtersPage,body.authLocked .pageWrap{display:none!important}
               <tbody id="detailProductTable"></tbody>
             </table>
           </div>
-        </div>
-        <div class="detailCard">
-          <h3>Ultimas reformulaciones registradas</h3>
-          <p>Detalle operativo de las actividades mas recientes.</p>
-          <div class="detailTableWrap">
-            <table>
-              <thead><tr><th>Fecha</th><th>Producto</th><th>Operador</th><th>Horas</th><th>Estado</th></tr></thead>
-              <tbody id="detailRecentTable"></tbody>
-            </table>
-          </div>
-        </div>
       </div>
 
       <div class="detailFooter"><span id="detailFooter"></span><span>Vista de profundidad para costos y mejora continua</span></div>
@@ -864,21 +852,21 @@ function buildManagerMetrics(m){
 }
 function drawManagerBars(id,items,opts={}){
   const el=$(id); el.innerHTML='';
-  const w=el.clientWidth||520, h=el.clientHeight||190, m={t:12,r:60,b:18,l:190}, iw=w-m.l-m.r, rowH=Math.min(25,(h-m.t-m.b)/Math.max(1,items.length));
+  const w=el.clientWidth||520, h=el.clientHeight||190, m={t:12,r:82,b:18,l:190}, iw=w-m.l-m.r, rowH=Math.min(25,(h-m.t-m.b)/Math.max(1,items.length));
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('viewBox',`0 0 ${w} ${h}`); svg.setAttribute('preserveAspectRatio','none');
   const add=(tag,attrs,text='')=>{ let n=document.createElementNS('http://www.w3.org/2000/svg',tag); Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v)); if(text) n.textContent=text; svg.appendChild(n); return n; };
   const max=Math.max(1,...items.map(x=>x.value||0));
   items.slice(0,7).forEach((item,i)=>{
-    const y=m.t+i*rowH+3, bw=(item.value/max)*iw;
+    const y=m.t+i*rowH+3, bw=(item.value/max)*iw, valueX=w-12;
     const nodes=[
       add('text',{x:10,y:y+rowH*.52,'font-size':9.6,fill:'#152443','font-weight':800},trunc(item.label,28)),
       add('rect',{x:m.l,y:y,width:iw,height:rowH-7,rx:7,fill:'#edf2f8'}),
       add('rect',{x:m.l,y:y,width:bw,height:rowH-7,rx:7,fill:item.color||PIE_COLORS[i%PIE_COLORS.length]}),
-      add('text',{x:m.l+bw+6,y:y+rowH*.52,'font-size':9.5,fill:'#627291','font-weight':800},opts.percent?pct(item.value,0):fmt(item.value,1)+' h')
+      add('text',{x:valueX,y:y+rowH*.52,'text-anchor':'end','font-size':9.5,fill:'#627291','font-weight':800},opts.percent?pct(item.value,0):fmt(item.value,1)+' h')
     ];
     if(item.drilldown){
       nodes.forEach(n=>{ n.classList.add('drillCursor'); n.addEventListener('click',()=>openProcessDetail(item.drilldown)); });
-      add('text',{x:w-12,y:y+rowH*.52,'text-anchor':'end','font-size':8.8,fill:'#627291','font-weight':800,class:'drillHint'},'detalle');
+      add('text',{x:valueX,y:y+rowH*.52+11,'text-anchor':'end','font-size':8.2,fill:'#627291','font-weight':800,class:'drillHint'},'detalle');
     }
   });
   el.appendChild(svg);
@@ -1059,7 +1047,7 @@ function productStatsForProcess(m, processName){
 }
 function drawDetailBars(id,items,mode='count'){
   const el=$(id); el.innerHTML='';
-  const w=el.clientWidth||520, h=el.clientHeight||230, m={t:14,r:58,b:18,l:180}, iw=w-m.l-m.r, rowH=Math.min(30,(h-m.t-m.b)/Math.max(1,items.length));
+  const w=el.clientWidth||520, h=el.clientHeight||230, m={t:14,r:76,b:18,l:180}, iw=w-m.l-m.r, rowH=Math.min(30,(h-m.t-m.b)/Math.max(1,items.length));
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('viewBox',`0 0 ${w} ${h}`); svg.setAttribute('preserveAspectRatio','none');
   const add=(tag,attrs,text='')=>{ let n=document.createElementNS('http://www.w3.org/2000/svg',tag); Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v)); if(text) n.textContent=text; svg.appendChild(n); return n; };
   const valueFor=item=>mode==='hours'?item.hours:item.count;
@@ -1069,7 +1057,7 @@ function drawDetailBars(id,items,mode='count'){
     add('text',{x:10,y:y+rowH*.52,'font-size':9.5,fill:'#152443','font-weight':800},trunc(item.product,27));
     add('rect',{x:m.l,y:y,width:iw,height:rowH-8,rx:7,fill:'#edf2f8'});
     add('rect',{x:m.l,y:y,width:bw,height:rowH-8,rx:7,fill:mode==='hours'?'#768fcd':'#26489a'});
-    add('text',{x:m.l+bw+6,y:y+rowH*.52,'font-size':9.3,fill:'#627291','font-weight':800},mode==='hours'?`${fmt(value,1)} h`:value);
+    add('text',{x:w-12,y:y+rowH*.52,'text-anchor':'end','font-size':9.3,fill:'#627291','font-weight':800},mode==='hours'?`${fmt(value,1)} h`:value);
   });
   el.appendChild(svg);
 }
@@ -1096,8 +1084,7 @@ function renderProductDetail(){
   $('detailCostSub').textContent=costPer?`${money(costPer)} por reformulacion`:'Configure el costo unitario';
   drawDetailBars('detailProductBars',products,'count');
   drawDetailBars('detailProductHours',products,'hours');
-  $('detailProductTable').innerHTML=products.slice(0,10).map(p=>`<tr><td class="name">${trunc(p.product,32)}</td><td>${p.count}</td><td>${p.finished}</td><td>${fmt(p.hours,1)} h</td><td>${money(p.count*costPer)}</td><td>${p.operators.join(', ')||'-'}</td></tr>`).join('') || '<tr><td colspan="6">Sin reformulaciones en el periodo seleccionado.</td></tr>';
-  $('detailRecentTable').innerHTML=rows.slice(0,10).map(a=>`<tr><td>${a.fin||a.inicio||'-'}</td><td class="name">${trunc(productLabel(a.producto),26)}</td><td>${a.operador||'-'}</td><td>${fmt(a.horas,1)} h</td><td>${a.estado||'-'}</td></tr>`).join('') || '<tr><td colspan="5">Sin registros recientes.</td></tr>';
+  $('detailProductTable').innerHTML=products.slice(0,10).map(p=>`<tr><td class="name">${trunc(p.product,42)}</td><td>${p.count}</td><td>${p.finished}</td><td>${fmt(p.hours,1)} h</td><td>${money(p.count*costPer)}</td><td>${p.operators.join(', ')||'-'}</td></tr>`).join('') || '<tr><td colspan="6">Sin reformulaciones en el periodo seleccionado.</td></tr>';
   $('detailFooter').textContent=`${products.length} productos | ${totalCount} reformulaciones | ${totalFinished} finalizadas | ${fmt(totalHours,1)} h | Costo estimado ${money(totalCount*costPer)}`;
 }
 function openProcessDetail(processName){
