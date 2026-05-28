@@ -59,7 +59,8 @@ body.authLocked #filtersPage,body.authLocked .pageWrap{display:none!important}
 #improvementSheet{width:1123px;height:794px;border-radius:18px;page:dashPage}.improveInner{height:100%;padding:15px;display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;gap:9px}.compareControls{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;border:1px solid var(--line);border-radius:14px;background:#fbfcff;padding:10px}.miniFields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.miniFields label{display:block;color:var(--muted);font-size:9px;font-weight:900;text-transform:uppercase;margin-bottom:4px}.miniFields input{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff}.quickBtns{display:flex;gap:7px;flex-wrap:wrap}.quickBtns .btn{padding:8px 10px;border-radius:10px;font-size:11px}.compareKpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.compareKpi{border:1px solid var(--line);border-radius:14px;background:#fff;padding:9px 10px;min-height:78px}.compareKpi span{display:block;color:var(--muted);font-size:9px;font-weight:900;text-transform:uppercase}.compareKpi b{display:block;color:var(--blue-dark);font-size:17px;line-height:1.05;margin-top:6px}.compareKpi small{display:block;color:var(--muted);font-size:9.5px;line-height:1.18;margin-top:4px}.deltaGood{color:var(--green)!important}.deltaBad{color:var(--red)!important}.compareGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;min-height:0}.compareCard{border:1px solid var(--line);border-radius:15px;background:#fff;padding:9px;display:flex;flex-direction:column;min-height:0}.compareCard h3{margin:0;color:var(--blue-dark);font-size:14.2px}.compareCard p{margin:3px 0 6px;color:var(--muted);font-size:9.8px}.compareChart{flex:1;min-height:0;border-radius:12px;background:#fbfcff;overflow:hidden}.compareChart svg{width:100%;height:100%;display:block}.compareSummary{display:grid;grid-template-columns:1fr 1fr;gap:9px}.summaryBox{border:1px solid var(--line);border-radius:12px;background:#fafcff;padding:9px;font-size:10.4px;line-height:1.28}.summaryBox b{color:var(--blue-dark)}
 #emptyState{display:none;align-items:center;justify-content:center;text-align:center;font-weight:800;color:var(--muted);border:1px dashed var(--line);border-radius:12px;background:#fbfcff;height:100%}
 @page dashPage{size:A4 landscape;margin:8mm} @page analysisPage{size:A4 portrait;margin:8mm}
-@media print{body{background:#fff!important} #authPage,#filtersPage,.topbar{display:none!important} .pageWrap{padding:0!important;display:block!important} .sheet{box-shadow:none!important;border:none!important;border-radius:0!important} body.printDash #analysisWrap,body.printDash #managerWrap,body.printDash #improvementWrap{display:none!important} body.printManager #dashboardWrap,body.printManager #analysisWrap,body.printManager #improvementWrap{display:none!important} body.printAnalysis #dashboardWrap,body.printAnalysis #managerWrap,body.printAnalysis #improvementWrap{display:none!important} body.printImprove #dashboardWrap,body.printImprove #managerWrap,body.printImprove #analysisWrap{display:none!important} }
+@media print{body{background:#fff!important} #authPage,#filtersPage,.topbar{display:none!important} .pageWrap{padding:0!important;display:block!important} .sheet{box-shadow:none!important;border:none!important;border-radius:0!important} body.printDash #analysisWrap,body.printDash #managerWrap,body.printDash #improvementWrap,body.printDash #productDetailWrap{display:none!important} body.printManager #dashboardWrap,body.printManager #analysisWrap,body.printManager #improvementWrap,body.printManager #productDetailWrap{display:none!important} body.printAnalysis #dashboardWrap,body.printAnalysis #managerWrap,body.printAnalysis #improvementWrap,body.printAnalysis #productDetailWrap{display:none!important} body.printImprove #dashboardWrap,body.printImprove #managerWrap,body.printImprove #analysisWrap,body.printImprove #productDetailWrap{display:none!important} body.printDetail #dashboardWrap,body.printDetail #managerWrap,body.printDetail #analysisWrap,body.printDetail #improvementWrap{display:none!important} }
+.drillHint{font-size:9px;fill:#627291;font-weight:800}.drillCursor{cursor:pointer}.detailSheet{width:1123px;min-height:794px;border-radius:18px;padding:15px}.detailInner{display:grid;grid-template-rows:auto auto minmax(0,260px) minmax(0,1fr) auto;gap:10px}.detailControls{display:flex;justify-content:space-between;align-items:end;gap:14px;border:1px solid var(--line);border-radius:14px;background:#fbfcff;padding:10px}.detailControls .field{min-width:230px}.detailControls input{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}.detailKpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.detailKpi{border:1px solid var(--line);border-radius:14px;background:#fff;padding:9px 10px;min-height:72px}.detailKpi span{display:block;color:var(--muted);font-size:9.4px;font-weight:900;text-transform:uppercase;line-height:1.18}.detailKpi b{display:block;color:var(--blue-dark);font-size:18px;line-height:1.05;margin-top:6px}.detailKpi small{display:block;color:var(--muted);font-size:9.5px;line-height:1.18;margin-top:4px}.detailGrid{display:grid;grid-template-columns:1.08fr .92fr;gap:9px;min-height:0}.detailCard{border:1px solid var(--line);border-radius:15px;background:#fff;padding:9px;display:flex;flex-direction:column;min-height:0}.detailCard h3{margin:0;color:var(--blue-dark);font-size:14.2px}.detailCard p{margin:3px 0 6px;color:var(--muted);font-size:9.8px;line-height:1.18}.detailChart{flex:1;min-height:0;border-radius:12px;background:#fbfcff;overflow:hidden}.detailChart svg{width:100%;height:100%;display:block}.detailTableWrap{flex:1;overflow:hidden;border:1px solid #e4eaf5;border-radius:12px}.detailTableWrap table{font-size:10.5px}.detailTableWrap th,.detailTableWrap td{padding:5.7px 7px}.detailTableWrap th{font-size:9.4px}.detailFooter{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:10px}.detailFooter strong{color:var(--blue-dark)}
 </style>
 </head>
 <body class="authLocked">
@@ -269,6 +270,87 @@ body.authLocked #filtersPage,body.authLocked .pageWrap{display:none!important}
   </div>
 </section>
 
+<section id="productDetailWrap" class="pageWrap">
+  <div class="topbar">
+    <strong id="detailTopTitle">Detalle por producto</strong>
+    <div class="actions">
+      <button class="btn secondary" id="backManagerFromDetail">Dashboard Gerencial</button>
+      <button class="btn secondary" id="backFiltersD">Filtros</button>
+      <button class="btn primary" id="saveDetailPdf">PDF</button>
+    </div>
+  </div>
+  <div id="productDetailSheet" class="sheet detailSheet">
+    <div class="detailInner">
+      <div class="managerHead">
+        <div>
+          <div class="managerMark">WESCO Pinturas | I+D</div>
+          <div class="managerTitle">
+            <h2 id="detailTitle">Detalle de Reformulaciones por producto</h2>
+            <p id="detailSubtitle">Vista de profundidad para identificar productos que concentran reformulaciones, horas y costo estimado.</p>
+          </div>
+        </div>
+        <div class="managerMeta" id="detailMeta"></div>
+      </div>
+
+      <div class="detailControls">
+        <div>
+          <span class="pill" id="detailScope">Proceso: Reformulaciones</span>
+        </div>
+        <div class="field">
+          <label>Costo estimado por reformulacion</label>
+          <input type="number" id="reformCostInput" min="0" step="0.01" placeholder="0,00" />
+        </div>
+      </div>
+
+      <div class="detailKpis">
+        <div class="detailKpi"><span>Productos impactados</span><b id="detailProducts">0</b><small>Productos con registros</small></div>
+        <div class="detailKpi"><span>Reformulaciones</span><b id="detailActivities">0</b><small>Actividades trazadas</small></div>
+        <div class="detailKpi"><span>Horas invertidas</span><b id="detailHours">0 h</b><small>Tiempo laboral registrado</small></div>
+        <div class="detailKpi"><span>Producto dominante</span><b id="detailDominant">-</b><small id="detailDominantSub"></small></div>
+        <div class="detailKpi"><span>Costo estimado</span><b id="detailCost">0,00</b><small id="detailCostSub">Segun costo unitario</small></div>
+      </div>
+
+      <div class="detailGrid">
+        <div class="detailCard">
+          <h3>Productos con mas reformulaciones</h3>
+          <p>Conteo de actividades por producto para ubicar donde se repite el trabajo.</p>
+          <div class="detailChart" id="detailProductBars"></div>
+        </div>
+        <div class="detailCard">
+          <h3>Horas invertidas por producto</h3>
+          <p>Tiempo registrado en reformulaciones por producto.</p>
+          <div class="detailChart" id="detailProductHours"></div>
+        </div>
+      </div>
+
+      <div class="detailGrid">
+        <div class="detailCard">
+          <h3>Lectura por producto</h3>
+          <p>Productos ordenados por numero de reformulaciones.</p>
+          <div class="detailTableWrap">
+            <table>
+              <thead><tr><th>Producto</th><th>Refs.</th><th>Finalizadas</th><th>Horas</th><th>Costo est.</th><th>Operadores</th></tr></thead>
+              <tbody id="detailProductTable"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="detailCard">
+          <h3>Ultimas reformulaciones registradas</h3>
+          <p>Detalle operativo de las actividades mas recientes.</p>
+          <div class="detailTableWrap">
+            <table>
+              <thead><tr><th>Fecha</th><th>Producto</th><th>Operador</th><th>Horas</th><th>Estado</th></tr></thead>
+              <tbody id="detailRecentTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="detailFooter"><span id="detailFooter"></span><span>Vista de profundidad para costos y mejora continua</span></div>
+    </div>
+  </div>
+</section>
+
 <section id="improvementWrap" class="pageWrap">
   <div class="topbar">
     <strong>Mejora Continua</strong>
@@ -409,9 +491,11 @@ const COLLECTION_NAME = "wesco_id_activities";
 const DASHBOARD_ACCESS_CODE = "MIA381";
 const DASHBOARD_ACCESS_KEY = "wesco_dashboard_access_ok_v1";
 const STORAGE_KEY = "wesco_dashboard_activities_cache_v1";
+const REFORM_COST_KEY = "wesco_reformulacion_costo_estimado_v1";
 let DATA = [];
 let rawActivities = [];
 let unsubscribeCloud = null;
+let currentDetailProcess = "Reformulaciones";
 const OPERATORS = ["Alexis", "Andrew", "Erick", "Joss", "Rafa", "Steffy"];
 const REDUCED_SCHEDULE = new Set(["Alexis", "Erick"]);
 const STANDARD_DAY_START_HOUR = 7;
@@ -786,10 +870,16 @@ function drawManagerBars(id,items,opts={}){
   const max=Math.max(1,...items.map(x=>x.value||0));
   items.slice(0,7).forEach((item,i)=>{
     const y=m.t+i*rowH+3, bw=(item.value/max)*iw;
-    add('text',{x:10,y:y+rowH*.52,'font-size':9.6,fill:'#152443','font-weight':800},trunc(item.label,28));
-    add('rect',{x:m.l,y:y,width:iw,height:rowH-7,rx:7,fill:'#edf2f8'});
-    add('rect',{x:m.l,y:y,width:bw,height:rowH-7,rx:7,fill:item.color||PIE_COLORS[i%PIE_COLORS.length]});
-    add('text',{x:m.l+bw+6,y:y+rowH*.52,'font-size':9.5,fill:'#627291','font-weight':800},opts.percent?pct(item.value,0):fmt(item.value,1)+' h');
+    const nodes=[
+      add('text',{x:10,y:y+rowH*.52,'font-size':9.6,fill:'#152443','font-weight':800},trunc(item.label,28)),
+      add('rect',{x:m.l,y:y,width:iw,height:rowH-7,rx:7,fill:'#edf2f8'}),
+      add('rect',{x:m.l,y:y,width:bw,height:rowH-7,rx:7,fill:item.color||PIE_COLORS[i%PIE_COLORS.length]}),
+      add('text',{x:m.l+bw+6,y:y+rowH*.52,'font-size':9.5,fill:'#627291','font-weight':800},opts.percent?pct(item.value,0):fmt(item.value,1)+' h')
+    ];
+    if(item.drilldown){
+      nodes.forEach(n=>{ n.classList.add('drillCursor'); n.addEventListener('click',()=>openProcessDetail(item.drilldown)); });
+      add('text',{x:w-12,y:y+rowH*.52,'text-anchor':'end','font-size':8.8,fill:'#627291','font-weight':800,class:'drillHint'},'detalle');
+    }
   });
   el.appendChild(svg);
 }
@@ -932,6 +1022,88 @@ function drawDailyLine(days){
   add('rect',{x:lx+104,y:ly-8,width:9,height:9,rx:2,fill:'#f2cd00'}); add('text',{x:lx+119,y:ly,'font-size':9.6,fill:'#152443'},'100% esperado');
   el.appendChild(svg);
 }
+function money(n){
+  return Number(n||0).toLocaleString('es-EC',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function getReformCost(){
+  const value=Number($('reformCostInput')?.value || localStorage.getItem(REFORM_COST_KEY) || 0);
+  return Number.isFinite(value) && value>0 ? value : 0;
+}
+function productLabel(value){
+  const label=String(value||'').trim();
+  return label || 'Sin producto especificado';
+}
+function detailRowsForProcess(m, processName){
+  const target=normalizedText(processName);
+  return activitySummaries(m.data)
+    .filter(a=>!a.pausa && normalizedText(a.proceso)===target)
+    .sort((a,b)=>String(b.fin||b.inicio).localeCompare(String(a.fin||a.inicio)));
+}
+function productStatsForProcess(m, processName){
+  const rows=detailRowsForProcess(m, processName);
+  const groups=new Map();
+  rows.forEach(a=>{
+    const key=productLabel(a.producto);
+    if(!groups.has(key)) groups.set(key,{product:key,count:0,finished:0,hours:0,operators:new Set(),first:a.inicio,last:a.fin,recent:[]});
+    const g=groups.get(key);
+    g.count+=1;
+    g.finished+=a.finalizada?1:0;
+    g.hours+=Number(a.horas)||0;
+    if(a.operador) g.operators.add(a.operador);
+    if(a.inicio && (!g.first || a.inicio<g.first)) g.first=a.inicio;
+    if(a.fin && (!g.last || a.fin>g.last)) g.last=a.fin;
+    g.recent.push(a);
+  });
+  const products=[...groups.values()].map(g=>({...g,operators:[...g.operators].sort()})).sort((a,b)=>b.count-a.count || b.hours-a.hours);
+  return {rows,products};
+}
+function drawDetailBars(id,items,mode='count'){
+  const el=$(id); el.innerHTML='';
+  const w=el.clientWidth||520, h=el.clientHeight||230, m={t:14,r:58,b:18,l:180}, iw=w-m.l-m.r, rowH=Math.min(30,(h-m.t-m.b)/Math.max(1,items.length));
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('viewBox',`0 0 ${w} ${h}`); svg.setAttribute('preserveAspectRatio','none');
+  const add=(tag,attrs,text='')=>{ let n=document.createElementNS('http://www.w3.org/2000/svg',tag); Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v)); if(text) n.textContent=text; svg.appendChild(n); return n; };
+  const valueFor=item=>mode==='hours'?item.hours:item.count;
+  const max=Math.max(1,...items.map(valueFor));
+  items.slice(0,8).forEach((item,i)=>{
+    const y=m.t+i*rowH+4, value=valueFor(item), bw=(value/max)*iw;
+    add('text',{x:10,y:y+rowH*.52,'font-size':9.5,fill:'#152443','font-weight':800},trunc(item.product,27));
+    add('rect',{x:m.l,y:y,width:iw,height:rowH-8,rx:7,fill:'#edf2f8'});
+    add('rect',{x:m.l,y:y,width:bw,height:rowH-8,rx:7,fill:mode==='hours'?'#768fcd':'#26489a'});
+    add('text',{x:m.l+bw+6,y:y+rowH*.52,'font-size':9.3,fill:'#627291','font-weight':800},mode==='hours'?`${fmt(value,1)} h`:value);
+  });
+  el.appendChild(svg);
+}
+function renderProductDetail(){
+  const m=computeMetrics();
+  const processName=currentDetailProcess || 'Reformulaciones';
+  const {rows,products}=productStatsForProcess(m, processName);
+  const costPer=getReformCost();
+  const totalHours=products.reduce((s,p)=>s+p.hours,0);
+  const totalCount=products.reduce((s,p)=>s+p.count,0);
+  const totalFinished=products.reduce((s,p)=>s+p.finished,0);
+  const dominant=products[0]||null;
+  $('detailTopTitle').textContent=`Detalle | ${processName}`;
+  $('detailTitle').textContent=`Detalle de ${processName} por producto`;
+  $('detailSubtitle').textContent='Vista de profundidad para identificar productos que concentran actividades, horas y costo estimado.';
+  $('detailScope').textContent=`Proceso: ${processName}`;
+  $('detailMeta').innerHTML=`<strong>Periodo:</strong> ${m.start} a ${m.end}<br/><strong>Operadores:</strong> ${m.ops.join(', ')||'Ninguno'}<br/><strong>Lectura:</strong> producto, volumen, horas y costo estimado`;
+  $('detailProducts').textContent=products.length;
+  $('detailActivities').textContent=totalCount;
+  $('detailHours').textContent=`${fmt(totalHours,1)} h`;
+  $('detailDominant').textContent=dominant?trunc(dominant.product,18):'-';
+  $('detailDominantSub').textContent=dominant?`${dominant.count} refs. | ${fmt(dominant.hours,1)} h`:'Sin datos';
+  $('detailCost').textContent=money(totalCount*costPer);
+  $('detailCostSub').textContent=costPer?`${money(costPer)} por reformulacion`:'Configure el costo unitario';
+  drawDetailBars('detailProductBars',products,'count');
+  drawDetailBars('detailProductHours',products,'hours');
+  $('detailProductTable').innerHTML=products.slice(0,10).map(p=>`<tr><td class="name">${trunc(p.product,32)}</td><td>${p.count}</td><td>${p.finished}</td><td>${fmt(p.hours,1)} h</td><td>${money(p.count*costPer)}</td><td>${p.operators.join(', ')||'-'}</td></tr>`).join('') || '<tr><td colspan="6">Sin reformulaciones en el periodo seleccionado.</td></tr>';
+  $('detailRecentTable').innerHTML=rows.slice(0,10).map(a=>`<tr><td>${a.fin||a.inicio||'-'}</td><td class="name">${trunc(productLabel(a.producto),26)}</td><td>${a.operador||'-'}</td><td>${fmt(a.horas,1)} h</td><td>${a.estado||'-'}</td></tr>`).join('') || '<tr><td colspan="5">Sin registros recientes.</td></tr>';
+  $('detailFooter').textContent=`${products.length} productos | ${totalCount} reformulaciones | ${totalFinished} finalizadas | ${fmt(totalHours,1)} h | Costo estimado ${money(totalCount*costPer)}`;
+}
+function openProcessDetail(processName){
+  currentDetailProcess=processName || 'Reformulaciones';
+  show('detail');
+}
 function renderManager(m){
   const gm=buildManagerMetrics(m);
   const dominant=gm.processStats[0]||null;
@@ -947,7 +1119,7 @@ function renderManager(m){
   $('mgDominantSub').textContent=dominant?`${pct(dominant.share,0)} del tiempo | ${dominant.count} acts.`:'Sin datos';
   $('mgMultiday').textContent=pct(gm.activities.length?gm.multi.length/gm.activities.length*100:0,0);
   $('mgMultidaySub').textContent=`${gm.multi.length} actividades pasaron de un dia`;
-  drawManagerBars('mgProcessBars', gm.processStats.slice(0,7).map(x=>({label:x.label,value:x.hours})));
+  drawManagerBars('mgProcessBars', gm.processStats.slice(0,7).map(x=>({label:x.label,value:x.hours,drilldown:normalizedText(x.label)==='REFORMULACIONES'?'Reformulaciones':null})));
   const totalMix=gm.mix.reduce((s,x)=>s+x.value,0)||1;
   drawManagerBars('mgTimeMixBars', gm.mix.map(x=>({label:x.label,value:x.value/totalMix*100,color:x.color})), {percent:true});
   $('mgProcessTable').innerHTML=gm.processStats.slice(0,8).map(p=>`<tr><td class="name">${trunc(p.label,30)}</td><td>${p.count}</td><td>${fmt(p.hours,1)}</td><td>${pct(p.share,0)}</td><td>${fmt(p.avg,1)}</td><td class="riskOk">${p.best?fmtDuration(p.best.horas).replace(' h',''):'-'}</td><td class="riskHigh">${p.worst?fmtDuration(p.worst.horas).replace(' h',''):'-'}</td></tr>`).join('');
@@ -988,6 +1160,7 @@ function renderDashboard(){
   renderManager(m);
   renderManagementAnalysis(m);
   if($('improvementWrap') && $('improvementWrap').style.display==='block') renderImprovement();
+  if($('productDetailWrap') && $('productDetailWrap').style.display==='block') renderProductDetail();
 }
 function renderAnalysis(m){
   $('docMeta').textContent=`Periodo analizado: ${m.start} a ${m.end} · Operadores: ${m.ops.join(', ')} · Días con registro: ${m.daysWithRecords}`;
@@ -1177,11 +1350,12 @@ function show(page){
   $('filtersPage').style.display=page==='filters'?'flex':'none';
   $('dashboardWrap').style.display=page==='dash'?'block':'none';
   $('managerWrap').style.display=page==='manager'?'block':'none';
+  $('productDetailWrap').style.display=page==='detail'?'block':'none';
   $('improvementWrap').style.display=page==='improve'?'block':'none';
   $('analysisWrap').style.display=page==='analysis'?'block':'none';
-  document.body.classList.remove('printAnalysis','printDash','printManager','printImprove');
-  document.body.classList.add(page==='analysis'?'printAnalysis':(page==='manager'?'printManager':(page==='improve'?'printImprove':'printDash')));
-  if(page!=='filters') setTimeout(renderDashboard,50);
+  document.body.classList.remove('printAnalysis','printDash','printManager','printImprove','printDetail');
+  document.body.classList.add(page==='analysis'?'printAnalysis':(page==='manager'?'printManager':(page==='improve'?'printImprove':(page==='detail'?'printDetail':'printDash'))));
+  if(page!=='filters') setTimeout(page==='detail'?renderProductDetail:renderDashboard,50);
 }
 function unlockDashboard(){
   sessionStorage.setItem(DASHBOARD_ACCESS_KEY, "1");
@@ -1227,7 +1401,7 @@ function canOpenView(){
 $('openDash').onclick=()=>{ if(canOpenView()) show('dash'); };
 $('openManager').onclick=()=>{ if(canOpenView()) show('manager'); };
 $('openImprove').onclick=()=>{ if(canOpenView()) show('improve'); };
-$('backFilters1').onclick=$('backFilters2').onclick=$('backFiltersM').onclick=$('backFiltersC').onclick=()=>show('filters');
+$('backFilters1').onclick=$('backFilters2').onclick=$('backFiltersM').onclick=$('backFiltersC').onclick=$('backFiltersD').onclick=()=>show('filters');
 $('openAnalysis').onclick=()=>show('analysis');
 $('openDash2').onclick=()=>show('dash');
 $('openManagerFromDash').onclick=$('openManagerFromAnalysis').onclick=()=>show('manager');
@@ -1237,6 +1411,12 @@ $('openAnalysisFromManager').onclick=()=>show('analysis');
 $('openDashFromImprove').onclick=()=>show('dash');
 $('openManagerFromImprove').onclick=()=>show('manager');
 $('openAnalysisFromImprove').onclick=()=>show('analysis');
+$('backManagerFromDetail').onclick=()=>show('manager');
+$('reformCostInput').value=localStorage.getItem(REFORM_COST_KEY)||'';
+$('reformCostInput').addEventListener('input',()=>{
+  localStorage.setItem(REFORM_COST_KEY,$('reformCostInput').value||'0');
+  renderProductDetail();
+});
 $('mcCompareStart').addEventListener('change',renderImprovement);
 $('mcCompareEnd').addEventListener('change',renderImprovement);
 $('mcPrevWeek').onclick=()=>setPreviousWindow(7);
@@ -1246,6 +1426,7 @@ $('saveDashPdf').onclick=()=>exportElement('dashSheet','dashboard_comparativo_we
 $('saveManagerPdf').onclick=()=>exportElement('managerSheet','dashboard_gerencial_wesco_v1.pdf','landscape');
 $('saveImprovePdf').onclick=()=>exportElement('improvementSheet','mejora_continua_wesco_v1.pdf','landscape');
 $('saveAnalysisPdf').onclick=()=>exportElement('analysisSheet','informe_gerencial_wesco_v3.pdf','portrait');
+$('saveDetailPdf').onclick=()=>exportElement('productDetailSheet','detalle_reformulaciones_producto_wesco_v1.pdf','landscape');
 $('dashboardAccessBtn').onclick=validateDashboardAccess;
 $('dashboardAccessCode').addEventListener('keydown',e=>{ if(e.key==='Enter') validateDashboardAccess(); });
 if(sessionStorage.getItem(DASHBOARD_ACCESS_KEY)==='1') unlockDashboard();
@@ -1254,6 +1435,7 @@ if(location.hash==='#dashboard') show('dash');
 if(location.hash==='#manager') show('manager');
 if(location.hash==='#improvement') show('improve');
 if(location.hash==='#analysis') show('analysis');
+if(location.hash==='#reformulaciones') openProcessDetail('Reformulaciones');
 </script>
 </body>
 </html>
