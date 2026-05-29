@@ -356,14 +356,14 @@ body.authLocked #filtersPage,body.authLocked .pageWrap{display:none!important}
       </div>
       <div class="compareControls">
         <div>
-          <h3 style="margin:0 0 6px;color:var(--blue-dark);font-size:13px">Periodo actual</h3>
+          <h3 style="margin:0 0 6px;color:var(--blue-dark);font-size:13px">Periodo a evaluar</h3>
           <div class="miniFields">
             <div><label>Desde</label><input type="date" id="mcCurrentStart" /></div>
             <div><label>Hasta</label><input type="date" id="mcCurrentEnd" /></div>
           </div>
         </div>
         <div>
-          <h3 style="margin:0 0 6px;color:var(--blue-dark);font-size:13px">Periodo de analisis</h3>
+          <h3 style="margin:0 0 6px;color:var(--blue-dark);font-size:13px">Periodo de referencia</h3>
           <div class="miniFields">
             <div><label>Desde</label><input type="date" id="mcCompareStart" /></div>
             <div><label>Hasta</label><input type="date" id="mcCompareEnd" /></div>
@@ -1345,7 +1345,7 @@ function renderImprovement(){
   const processRows=processChangeRows(cg.processStats,pg.processStats);
   const biggestUp=processRows.filter(r=>r.delta>0).sort((a,b)=>b.delta-a.delta)[0];
   const biggestDown=processRows.filter(r=>r.delta<0).sort((a,b)=>a.delta-b.delta)[0];
-  $('mcMeta').innerHTML=`<strong>Actual:</strong> ${start} a ${end}<br/><strong>Analisis:</strong> ${compareStart} a ${compareEnd}<br/><strong>Dias laborables:</strong> ${current.workdays} actual | ${previous.workdays} analisis`;
+  $('mcMeta').innerHTML=`<strong>Evaluado:</strong> ${start} a ${end}<br/><strong>Referencia:</strong> ${compareStart} a ${compareEnd}<br/><strong>Dias laborables:</strong> ${current.workdays} evaluado | ${previous.workdays} referencia`;
   $('mcHours').textContent=`${fmt(current.totalUsed,1)} h`;
   setDelta('mcHoursDelta',current.totalUsed-previous.totalUsed,' h',true,1);
   $('mcCoverage').textContent=cg.processStats.length;
