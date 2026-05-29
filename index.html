@@ -1284,6 +1284,18 @@ function ensureImprovementDates(){
     $('mcCompareEnd').value=prevEnd<MIN_DATE?MIN_DATE:prevEnd;
   }
 }
+function syncImprovementEvaluationFromFilters(){
+  const start=$('startDate').value||MIN_DATE, end=$('endDate').value||MAX_DATE;
+  $('mcCurrentStart').value=start;
+  $('mcCurrentEnd').value=end;
+  if(!$('mcCompareStart').value || !$('mcCompareEnd').value || $('mcCompareEnd').value>=start){
+    const days=rangeDaysInclusive(start,end);
+    const prevEnd=addDaysIso(start,-1);
+    const prevStart=addDaysIso(prevEnd,-days+1);
+    $('mcCompareStart').value=prevStart<MIN_DATE?MIN_DATE:prevStart;
+    $('mcCompareEnd').value=prevEnd<MIN_DATE?MIN_DATE:prevEnd;
+  }
+}
 function drawCompareBars(id,rows){
   const el=$(id); el.innerHTML='';
   const w=el.clientWidth||520, h=el.clientHeight||190, m={t:18,r:24,b:28,l:140}, iw=w-m.l-m.r, rowH=(h-m.t-m.b)/Math.max(1,rows.length);
@@ -1382,6 +1394,7 @@ async function exportElement(elementId, filename, orientation){
 }
 function show(page){
   if(page!=='filters' && !DATA.length){ setSourceStatus('Sin registros para analizar'); }
+  if(page==='improve') syncImprovementEvaluationFromFilters();
   $('filtersPage').style.display=page==='filters'?'flex':'none';
   $('dashboardWrap').style.display=page==='dash'?'block':'none';
   $('managerWrap').style.display=page==='manager'?'block':'none';
