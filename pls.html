@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WESCO | Registro simple de tiempos</title>
+  <style>
+    :root {
+      --navy: #12304a;
+      --blue: #176b87;
+      --teal: #0f8b8d;
+      --orange: #e99534;
+      --green: #298b61;
+      --ink: #243742;
+      --muted: #6f818b;
+      --line: #d9e4e8;
+      --soft: #f2f6f7;
+      --surface: #ffffff;
+      --shadow: 0 10px 28px rgba(18, 48, 74, .09);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #edf3f5;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 20px 28px;
+      color: #fff;
+      background: var(--navy);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand strong {
+      font-size: 24px;
+      letter-spacing: 2px;
+    }
+
+    .brand span {
+      padding-left: 16px;
+      border-left: 1px solid rgba(255,255,255,.26);
+      color: #c5dae2;
+      font-size: 13px;
+    }
+
+    .clock {
+      color: #d9e8ed;
+      font-size: 13px;
+      text-align: right;
+    }
+
+    main {
+      width: min(1240px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 28px 0 42px;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: 7px; color: var(--navy); font-size: 28px; }
+    h2 { margin-bottom: 14px; color: var(--navy); font-size: 20px; }
+    h3 { margin-bottom: 5px; color: var(--navy); font-size: 16px; }
+    .muted { color: var(--muted); }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .hero p { margin-bottom: 0; color: var(--muted); font-size: 14px; }
+
+    .btn {
+      padding: 11px 15px;
+      border: 0;
+      border-radius: 7px;
+      color: #fff;
+      background: var(--blue);
+      font-weight: 700;
+    }
+
+    .btn:hover { background: #145e77; }
+
+    .btn.primary {
+      padding: 13px 18px;
+      white-space: nowrap;
+    }
+
+    .btn.secondary {
+      color: var(--navy);
+      background: #e3edf0;
+    }
+
+    .btn.secondary:hover { background: #d4e4e9; }
+
+    .btn.action {
+      width: 100%;
+      margin-top: 15px;
+      padding: 13px 14px;
+      background: var(--green);
+    }
+
+    .btn.action:hover { background: #237851; }
+
+    .panel, .stat, .area, .order-card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 13px;
+      margin-bottom: 20px;
+    }
+
+    .stat { padding: 15px; }
+    .stat span { color: var(--muted); font-size: 12px; }
+    .stat strong {
+      display: block;
+      margin-top: 5px;
+      color: var(--navy);
+      font-size: 24px;
+    }
+
+    .panel {
+      margin-bottom: 20px;
+      padding: 19px;
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .area {
+      position: relative;
+      padding: 15px;
+      border-top: 4px solid var(--blue);
+      box-shadow: none;
+    }
+
+    .area:nth-child(2) { border-top-color: var(--orange); }
+    .area:nth-child(3) { border-top-color: var(--green); }
+    .area:nth-child(4) { border-top-color: #7c68a8; }
+    .area:nth-child(5) { border-top-color: var(--teal); }
+
+    .area:not(:last-child)::after {
+      position: absolute;
+      top: 46%;
+      right: -18px;
+      z-index: 2;
+      color: var(--blue);
+      content: "›";
+      font-size: 31px;
+      font-weight: 700;
+    }
+
+    .step {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .7px;
+      text-transform: uppercase;
+    }
+
+    .area p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .rule {
+      margin: 15px 0 0;
+      padding: 11px 13px;
+      border-radius: 7px;
+      color: #38606d;
+      background: #edf7f8;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 { margin-bottom: 0; }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .filter {
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      color: var(--muted);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .filter.active {
+      border-color: var(--blue);
+      color: #fff;
+      background: var(--blue);
+    }
+
+    .orders {
+      display: grid;
+      gap: 12px;
+    }
+
+    .order-card {
+      display: grid;
+      grid-template-columns: 190px 1fr 205px;
+      gap: 17px;
+      padding: 16px;
+      box-shadow: none;
+    }
+
+    .order-meta strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--navy);
+      font-size: 17px;
+    }
+
+    .order-meta span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 9px;
+      padding: 5px 9px;
+      border-radius: 20px;
+      color: #165c76;
+      background: #dceff6;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .tag.mp { color: #865415; background: #fff0d7; }
+    .tag.sc { color: #206648; background: #dff3e7; }
+    .tag.quality { color: #5e4a85; background: #eee8f8; }
+    .tag.storage { color: #256b6d; background: #def3f3; }
+    .tag.done { color: #fff; background: var(--green); }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 9px;
+    }
+
+    .time-box {
+      padding: 9px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fbfdfd;
+    }
+
+    .time-box b {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--navy);
+      font-size: 12px;
+    }
+
+    .time-box small {
+      display: block;
+      min-height: 16px;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .time-box .stamp + small { margin-top: 7px; }
+
+    .stamp {
+      display: block;
+      color: var(--ink);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .stamp.pending { color: #9aa8ae; }
+
+    .next {
+      align-self: center;
+      padding: 12px;
+      border-radius: 8px;
+      background: var(--soft);
+    }
+
+    .next span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+    }
+
+    .next p {
+      margin: 7px 0 0;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .complete {
+      color: var(--green) !important;
+      font-size: 14px !important;
+    }
+
+    .empty {
+      padding: 28px;
+      border: 1px dashed #c7d6dc;
+      border-radius: 8px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(18, 48, 74, .55);
+    }
+
+    .modal-backdrop.show { display: flex; }
+
+    .modal {
+      width: min(620px, 100%);
+      padding: 22px;
+      border-radius: 11px;
+      background: #fff;
+      box-shadow: 0 22px 55px rgba(0,0,0,.2);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+    }
+
+    label {
+      display: block;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    input, textarea {
+      width: 100%;
+      margin-top: 6px;
+      padding: 10px;
+      border: 1px solid #cbd9df;
+      border-radius: 6px;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .uppercase { text-transform: uppercase; }
+
+    .work-note {
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: #38606d;
+      background: #edf7f8;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .simple-orders {
+      display: grid;
+      gap: 11px;
+    }
+
+    .simple-card {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 16px;
+      align-items: center;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fff;
+    }
+
+    .simple-card strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--navy);
+      font-size: 19px;
+    }
+
+    .simple-card span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    textarea { min-height: 72px; resize: vertical; }
+    .wide { grid-column: 1 / -1; }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 9px;
+      margin-top: 17px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 10;
+      max-width: 330px;
+      padding: 13px 15px;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--navy);
+      box-shadow: var(--shadow);
+      font-size: 13px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: .2s ease;
+      pointer-events: none;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .access-screen {
+      min-height: calc(100vh - 68px);
+      padding: 42px 18px;
+      background: #edf3f5;
+    }
+
+    .access-wrap {
+      width: min(920px, 100%);
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .access-wrap h1 { margin-bottom: 8px; }
+
+    .access-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 25px;
+      text-align: left;
+    }
+
+    .access-card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--blue);
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .access-card:nth-child(2) { border-top-color: var(--orange); }
+    .access-card:nth-child(3) { border-top-color: var(--green); }
+    .access-card:nth-child(4) { border-top-color: #7c68a8; }
+
+    .access-card p {
+      min-height: 74px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .access-card .btn { width: 100%; }
+
+    .area-session {
+      color: #d9e8ed;
+      font-size: 13px;
+      text-align: right;
+    }
+
+    .back-btn {
+      margin-left: 10px;
+      padding: 7px 10px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 6px;
+      color: #fff;
+      background: transparent;
+      font-size: 12px;
+    }
+
+    @media (max-width: 1050px) {
+      .order-card { grid-template-columns: 185px 1fr; }
+      .next { grid-column: 1 / -1; }
+      .btn.action { width: auto; }
+    }
+
+    @media (max-width: 760px) {
+      .topbar, .hero, .section-head { align-items: flex-start; flex-direction: column; }
+      .stats { grid-template-columns: repeat(3, 1fr); }
+      .access-grid { grid-template-columns: repeat(2, 1fr); }
+      .process, .timeline, .order-card { grid-template-columns: 1fr; }
+      .area:not(:last-child)::after { display: none; }
+      .next { grid-column: auto; }
+      .btn.action { width: 100%; }
+    }
+
+    @media (max-width: 480px) {
+      main { width: min(100% - 22px, 1240px); padding-top: 18px; }
+      .topbar { padding: 17px; }
+      .brand { align-items: flex-start; flex-direction: column; gap: 5px; }
+      .brand span { padding-left: 0; border-left: 0; }
+      .stats, .form-grid { grid-template-columns: 1fr; }
+      .access-grid { grid-template-columns: 1fr; }
+      .simple-card { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <strong>WESCO</strong>
+      <span>Registro operativo de órdenes</span>
+    </div>
+    <div class="area-session">
+      <span id="clock"></span>
+      <span id="currentArea"></span>
+      <button class="back-btn" type="button" id="masterHub">Sistema maestro</button>
+      <button class="back-btn" type="button" id="changeArea" hidden>Cambiar área</button>
+    </div>
+  </header>
+
+  <section class="access-screen" id="accessScreen">
+    <div class="access-wrap">
+      <h1>Acceso por área</h1>
+      <p class="muted">Selecciona el puesto de trabajo. Cada área verá únicamente sus registros y su siguiente acción.</p>
+      <div class="access-grid">
+        <article class="access-card">
+          <h3>I+D</h3>
+          <p>Registra la recepción de la hoja física con los tres datos principales de la orden.</p>
+          <button class="btn" type="button" data-access="id">Ingresar a I+D</button>
+        </article>
+        <article class="access-card">
+          <h3>Materia Prima</h3>
+          <p>Confirma que recibió la hoja para iniciar la preparación de materia prima.</p>
+          <button class="btn" type="button" data-access="mp">Ingresar a Materia Prima</button>
+        </article>
+        <article class="access-card">
+          <h3>Sala de Control</h3>
+          <p>Confirma el inicio de producción cuando recibe la orden y los insumos preparados.</p>
+          <button class="btn" type="button" data-access="sc">Ingresar a Sala de Control</button>
+        </article>
+        <article class="access-card">
+          <h3>Calidad</h3>
+          <p>Confirma el inicio del análisis al recibir la primera muestra. El control técnico se gestionará por separado.</p>
+          <button class="btn" type="button" data-access="quality">Ingresar a Calidad</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <main id="appScreen" hidden>
+    <section class="hero">
+      <div>
+        <h1 id="areaTitle">Registro operativo</h1>
+        <p id="areaDescription">Cada área registra únicamente su trabajo.</p>
+      </div>
+      <button class="btn primary" id="openModal">+ Registrar hoja recibida</button>
+    </section>
+
+    <section class="panel" id="ordersPanel">
+      <div class="section-head">
+        <h2 id="ordersTitle">Órdenes pendientes</h2>
+        <span class="muted" id="areaHint"></span>
+      </div>
+      <div class="simple-orders" id="orders"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <section class="modal">
+      <div class="section-head">
+        <div>
+          <h2 id="modalTitle">Orden recibida en I+D</h2>
+          <p class="muted">Completa los datos mínimos de la hoja física.</p>
+        </div>
+        <button class="btn secondary" type="button" id="closeModal">Cerrar</button>
+      </div>
+      <form id="orderForm">
+        <div class="form-grid">
+          <label for="order">Tipo / N° de orden (lote)
+            <input id="order" name="order" inputmode="numeric" required placeholder="Ej. 41066">
+          </label>
+          <label for="product">Nombre del producto
+            <input class="uppercase" id="product" name="product" autocapitalize="characters" required placeholder="Ej. 8503">
+          </label>
+          <label for="description">Tipo de producto
+            <input class="uppercase" id="description" name="description" autocapitalize="characters" required placeholder="Ej. REMOVEDOR">
+          </label>
+        </div>
+        <div class="form-actions">
+          <button class="btn secondary" type="button" id="cancelModal">Cancelar</button>
+          <button class="btn" type="submit">Guardar recepción</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const STORAGE_KEY = "wesco_pl_orders_cache_v1";
+    const COLLECTION_NAME = "wesco_id_activities";
+    const PLS_RECORD_TYPE = "pls_order";
+    const PLS_DOC_PREFIX = "pls_";
+    const firebaseConfig = {
+      apiKey: "AIzaSyDxxT5JYhn3u7IAcIC9QkPDUIL0QYUePLA",
+      authDomain: "wesco-id-registro-actividades.firebaseapp.com",
+      projectId: "wesco-id-registro-actividades",
+      storageBucket: "wesco-id-registro-actividades.firebasestorage.app",
+      messagingSenderId: "1023632184894",
+      appId: "1:1023632184894:web:cde7dcb8641faaa736a36f"
+    };
+    const modal = document.getElementById("modalBackdrop");
+    const form = document.getElementById("orderForm");
+    const ordersContainer = document.getElementById("orders");
+    const toast = document.getElementById("toast");
+    let currentArea = null;
+    let cloudApi = null;
+
+    let orders = loadOrders();
+
+    function loadOrders() {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      return stored ? JSON.parse(stored) : [];
+    }
+
+    function saveOrders() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+    }
+
+    function persistCloud(order) {
+      if (!cloudApi) return;
+      cloudApi.setDoc(
+        cloudApi.doc(cloudApi.db, COLLECTION_NAME, `${PLS_DOC_PREFIX}${encodeURIComponent(order.id)}`),
+        order,
+        { merge: true }
+      ).catch((error) => {
+        console.warn("No se pudo sincronizar la orden PLs.", error);
+        showToast("Registro guardado localmente. Sin conexion con la base.");
+      });
+    }
+
+    function saveOrder(order) {
+      order.currentStage = stageOf(order);
+      order.updatedAt = new Date().toISOString();
+      const existing = orders.findIndex((item) => item.id === order.id);
+      if (existing >= 0) orders[existing] = order;
+      else orders.unshift(order);
+      saveOrders();
+      persistCloud(order);
+      refresh();
+    }
+
+    async function connectFirestore() {
+      try {
+        const appModule = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js");
+        const dbModule = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js");
+        const app = appModule.initializeApp(firebaseConfig);
+        const db = dbModule.getFirestore(app);
+        cloudApi = { db, doc: dbModule.doc, setDoc: dbModule.setDoc };
+        orders.forEach(persistCloud);
+        dbModule.onSnapshot(dbModule.collection(db, COLLECTION_NAME), (snapshot) => {
+          orders = snapshot.docs
+            .map((document) => ({ id: document.id, ...document.data() }))
+            .filter((order) => order.recordType === PLS_RECORD_TYPE);
+          saveOrders();
+          refresh();
+        }, (error) => {
+          console.warn("No se pudo leer la base PLs.", error);
+          showToast("Sin conexion con la base. Se usara respaldo local.");
+        });
+      } catch (error) {
+        console.warn("No se pudo iniciar Firebase para PLs.", error);
+        showToast("Sin conexion con la base. Se usara respaldo local.");
+      }
+    }
+
+    function escapeHTML(value) {
+      return String(value || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function formatDate(value) {
+      if (!value) return '<span class="stamp pending">Pendiente</span>';
+      return `<span class="stamp">${new Intl.DateTimeFormat("es-EC", {
+        day: "2-digit",
+        month: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      }).format(new Date(value))}</span>`;
+    }
+
+    function elapsed(start, end) {
+      if (!start || !end) return "";
+      const minutes = Math.max(0, Math.round((new Date(end) - new Date(start)) / 60000));
+      if (minutes < 60) return `${minutes} min`;
+      return `${Math.floor(minutes / 60)} h ${minutes % 60} min`;
+    }
+
+    function stageOf(order) {
+      if (order.qualityStarted) return "done";
+      if (order.scStarted) return "quality";
+      if (order.mpReceived) return "sc";
+      return "mp";
+    }
+
+    function stageLabel(stage) {
+      return {
+        id: "En I+D",
+        mp: "En Materia Prima",
+        sc: "En Sala de Control",
+        quality: "En Calidad",
+        done: "Análisis iniciado"
+      }[stage];
+    }
+
+    function nextAction(order) {
+      if (!order.mpReceived) return ["Confirmar recepción de la hoja", "mpReceived"];
+      if (!order.scStarted) return ["Confirmar inicio de producción", "scStarted"];
+      if (!order.qualityStarted) return ["Confirmar inicio de análisis", "qualityStarted"];
+      return null;
+    }
+
+    function areaCanHandle(order) {
+      const action = nextAction(order);
+      if (!action) return currentArea === "sc";
+      return {
+        mpReceived: "mp",
+        scStarted: "sc",
+        qualityStarted: "quality"
+      }[action[1]] === currentArea;
+    }
+
+    function areaLabel(area) {
+      return {
+        id: "I+D",
+        mp: "Materia Prima",
+        sc: "Sala de Control",
+        quality: "Calidad"
+      }[area];
+    }
+
+    function timeBox(title, events) {
+      const first = events.find((event) => event[1]);
+      const last = [...events].reverse().find((event) => event[1]);
+      const duration = first && last && first !== last ? elapsed(first[1], last[1]) : "";
+      return `
+        <div class="time-box">
+          <b>${title}</b>
+          ${events.map(([label, value]) => `
+            <small>${label}</small>
+            ${formatDate(value)}
+          `).join("")}
+          ${duration ? `<small>Tiempo: ${duration}</small>` : ""}
+        </div>
+      `;
+    }
+
+    function renderOrders() {
+      const visible = orders.filter((order) => areaCanHandle(order) && !order.qualityStarted);
+      if (!visible.length) {
+        ordersContainer.innerHTML = '<div class="empty">No existen órdenes en esta etapa.</div>';
+        return;
+      }
+
+      ordersContainer.innerHTML = visible.map((order) => {
+        const stage = stageOf(order);
+        const action = nextAction(order);
+        return `
+          <article class="simple-card">
+            <div>
+              <span>Lote / N° de orden</span>
+              <strong>${escapeHTML(order.id)}</strong>
+              <span>Nombre del producto: ${escapeHTML(order.product)}</span>
+              <span>Tipo de producto: ${escapeHTML(order.description)}</span>
+            </div>
+            <div class="next">
+              <span>Acción disponible</span>
+              <p>${action[0]}</p>
+              <button class="btn action" type="button" data-order="${escapeHTML(order.id)}" data-action="${action[1]}">Confirmar</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function refresh() {
+      renderOrders();
+    }
+
+    function enterArea(area) {
+      currentArea = area;
+      document.getElementById("accessScreen").hidden = true;
+      document.getElementById("appScreen").hidden = false;
+      document.getElementById("changeArea").hidden = false;
+      document.getElementById("currentArea").textContent = ` · Área: ${areaLabel(area)}`;
+      document.getElementById("openModal").hidden = area !== "id";
+      document.getElementById("ordersPanel").hidden = area === "id";
+      document.getElementById("areaHint").textContent = `Vista operativa: ${areaLabel(area)}`;
+      document.getElementById("areaDescription").textContent =
+        area === "id"
+          ? "Registra los tres datos principales cuando recibas la hoja física. No necesitas hacer nada más en este módulo."
+          : "Verifica lote, producto y descripción. Confirma únicamente el inicio de tu trabajo.";
+      refresh();
+    }
+
+    function leaveArea() {
+      currentArea = null;
+      document.getElementById("accessScreen").hidden = false;
+      document.getElementById("appScreen").hidden = true;
+      document.getElementById("changeArea").hidden = true;
+      document.getElementById("currentArea").textContent = "";
+    }
+
+    function setModal(open) {
+      modal.classList.toggle("show", open);
+      if (open) document.getElementById("order").focus();
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    document.getElementById("openModal").addEventListener("click", () => setModal(true));
+    document.getElementById("closeModal").addEventListener("click", () => setModal(false));
+    document.getElementById("cancelModal").addEventListener("click", () => setModal(false));
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) setModal(false);
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const orderId = data.get("order").trim();
+      if (orders.some((order) => order.id.toLowerCase() === orderId.toLowerCase())) {
+        showToast("Ese número de orden ya está registrado.");
+        return;
+      }
+      const now = new Date().toISOString();
+      saveOrder({
+        id: orderId,
+        recordType: PLS_RECORD_TYPE,
+        product: data.get("product").trim().toUpperCase(),
+        description: data.get("description").trim().toUpperCase(),
+        idReceived: now,
+        idSent: null,
+        mpReceived: null,
+        mpSent: null,
+        scReceived: null,
+        scStarted: null,
+        scSampleSent: null,
+        qualityReceived: null,
+        qualitySent: null,
+        scReleaseReceived: null,
+        stored: null,
+        qualityStarted: null,
+        createdAt: now
+      });
+      form.reset();
+      setModal(false);
+      showToast("Recepción en I+D registrada correctamente.");
+    });
+
+    ordersContainer.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-action]");
+      if (!button) return;
+      const order = orders.find((item) => item.id === button.dataset.order);
+      if (!order) return;
+      const now = new Date().toISOString();
+      order[button.dataset.action] = now;
+      saveOrder(order);
+      showToast("Hora registrada correctamente.");
+    });
+
+    document.querySelectorAll("[data-access]").forEach((button) => {
+      button.addEventListener("click", () => enterArea(button.dataset.access));
+    });
+    document.getElementById("masterHub").addEventListener("click", () => {
+      location.href = "index.html";
+    });
+    document.getElementById("changeArea").addEventListener("click", leaveArea);
+
+    function updateClock() {
+      document.getElementById("clock").textContent = new Intl.DateTimeFormat("es-EC", {
+        dateStyle: "medium",
+        timeStyle: "short"
+      }).format(new Date());
+    }
+
+    updateClock();
+    setInterval(updateClock, 30000);
+    leaveArea();
+    connectFirestore();
+  </script>
+</body>
+</html>

@@ -1,15 +1,20 @@
-﻿# WESCO I+D - Dashboards
+# WESCO - Sistema maestro
 
-Sitio estatico para publicar el dashboard y analisis formal de WESCO I+D.
+Sitio estatico para publicar el sistema maestro WESCO.
 
 ## Archivos
 
-- `index.html`: dashboard comparativo y analisis formal con acceso por codigo.
+- `index.html`: acceso protegido al sistema maestro y dashboards I+D.
+- `pls.html`: registro operativo PLs por area.
 
 ## Acceso
 
 Codigo de ingreso: `MIA381`.
 
-Los datos se leen desde Firebase Firestore.
+Colecciones Firebase Firestore:
 
-Actualizacion de despliegue: acceso privado del dashboard con codigo.
+- `wesco_id_activities`: actividades I+D y ordenes PLs tipadas como `pls_order`.
+
+Los registros PLs usan prefijo `pls_` y quedan excluidos de los dashboards I+D.
+
+Actualizacion de despliegue: sistema maestro con acceso a dashboards I+D y registro PLs.

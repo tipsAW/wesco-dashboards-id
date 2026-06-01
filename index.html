@@ -19,13 +19,19 @@ button,input{font:inherit} .hidden{display:none!important}
 .primary{background:var(--blue);color:#fff} .secondary{background:#fff;color:var(--blue);border:1px solid var(--line)} .yellow{background:var(--yellow);color:#19284c}
 #authPage{display:none;min-height:100vh;align-items:center;justify-content:center;padding:28px}
 body.authLocked #authPage{display:flex}
-body.authLocked #filtersPage,body.authLocked .pageWrap{display:none!important}
+body.authLocked #masterHub,body.authLocked #filtersPage,body.authLocked .pageWrap{display:none!important}
 .authCard{width:min(430px,100%);background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:26px;padding:34px 32px;box-shadow:var(--shadow);text-align:center}
 .authCard h1{margin:0;color:var(--blue-dark);font-size:32px;line-height:1.05}
 .authCard p{margin:10px 0 22px;color:var(--muted);font-size:13px;line-height:1.45}
 .authCard input{width:100%;border:1px solid var(--line);border-radius:14px;padding:13px 14px;text-align:center;font-weight:900;color:var(--blue-dark);letter-spacing:.08em;background:#fff;text-transform:uppercase}
 .authCard .btn{width:100%;margin-top:12px}
 .authError{min-height:18px;margin-top:10px;color:var(--red);font-size:12px;font-weight:900}
+#masterHub{display:none;min-height:100vh;align-items:center;justify-content:center;padding:28px}
+.masterShell{width:min(1040px,100%);background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:28px;padding:32px;box-shadow:var(--shadow)}
+.masterHead{margin-bottom:22px}.masterHead h1{margin:0;color:var(--blue-dark);font-size:31px}.masterHead p{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
+.moduleGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.moduleCard{display:flex;flex-direction:column;min-height:235px;padding:22px;border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:20px;background:#fbfcff}.moduleCard.pls{border-top-color:var(--yellow)}
+.moduleTag{color:var(--muted);font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.moduleCard h2{margin:11px 0 7px;color:var(--blue-dark);font-size:22px}.moduleCard p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}.moduleCard .btn{margin-top:auto;width:100%}
+@media(max-width:720px){.moduleGrid{grid-template-columns:1fr}.masterShell{padding:22px}.moduleCard{min-height:205px}}
 #filtersPage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px}
 .filterShell{width:min(1060px,100%);background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:var(--shadow)}
 .brand{display:flex;gap:22px;align-items:center;margin-bottom:22px} .brand img{width:230px;height:auto} .brand h1{margin:0;font-size:31px;color:var(--blue-dark)} .brand p{margin:7px 0 0;color:var(--muted);line-height:1.48}
@@ -73,6 +79,28 @@ body.authLocked #filtersPage,body.authLocked .pageWrap{display:none!important}
     <div class="authError" id="dashboardAccessError"></div>
   </div>
 </section>
+<section id="masterHub">
+  <div class="masterShell">
+    <div class="masterHead">
+      <h1>Sistema maestro WESCO</h1>
+      <p>Selecciona el modulo que deseas abrir.</p>
+    </div>
+    <div class="moduleGrid">
+      <article class="moduleCard">
+        <span class="moduleTag">Gerencia · I+D</span>
+        <h2>Dashboards I+D</h2>
+        <p>Indicadores, analisis formal y mejora continua del area de Investigacion y Desarrollo.</p>
+        <button class="btn primary" id="openIdDashboards" type="button">Abrir dashboards I+D</button>
+      </article>
+      <article class="moduleCard pls">
+        <span class="moduleTag">Operacion · Produccion</span>
+        <h2>Registro produccion PLs</h2>
+        <p>Registro sencillo por area para medir tiempos de I+D, Materia Prima, Sala de Control y Calidad.</p>
+        <button class="btn yellow" id="openPlsRegistry" type="button">Abrir registro PLs</button>
+      </article>
+    </div>
+  </div>
+</section>
 <section id="filtersPage">
   <div class="filterShell">
     <div class="brand">
@@ -97,6 +125,7 @@ body.authLocked #filtersPage,body.authLocked .pageWrap{display:none!important}
     </div>
     <div class="filterActions">
       <div class="actionGroup">
+        <button class="btn secondary" id="backMaster" type="button">Sistema maestro</button>
         <button class="btn secondary" id="selAll">Seleccionar todos</button>
         <button class="btn secondary" id="clearAll">Limpiar selección</button>
       </div>
@@ -463,6 +492,7 @@ const firebaseConfig = {
   appId: "1:1023632184894:web:cde7dcb8641faaa736a36f"
 };
 const COLLECTION_NAME = "wesco_id_activities";
+const PLS_RECORD_TYPE = "pls_order";
 const DASHBOARD_ACCESS_CODE = "MIA381";
 const DASHBOARD_ACCESS_KEY = "wesco_dashboard_access_ok_v1";
 const STORAGE_KEY = "wesco_dashboard_activities_cache_v1";
@@ -695,7 +725,7 @@ function applyData(records,{resetDates=false}={}){
   if(document.body.className) renderDashboard();
 }
 function loadCachedData(){
-  try{ const cached=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]'); if(cached.length) applyData(cached,{resetDates:true}); }
+  try{ const cached=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]').filter(record=>record.recordType!==PLS_RECORD_TYPE); if(cached.length) applyData(cached,{resetDates:true}); }
   catch(err){ console.warn('No se pudo leer respaldo local del dashboard.', err); }
 }
 function decodeFirestoreValue(value){
@@ -724,7 +754,7 @@ async function loadFirestoreRest(){
     const res=await fetch(url);
     if(!res.ok) throw new Error(`Firestore REST ${res.status}`);
     const payload=await res.json();
-    const records=(payload.documents||[]).map(decodeFirestoreDocument);
+    const records=(payload.documents||[]).map(decodeFirestoreDocument).filter(record=>record.recordType!==PLS_RECORD_TYPE);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
     applyData(records,{resetDates:!DATA.length});
     setSourceStatus(`Base cargada - ${records.length} registros`);
@@ -740,7 +770,7 @@ async function connectFirestore(){
     const db = dbModule.getFirestore(app);
     const ref = dbModule.collection(db, COLLECTION_NAME);
     unsubscribeCloud = dbModule.onSnapshot(ref, snapshot=>{
-      const records=snapshot.docs.map(doc=>({id:doc.id,...doc.data()}));
+      const records=snapshot.docs.map(doc=>({id:doc.id,...doc.data()})).filter(record=>record.recordType!==PLS_RECORD_TYPE);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
       applyData(records,{resetDates:!DATA.length});
       setSourceStatus(`Base conectada - ${records.length} registros`);
@@ -1393,6 +1423,7 @@ async function exportElement(elementId, filename, orientation){
   pdf.addImage(canvas.toDataURL('image/png'),'PNG',0,0,w,h,undefined,'FAST'); pdf.save(filename);
 }
 function show(page){
+  $('masterHub').style.display='none';
   if(page!=='filters' && !DATA.length){ setSourceStatus('Sin registros para analizar'); }
   if(page==='improve') syncImprovementEvaluationFromFilters();
   $('filtersPage').style.display=page==='filters'?'flex':'none';
@@ -1410,6 +1441,14 @@ function unlockDashboard(){
   document.body.classList.remove('authLocked');
   $('authPage').style.display='none';
   $('dashboardAccessError').textContent='';
+  showMasterHub();
+}
+function showMasterHub(){
+  document.body.classList.remove('authLocked');
+  $('authPage').style.display='none';
+  $('masterHub').style.display='flex';
+  $('filtersPage').style.display='none';
+  ['dashboardWrap','managerWrap','productDetailWrap','improvementWrap','analysisWrap'].forEach(id=>$(id).style.display='none');
 }
 function validateDashboardAccess(){
   const code = ($('dashboardAccessCode').value || '').trim().toUpperCase();
@@ -1474,6 +1513,9 @@ $('saveAnalysisPdf').onclick=()=>exportElement('analysisSheet','informe_gerencia
 $('saveDetailPdf').onclick=()=>exportElement('productDetailSheet',`detalle_${processFileSlug(currentDetailProcess)}_producto_wesco_v1.pdf`,'landscape');
 $('dashboardAccessBtn').onclick=validateDashboardAccess;
 $('dashboardAccessCode').addEventListener('keydown',e=>{ if(e.key==='Enter') validateDashboardAccess(); });
+$('openIdDashboards').onclick=()=>show('filters');
+$('openPlsRegistry').onclick=()=>{ location.href='pls.html'; };
+$('backMaster').onclick=showMasterHub;
 if(sessionStorage.getItem(DASHBOARD_ACCESS_KEY)==='1') unlockDashboard();
 else setTimeout(()=>$('dashboardAccessCode').focus(),80);
 if(location.hash==='#dashboard') show('dash');
