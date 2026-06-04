@@ -3,657 +3,213 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WESCO | Registro simple de tiempos</title>
+  <title>WESCO | Dashboard Slurrys</title>
   <style>
-    :root {
-      --navy: #12304a;
-      --blue: #176b87;
-      --teal: #0f8b8d;
-      --orange: #e99534;
-      --green: #298b61;
-      --ink: #243742;
-      --muted: #6f818b;
-      --line: #d9e4e8;
-      --soft: #f2f6f7;
-      --surface: #ffffff;
-      --shadow: 0 10px 28px rgba(18, 48, 74, .09);
-    }
-
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: #edf3f5;
-      font-family: "Segoe UI", Arial, sans-serif;
-    }
-
-    button, input, textarea { font: inherit; }
-    button { cursor: pointer; }
-
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      padding: 20px 28px;
-      color: #fff;
-      background: var(--navy);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .brand strong {
-      font-size: 24px;
-      letter-spacing: 2px;
-    }
-
-    .brand span {
-      padding-left: 16px;
-      border-left: 1px solid rgba(255,255,255,.26);
-      color: #c5dae2;
-      font-size: 13px;
-    }
-
-    .clock {
-      color: #d9e8ed;
-      font-size: 13px;
-      text-align: right;
-    }
-
-    main {
-      width: min(1240px, calc(100% - 36px));
-      margin: 0 auto;
-      padding: 28px 0 42px;
-    }
-
-    h1, h2, h3, p { margin-top: 0; }
-    h1 { margin-bottom: 7px; color: var(--navy); font-size: 28px; }
-    h2 { margin-bottom: 14px; color: var(--navy); font-size: 20px; }
-    h3 { margin-bottom: 5px; color: var(--navy); font-size: 16px; }
-    .muted { color: var(--muted); }
-
-    .hero {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      margin-bottom: 22px;
-    }
-
-    .hero p { margin-bottom: 0; color: var(--muted); font-size: 14px; }
-
-    .btn {
-      padding: 11px 15px;
-      border: 0;
-      border-radius: 7px;
-      color: #fff;
-      background: var(--blue);
-      font-weight: 700;
-    }
-
-    .btn:hover { background: #145e77; }
-
-    .btn.primary {
-      padding: 13px 18px;
-      white-space: nowrap;
-    }
-
-    .btn.secondary {
-      color: var(--navy);
-      background: #e3edf0;
-    }
-
-    .btn.secondary:hover { background: #d4e4e9; }
-
-    .btn.action {
-      width: 100%;
-      margin-top: 15px;
-      padding: 13px 14px;
-      background: var(--green);
-    }
-
-    .btn.action:hover { background: #237851; }
-
-    .panel, .stat, .area, .order-card {
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: var(--surface);
-      box-shadow: var(--shadow);
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 13px;
-      margin-bottom: 20px;
-    }
-
-    .stat { padding: 15px; }
-    .stat span { color: var(--muted); font-size: 12px; }
-    .stat strong {
-      display: block;
-      margin-top: 5px;
-      color: var(--navy);
-      font-size: 24px;
-    }
-
-    .panel {
-      margin-bottom: 20px;
-      padding: 19px;
-    }
-
-    .process {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
-    }
-
-    .area {
-      position: relative;
-      padding: 15px;
-      border-top: 4px solid var(--blue);
-      box-shadow: none;
-    }
-
-    .area:nth-child(2) { border-top-color: var(--orange); }
-    .area:nth-child(3) { border-top-color: var(--green); }
-    .area:nth-child(4) { border-top-color: #7c68a8; }
-    .area:nth-child(5) { border-top-color: var(--teal); }
-
-    .area:not(:last-child)::after {
-      position: absolute;
-      top: 46%;
-      right: -18px;
-      z-index: 2;
-      color: var(--blue);
-      content: "›";
-      font-size: 31px;
-      font-weight: 700;
-    }
-
-    .step {
-      display: block;
-      margin-bottom: 8px;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: .7px;
-      text-transform: uppercase;
-    }
-
-    .area p {
-      margin-bottom: 0;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.55;
-    }
-
-    .rule {
-      margin: 15px 0 0;
-      padding: 11px 13px;
-      border-radius: 7px;
-      color: #38606d;
-      background: #edf7f8;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .section-head h2 { margin-bottom: 0; }
-
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .filter {
-      padding: 8px 11px;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      color: var(--muted);
-      background: #fff;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .filter.active {
-      border-color: var(--blue);
-      color: #fff;
-      background: var(--blue);
-    }
-
-    .orders {
-      display: grid;
-      gap: 12px;
-    }
-
-    .order-card {
-      display: grid;
-      grid-template-columns: 190px 1fr 205px;
-      gap: 17px;
-      padding: 16px;
-      box-shadow: none;
-    }
-
-    .order-meta strong {
-      display: block;
-      margin-bottom: 5px;
-      color: var(--navy);
-      font-size: 17px;
-    }
-
-    .order-meta span {
-      display: block;
-      margin-top: 4px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .tag {
-      display: inline-block;
-      margin-top: 9px;
-      padding: 5px 9px;
-      border-radius: 20px;
-      color: #165c76;
-      background: #dceff6;
-      font-size: 11px;
-      font-weight: 800;
-    }
-
-    .tag.mp { color: #865415; background: #fff0d7; }
-    .tag.sc { color: #206648; background: #dff3e7; }
-    .tag.quality { color: #5e4a85; background: #eee8f8; }
-    .tag.storage { color: #256b6d; background: #def3f3; }
-    .tag.done { color: #fff; background: var(--green); }
-
-    .timeline {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 9px;
-    }
-
-    .time-box {
-      padding: 9px;
-      border: 1px solid var(--line);
-      border-radius: 7px;
-      background: #fbfdfd;
-    }
-
-    .time-box b {
-      display: block;
-      margin-bottom: 7px;
-      color: var(--navy);
-      font-size: 12px;
-    }
-
-    .time-box small {
-      display: block;
-      min-height: 16px;
-      margin-top: 4px;
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .time-box .stamp + small { margin-top: 7px; }
-
-    .stamp {
-      display: block;
-      color: var(--ink);
-      font-size: 12px;
-      line-height: 1.45;
-    }
-
-    .stamp.pending { color: #9aa8ae; }
-
-    .next {
-      align-self: center;
-      padding: 12px;
-      border-radius: 8px;
-      background: var(--soft);
-    }
-
-    .next span {
-      display: block;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: .6px;
-      text-transform: uppercase;
-    }
-
-    .next p {
-      margin: 7px 0 0;
-      color: var(--navy);
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.4;
-    }
-
-    .complete {
-      color: var(--green) !important;
-      font-size: 14px !important;
-    }
-
-    .empty {
-      padding: 28px;
-      border: 1px dashed #c7d6dc;
-      border-radius: 8px;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 5;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: rgba(18, 48, 74, .55);
-    }
-
-    .modal-backdrop.show { display: flex; }
-
-    .modal {
-      width: min(620px, 100%);
-      padding: 22px;
-      border-radius: 11px;
-      background: #fff;
-      box-shadow: 0 22px 55px rgba(0,0,0,.2);
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 13px;
-    }
-
-    label {
-      display: block;
-      color: var(--navy);
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    input, textarea {
-      width: 100%;
-      margin-top: 6px;
-      padding: 10px;
-      border: 1px solid #cbd9df;
-      border-radius: 6px;
-      color: var(--ink);
-      background: #fff;
-    }
-
-    .uppercase { text-transform: uppercase; }
-
-    .work-note {
-      padding: 14px 16px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      color: #38606d;
-      background: #edf7f8;
-      font-size: 13px;
-      line-height: 1.55;
-    }
-
-    .simple-orders {
-      display: grid;
-      gap: 11px;
-    }
-
-    .simple-card {
-      display: grid;
-      grid-template-columns: 1fr 220px;
-      gap: 16px;
-      align-items: center;
-      padding: 16px;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      background: #fff;
-    }
-
-    .simple-card strong {
-      display: block;
-      margin-bottom: 5px;
-      color: var(--navy);
-      font-size: 19px;
-    }
-
-    .simple-card span {
-      display: block;
-      margin-top: 4px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    textarea { min-height: 72px; resize: vertical; }
-    .wide { grid-column: 1 / -1; }
-
-    .form-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 9px;
-      margin-top: 17px;
-    }
-
-    .toast {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 10;
-      max-width: 330px;
-      padding: 13px 15px;
-      border-radius: 8px;
-      color: #fff;
-      background: var(--navy);
-      box-shadow: var(--shadow);
-      font-size: 13px;
-      opacity: 0;
-      transform: translateY(12px);
-      transition: .2s ease;
-      pointer-events: none;
-    }
-
-    .toast.show { opacity: 1; transform: translateY(0); }
-
-    .access-screen {
-      min-height: calc(100vh - 68px);
-      padding: 42px 18px;
-      background: #edf3f5;
-    }
-
-    .access-wrap {
-      width: min(920px, 100%);
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .access-wrap h1 { margin-bottom: 8px; }
-
-    .access-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-top: 25px;
-      text-align: left;
-    }
-
-    .access-card {
-      padding: 18px;
-      border: 1px solid var(--line);
-      border-top: 4px solid var(--blue);
-      border-radius: 10px;
-      background: #fff;
-      box-shadow: var(--shadow);
-    }
-
-    .access-card:nth-child(2) { border-top-color: var(--orange); }
-    .access-card:nth-child(3) { border-top-color: var(--green); }
-    .access-card:nth-child(4) { border-top-color: #7c68a8; }
-
-    .access-card p {
-      min-height: 74px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    .access-card .btn { width: 100%; }
-
-    .area-session {
-      color: #d9e8ed;
-      font-size: 13px;
-      text-align: right;
-    }
-
-    .back-btn {
-      margin-left: 10px;
-      padding: 7px 10px;
-      border: 1px solid rgba(255,255,255,.35);
-      border-radius: 6px;
-      color: #fff;
-      background: transparent;
-      font-size: 12px;
-    }
-
-    @media (max-width: 1050px) {
-      .order-card { grid-template-columns: 185px 1fr; }
-      .next { grid-column: 1 / -1; }
-      .btn.action { width: auto; }
-    }
-
-    @media (max-width: 760px) {
-      .topbar, .hero, .section-head { align-items: flex-start; flex-direction: column; }
-      .stats { grid-template-columns: repeat(3, 1fr); }
-      .access-grid { grid-template-columns: repeat(2, 1fr); }
-      .process, .timeline, .order-card { grid-template-columns: 1fr; }
-      .area:not(:last-child)::after { display: none; }
-      .next { grid-column: auto; }
-      .btn.action { width: 100%; }
-    }
-
-    @media (max-width: 480px) {
-      main { width: min(100% - 22px, 1240px); padding-top: 18px; }
-      .topbar { padding: 17px; }
-      .brand { align-items: flex-start; flex-direction: column; gap: 5px; }
-      .brand span { padding-left: 0; border-left: 0; }
-      .stats, .form-grid { grid-template-columns: 1fr; }
-      .access-grid { grid-template-columns: 1fr; }
-      .simple-card { grid-template-columns: 1fr; }
-    }
+    :root{
+      --blue:#294f9b;
+      --blue-dark:#0b2f79;
+      --yellow:#ffd200;
+      --bg:#edf3f8;
+      --card:#ffffff;
+      --line:#d5e0f1;
+      --text:#08245f;
+      --muted:#4f6694;
+      --green:#12945f;
+      --orange:#e9a600;
+      --red:#c9372c;
+      --purple:#7554a6;
+      --shadow:0 18px 38px rgba(18,45,93,.11);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#f7faff 0,#e8eef7 100%);color:var(--text);font-family:"Segoe UI",Arial,sans-serif}
+    button,input,select{font:inherit}
+    button{cursor:pointer}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 28px}
+    .brand{display:flex;align-items:center;gap:14px}
+    .mark{width:44px;height:20px;border-radius:4px;background:var(--yellow);box-shadow:-9px 3px 0 rgba(255,210,0,.35)}
+    .brand h1{margin:0;color:var(--blue-dark);font-size:26px;line-height:1}
+    .brand p{margin:5px 0 0;color:var(--muted);font-size:13px}
+    .actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .btn{border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--blue);padding:11px 15px;font-weight:900;text-decoration:none}
+    .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+    .btn.yellow{background:var(--yellow);border-color:var(--yellow);color:#122457}
+    .btn:hover{transform:translateY(-1px)}
+    main{width:min(1440px,calc(100% - 36px));margin:0 auto;padding:0 0 34px}
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-bottom:14px}
+    .panel,.kpi,.tableWrap,.finding{border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.92);box-shadow:var(--shadow)}
+    .panel{padding:18px}
+    h2{margin:0 0 7px;color:var(--blue-dark);font-size:22px}
+    h3{margin:0 0 9px;color:var(--blue-dark);font-size:17px}
+    p{margin:0;color:var(--muted);line-height:1.45}
+    .filters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:end}
+    label{display:block;color:var(--muted);font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
+    input,select{width:100%;margin-top:6px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;color:var(--text);background:#fff;font-weight:800}
+    .statusLine{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:13px;background:#f6f9ff;color:var(--muted);font-size:13px}
+    .kpiGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:14px}
+    .kpi{padding:15px;min-height:112px}
+    .kpi span{display:block;color:var(--muted);font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
+    .kpi strong{display:block;margin-top:7px;color:var(--blue-dark);font-size:28px;line-height:1}
+    .kpi small{display:block;margin-top:8px;color:var(--muted);font-size:12px;line-height:1.3}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+    .grid3{display:grid;grid-template-columns:1.1fr .9fr .9fr;gap:14px;margin-bottom:14px}
+    .pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+    .stage{position:relative;padding:14px;border:1px solid var(--line);border-radius:16px;background:#fff}
+    .stage:after{content:"";position:absolute;right:-12px;top:50%;width:14px;height:2px;background:#b9c8e4}
+    .stage:last-child:after{display:none}
+    .stage b{display:block;color:var(--blue-dark);font-size:15px}
+    .stage strong{display:block;margin-top:8px;font-size:28px;color:var(--blue)}
+    .stage small{display:block;margin-top:5px;color:var(--muted)}
+    .stage.id{border-top:5px solid var(--blue)}
+    .stage.mp{border-top:5px solid var(--orange)}
+    .stage.sc{border-top:5px solid var(--green)}
+    .stage.qa{border-top:5px solid var(--purple)}
+    .stage.done{border-top:5px solid var(--green)}
+    .bars{display:grid;gap:11px;margin-top:12px}
+    .barRow{display:grid;grid-template-columns:150px 1fr 76px;gap:10px;align-items:center}
+    .barRow b{overflow:hidden;color:#061d53;font-size:13px;text-overflow:ellipsis;white-space:nowrap}
+    .track{height:18px;border-radius:20px;background:#eaf0f8;overflow:hidden}
+    .fill{height:100%;min-width:4px;border-radius:20px;background:var(--blue)}
+    .fill.yellow{background:var(--yellow)}
+    .fill.green{background:var(--green)}
+    .fill.red{background:var(--red)}
+    .barRow span{text-align:right;color:var(--muted);font-size:12px;font-weight:900}
+    table{width:100%;border-collapse:collapse}
+    th{padding:10px 12px;background:var(--blue);color:#fff;text-align:left;font-size:12px;text-transform:uppercase}
+    td{padding:11px 12px;border-bottom:1px solid var(--line);color:#193b7c;font-size:13px;vertical-align:top}
+    tr:last-child td{border-bottom:0}
+    .tableWrap{overflow:hidden}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#edf3ff;color:var(--blue-dark);font-size:11px;font-weight:900}
+    .pill.green{background:#e8f7ef;color:var(--green)}
+    .pill.orange{background:#fff5d9;color:#9a6900}
+    .pill.red{background:#ffefed;color:var(--red)}
+    .pill.purple{background:#f2ecff;color:var(--purple)}
+    .findings{display:grid;gap:10px}
+    .finding{padding:14px}
+    .finding b{color:var(--blue-dark)}
+    .muted{color:var(--muted)}
+    .empty{padding:28px;color:var(--muted);text-align:center;font-weight:900}
+    @media(max-width:1180px){.kpiGrid{grid-template-columns:repeat(3,1fr)}.hero,.grid2,.grid3{grid-template-columns:1fr}.pipeline{grid-template-columns:1fr}.stage:after{display:none}}
+    @media(max-width:720px){.top{align-items:flex-start;flex-direction:column}.filters,.kpiGrid{grid-template-columns:1fr}.barRow{grid-template-columns:1fr}.barRow span{text-align:left}}
   </style>
 </head>
 <body>
-  <header class="topbar">
+  <header class="top">
     <div class="brand">
-      <strong>WESCO</strong>
-      <span>Registro operativo de órdenes</span>
+      <div class="mark" aria-hidden="true"></div>
+      <div>
+        <h1>WESCO PINTURAS | Slurrys</h1>
+        <p>Dashboard gerencial de trazabilidad, tiempos, calidad y mantenimiento.</p>
+      </div>
     </div>
-    <div class="area-session">
-      <span id="clock"></span>
-      <span id="currentArea"></span>
-      <button class="back-btn" type="button" id="masterHub">Sistema maestro</button>
-      <button class="back-btn" type="button" id="changeArea" hidden>Cambiar área</button>
+    <div class="actions">
+      <button class="btn" id="refreshBtn" type="button">Actualizar</button>
+      <a class="btn" href="index.html">Sistema maestro</a>
     </div>
   </header>
 
-  <section class="access-screen" id="accessScreen">
-    <div class="access-wrap">
-      <h1>Acceso por área</h1>
-      <p class="muted">Selecciona el puesto de trabajo. Cada área verá únicamente sus registros y su siguiente acción.</p>
-      <div class="access-grid">
-        <article class="access-card">
-          <h3>I+D</h3>
-          <p>Registra la recepción de la hoja física con los tres datos principales de la orden.</p>
-          <button class="btn" type="button" data-access="id">Ingresar a I+D</button>
-        </article>
-        <article class="access-card">
-          <h3>Materia Prima</h3>
-          <p>Confirma que recibió la hoja para iniciar la preparación de materia prima.</p>
-          <button class="btn" type="button" data-access="mp">Ingresar a Materia Prima</button>
-        </article>
-        <article class="access-card">
-          <h3>Sala de Control</h3>
-          <p>Confirma el inicio de producción cuando recibe la orden y los insumos preparados.</p>
-          <button class="btn" type="button" data-access="sc">Ingresar a Sala de Control</button>
-        </article>
-        <article class="access-card">
-          <h3>Calidad</h3>
-          <p>Confirma el inicio del análisis al recibir la primera muestra. El control técnico se gestionará por separado.</p>
-          <button class="btn" type="button" data-access="quality">Ingresar a Calidad</button>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <main id="appScreen" hidden>
+  <main>
     <section class="hero">
-      <div>
-        <h1 id="areaTitle">Registro operativo</h1>
-        <p id="areaDescription">Cada área registra únicamente su trabajo.</p>
+      <div class="panel">
+        <h2>Produccion de Slurrys</h2>
+        <p>Este tablero consolida el flujo completo: I+D, Materia Prima, Sala de Control, Calidad y Mantenimiento. Los indicadores se calculan desde las ordenes trazadas por lote, producto y tipo de producto.</p>
+        <div class="statusLine" id="dataStatus">Conectando con base de datos...</div>
       </div>
-      <button class="btn primary" id="openModal">+ Registrar hoja recibida</button>
+      <div class="panel">
+        <div class="filters">
+          <div>
+            <label for="fromDate">Desde</label>
+            <input id="fromDate" type="date">
+          </div>
+          <div>
+            <label for="toDate">Hasta</label>
+            <input id="toDate" type="date">
+          </div>
+          <div>
+            <label for="productFilter">Producto</label>
+            <select id="productFilter"><option value="">Todos</option></select>
+          </div>
+          <div>
+            <label for="statusFilter">Estado</label>
+            <select id="statusFilter">
+              <option value="">Todos</option>
+              <option value="EN PROCESO">En proceso</option>
+              <option value="APROBADO">Aprobado</option>
+              <option value="CON PROBLEMAS">Con problemas</option>
+              <option value="CON CORRECCION">Con correccion</option>
+            </select>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="panel" id="ordersPanel">
-      <div class="section-head">
-        <h2 id="ordersTitle">Órdenes pendientes</h2>
-        <span class="muted" id="areaHint"></span>
+    <section class="kpiGrid" id="kpiGrid"></section>
+
+    <section class="panel">
+      <h2>Flujo actual por area</h2>
+      <p>Lectura de embudo: donde se acumulan ordenes y donde se cierra el ciclo.</p>
+      <div class="pipeline" id="pipeline"></div>
+    </section>
+
+    <section class="grid3">
+      <div class="panel">
+        <h3>Tiempos promedio por etapa</h3>
+        <p>Comparacion de duracion por area para detectar cuello de botella.</p>
+        <div class="bars" id="stageBars"></div>
       </div>
-      <div class="simple-orders" id="orders"></div>
+      <div class="panel">
+        <h3>Calidad</h3>
+        <p>Aprobaciones, correcciones y reformulaciones de muestra.</p>
+        <div class="bars" id="qualityBars"></div>
+      </div>
+      <div class="panel">
+        <h3>Mantenimiento</h3>
+        <p>Problemas reportados por Materia Prima y Produccion.</p>
+        <div class="bars" id="maintenanceBars"></div>
+      </div>
+    </section>
+
+    <section class="grid2">
+      <div class="panel">
+        <h3>Carga diaria</h3>
+        <p>Ordenes recibidas por fecha de inicio de trazabilidad.</p>
+        <div class="bars" id="dailyBars"></div>
+      </div>
+      <div class="panel">
+        <h3>Reformulaciones I+D</h3>
+        <p>Productos y tipos que concentran reajustes antes de pasar a Materia Prima.</p>
+        <div class="bars" id="reformulationBars"></div>
+      </div>
+    </section>
+
+    <section class="grid2">
+      <div class="tableWrap">
+        <table>
+          <thead>
+            <tr><th>Area</th><th>Indicador</th><th>Promedio</th><th>Lectura</th></tr>
+          </thead>
+          <tbody id="areaTable"></tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <h3>Lectura gerencial</h3>
+        <div class="findings" id="findings"></div>
+      </div>
+    </section>
+
+    <section class="tableWrap">
+      <table>
+        <thead>
+          <tr><th>Lote / producto</th><th>Estado</th><th>I+D</th><th>Materia Prima</th><th>Sala Control</th><th>Calidad</th><th>Mantenimiento</th></tr>
+        </thead>
+        <tbody id="recentRows"></tbody>
+      </table>
     </section>
   </main>
 
-  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <section class="modal">
-      <div class="section-head">
-        <div>
-          <h2 id="modalTitle">Orden recibida en I+D</h2>
-          <p class="muted">Completa los datos mínimos de la hoja física.</p>
-        </div>
-        <button class="btn secondary" type="button" id="closeModal">Cerrar</button>
-      </div>
-      <form id="orderForm">
-        <div class="form-grid">
-          <label for="order">Tipo / N° de orden (lote)
-            <input id="order" name="order" inputmode="numeric" required placeholder="Ej. 41066">
-          </label>
-          <label for="product">Nombre del producto
-            <input class="uppercase" id="product" name="product" autocapitalize="characters" required placeholder="Ej. 8503">
-          </label>
-          <label for="description">Tipo de producto
-            <input class="uppercase" id="description" name="description" autocapitalize="characters" required placeholder="Ej. REMOVEDOR">
-          </label>
-        </div>
-        <div class="form-actions">
-          <button class="btn secondary" type="button" id="cancelModal">Cancelar</button>
-          <button class="btn" type="submit">Guardar recepción</button>
-        </div>
-      </form>
-    </section>
-  </div>
-
-  <div class="toast" id="toast" role="status"></div>
-
   <script>
-    const STORAGE_KEY = "wesco_pl_orders_cache_v1";
+    const STORAGE_KEYS = ["wesco_pls_production_v1","wesco_pl_orders_cache_v1"];
     const COLLECTION_NAME = "wesco_id_activities";
-    const PLS_RECORD_TYPE = "pls_order";
-    const PLS_DOC_PREFIX = "pls_";
+    const RECORD_TYPES = ["pls_production_order","pls_order"];
     const firebaseConfig = {
       apiKey: "AIzaSyDxxT5JYhn3u7IAcIC9QkPDUIL0QYUePLA",
       authDomain: "wesco-id-registro-actividades.firebaseapp.com",
@@ -662,292 +218,329 @@
       messagingSenderId: "1023632184894",
       appId: "1:1023632184894:web:cde7dcb8641faaa736a36f"
     };
-    const modal = document.getElementById("modalBackdrop");
-    const form = document.getElementById("orderForm");
-    const ordersContainer = document.getElementById("orders");
-    const toast = document.getElementById("toast");
-    let currentArea = null;
-    let cloudApi = null;
 
-    let orders = loadOrders();
+    const $ = id => document.getElementById(id);
+    let rawOrders = [];
+    let sourceLabel = "Local";
 
-    function loadOrders() {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      return stored ? JSON.parse(stored) : [];
+    function todayISO(){
+      return new Date().toISOString().slice(0,10);
+    }
+    function addDays(date, days){
+      const d = new Date(date);
+      d.setDate(d.getDate() + days);
+      return d.toISOString().slice(0,10);
+    }
+    function parseDate(value){
+      if(!value) return null;
+      const d = new Date(value);
+      return Number.isNaN(d.getTime()) ? null : d;
+    }
+    function dayOf(value){
+      if(!value) return "";
+      const d = parseDate(value);
+      return d ? d.toISOString().slice(0,10) : "";
+    }
+    function msBetween(start,end){
+      const a = parseDate(start), b = parseDate(end);
+      if(!a || !b) return 0;
+      return Math.max(0,b-a);
+    }
+    function fmtHours(ms, digits=1){
+      const h = Number(ms || 0) / 3600000;
+      return h.toLocaleString("es-EC",{minimumFractionDigits:digits,maximumFractionDigits:digits}) + " h";
+    }
+    function fmtShort(ms){
+      if(!ms) return "-";
+      const min = Math.round(ms/60000);
+      if(min < 60) return min + " min";
+      return fmtHours(ms,1);
+    }
+    function avg(values){
+      const clean = values.filter(v=>Number(v)>0);
+      return clean.length ? clean.reduce((s,v)=>s+v,0)/clean.length : 0;
+    }
+    function pct(value,total){
+      return total ? Math.round((value/total)*100) + "%" : "0%";
+    }
+    function esc(value){
+      return String(value ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");
+    }
+    function trunc(value,n=26){
+      const text = String(value || "-");
+      return text.length > n ? text.slice(0,n-1) + "..." : text;
+    }
+    function groupBySum(rows, keyFn, valueFn=()=>1){
+      const map = new Map();
+      rows.forEach(row=>{
+        const key = keyFn(row) || "SIN DATO";
+        map.set(key,(map.get(key)||0)+Number(valueFn(row)||0));
+      });
+      return [...map.entries()].map(([label,value])=>({label,value})).sort((a,b)=>b.value-a.value);
     }
 
-    function saveOrders() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+    function normalizeOrder(raw){
+      const idArea = raw.idArea || {};
+      const mp = raw.rawMaterial || {};
+      const sc = raw.controlRoom || {};
+      const q = raw.quality || {};
+      const qualityDecisions = Array.isArray(q.decisions) ? q.decisions : [];
+      const maintenance = Array.isArray(raw.maintenance) ? raw.maintenance : [];
+      const lote = raw.lote || raw.order || raw.id || raw.tipoOrden || "-";
+      const product = raw.product || raw.producto || raw.productName || "-";
+      const productType = raw.productType || raw.description || raw.tipoProducto || "SLURRY";
+      const idReceived = idArea.receivedAt || raw.idReceived || raw.createdAt;
+      const idApproved = idArea.approvedAt || raw.idSent || raw.idApproved;
+      const qualityApproved = q.approvedAt || raw.qualitySent || raw.qualityApproved;
+      const normalized = {
+        sourceId: raw.id || lote,
+        lote,
+        product,
+        productType,
+        createdAt: raw.createdAt || idReceived || raw.updatedAt,
+        updatedAt: raw.updatedAt || qualityApproved || raw.createdAt,
+        status: raw.status || raw.currentStage || "",
+        idReceived,
+        idReviewed: idArea.reviewedAt || raw.idReviewed,
+        idDecision: idArea.reviewDecisionAt || raw.idDecision,
+        idDecisionType: idArea.reviewDecision || raw.idDecisionType || "",
+        idApproved,
+        idAdjustments: Array.isArray(idArea.adjustments) ? idArea.adjustments.length : Number(raw.reformulations || 0),
+        idAdjustmentMs: Number(idArea.adjustmentMs || raw.adjustmentMs || 0),
+        mpReceived: mp.receivedAt || raw.mpReceived,
+        mpSuppliesReady: mp.suppliesReadyAt || raw.mpSuppliesReady,
+        mpSent: mp.sentControlAt || raw.mpSent,
+        scReceived: sc.receivedAt || raw.scReceived,
+        productionReady: sc.productionStartedAt || raw.scStarted,
+        sentQuality: sc.sentQualityAt || raw.scSampleSent || raw.qualityStarted,
+        qualityReceived: q.receivedAt || raw.qualityReceived || raw.qualityStarted,
+        qualityApproved,
+        qualityDecisions,
+        maintenance
+      };
+      normalized.totalMs = msBetween(normalized.idReceived, normalized.qualityApproved) || Number(q.totalMs || raw.totalMs || 0);
+      normalized.idMs = msBetween(normalized.idReceived, normalized.idApproved);
+      normalized.mpPrepMs = msBetween(normalized.mpReceived, normalized.mpSuppliesReady);
+      normalized.mpTotalMs = msBetween(normalized.mpReceived, normalized.mpSent);
+      normalized.controlMs = msBetween(normalized.scReceived, normalized.productionReady || normalized.sentQuality);
+      normalized.qualityMs = msBetween(normalized.qualityReceived, normalized.qualityApproved);
+      normalized.corrections = qualityDecisions.filter(d=>String(d.decision).toUpperCase().includes("CORRE")).length;
+      normalized.qualityReformulations = qualityDecisions.filter(d=>String(d.decision).toUpperCase().includes("REFORM")).length;
+      normalized.qualityApprovedFirst = qualityDecisions.length === 1 && String(qualityDecisions[0].decision).toUpperCase().includes("APROB");
+      normalized.maintenanceTotal = maintenance.length;
+      normalized.maintenanceOpen = maintenance.filter(issue=>!issue.validatedAt && issue.status !== "VALIDADO").length;
+      normalized.maintenanceMs = maintenance.reduce((sum,issue)=>sum+msBetween(issue.reportedAt, issue.validatedAt || issue.resolvedAt),0);
+      return normalized;
     }
 
-    function persistCloud(order) {
-      if (!cloudApi) return;
-      cloudApi.setDoc(
-        cloudApi.doc(cloudApi.db, COLLECTION_NAME, `${PLS_DOC_PREFIX}${encodeURIComponent(order.id)}`),
-        order,
-        { merge: true }
-      ).catch((error) => {
-        console.warn("No se pudo sincronizar la orden PLs.", error);
-        showToast("Registro guardado localmente. Sin conexion con la base.");
+    function stageName(order){
+      if(order.qualityApproved) return "APROBADO";
+      if(order.qualityReceived || order.sentQuality) return "CALIDAD";
+      if(order.scReceived || order.productionReady) return "SALA CONTROL";
+      if(order.mpReceived || order.mpSuppliesReady || order.mpSent) return "MATERIA PRIMA";
+      if(order.idApproved) return "ESPERA MP";
+      return "I+D";
+    }
+    function statusKind(order){
+      if(order.maintenanceOpen) return "CON PROBLEMAS";
+      if(order.corrections) return "CON CORRECCION";
+      if(order.qualityApproved) return "APROBADO";
+      return "EN PROCESO";
+    }
+    function filteredOrders(){
+      const from = $("fromDate").value;
+      const to = $("toDate").value;
+      const product = $("productFilter").value;
+      const status = $("statusFilter").value;
+      return rawOrders.map(normalizeOrder).filter(order=>{
+        const baseDay = dayOf(order.idReceived || order.createdAt || order.updatedAt);
+        const dateOk = (!from || baseDay >= from) && (!to || baseDay <= to);
+        const productOk = !product || order.product === product;
+        const statusOk = !status || statusKind(order) === status;
+        return dateOk && productOk && statusOk;
       });
     }
 
-    function saveOrder(order) {
-      order.currentStage = stageOf(order);
-      order.updatedAt = new Date().toISOString();
-      const existing = orders.findIndex((item) => item.id === order.id);
-      if (existing >= 0) orders[existing] = order;
-      else orders.unshift(order);
-      saveOrders();
-      persistCloud(order);
-      refresh();
+    function kpi(label,value,sub){
+      return `<article class="kpi"><span>${label}</span><strong>${value}</strong><small>${sub}</small></article>`;
+    }
+    function renderBars(id, data, options={}){
+      const max = Math.max(...data.map(d=>Math.abs(d.value)),1);
+      $(id).innerHTML = data.length ? data.map((d,i)=>{
+        const cls = d.className || options.className || (i===0 ? "yellow" : "");
+        return `<div class="barRow"><b title="${esc(d.label)}">${esc(trunc(d.label,30))}</b><div class="track"><div class="fill ${cls}" style="width:${Math.max(3,Math.abs(d.value)/max*100)}%"></div></div><span>${esc(d.display ?? d.value)}</span></div>`;
+      }).join("") : `<div class="empty">Sin datos para este periodo.</div>`;
+    }
+    function renderPipeline(rows){
+      const stageCounts = {
+        "I+D": rows.filter(o=>!o.idApproved).length,
+        "Materia Prima": rows.filter(o=>o.idApproved && !o.mpSent).length,
+        "Sala Control": rows.filter(o=>o.mpSent && !o.sentQuality).length,
+        "Calidad": rows.filter(o=>o.sentQuality && !o.qualityApproved).length,
+        "Aprobado": rows.filter(o=>o.qualityApproved).length
+      };
+      $("pipeline").innerHTML = [
+        ["id","I+D",stageCounts["I+D"],"Revision, decision y aprobacion MP"],
+        ["mp","Materia Prima",stageCounts["Materia Prima"],"Recepcion, preparacion y transporte"],
+        ["sc","Sala Control",stageCounts["Sala Control"],"Produccion y primera muestra"],
+        ["qa","Calidad",stageCounts["Calidad"],"Analisis, correcciones y aprobacion"],
+        ["done","Aprobadas",stageCounts["Aprobado"],"Ciclo total cerrado"]
+      ].map(([cls,label,count,sub])=>`<div class="stage ${cls}"><b>${label}</b><strong>${count}</strong><small>${sub}</small></div>`).join("");
+    }
+    function renderTables(rows, metrics){
+      const bottleneck = metrics.stageAverages.slice().sort((a,b)=>b.value-a.value)[0];
+      $("areaTable").innerHTML = metrics.stageAverages.map(item=>`
+        <tr>
+          <td><b>${esc(item.area)}</b></td>
+          <td>${esc(item.indicator)}</td>
+          <td>${fmtShort(item.value)}</td>
+          <td>${item.value && bottleneck && item.area===bottleneck.area ? '<span class="pill orange">Mayor tiempo promedio</span>' : '<span class="pill green">Controlado</span>'}</td>
+        </tr>
+      `).join("");
+
+      $("recentRows").innerHTML = rows.length ? rows.slice(0,14).map(order=>`
+        <tr>
+          <td><b>${esc(order.lote)}</b><br><span class="muted">${esc(order.product)} · ${esc(order.productType)}</span></td>
+          <td>${statusPill(order)}</td>
+          <td>${order.idApproved ? fmtShort(order.idMs) : stageName(order)==="I+D" ? '<span class="pill orange">Pendiente</span>' : '-'}</td>
+          <td>${order.mpSent ? fmtShort(order.mpTotalMs) : order.mpReceived ? '<span class="pill orange">En proceso</span>' : '-'}</td>
+          <td>${order.sentQuality ? fmtShort(order.controlMs) : order.scReceived ? '<span class="pill orange">En proceso</span>' : '-'}</td>
+          <td>${order.qualityApproved ? fmtShort(order.qualityMs) : order.qualityReceived ? '<span class="pill orange">En analisis</span>' : '-'}</td>
+          <td>${order.maintenanceTotal ? `<span class="pill ${order.maintenanceOpen?'red':'green'}">${order.maintenanceOpen}/${order.maintenanceTotal} pendientes</span>` : '-'}</td>
+        </tr>
+      `).join("") : `<tr><td colspan="7" class="empty">Sin ordenes de Slurrys para el periodo seleccionado.</td></tr>`;
+    }
+    function statusPill(order){
+      const kind = statusKind(order);
+      const cls = kind==="APROBADO" ? "green" : kind==="CON PROBLEMAS" ? "red" : kind==="CON CORRECCION" ? "purple" : "orange";
+      return `<span class="pill ${cls}">${kind}</span><br><small class="muted">${stageName(order)}</small>`;
+    }
+    function buildMetrics(rows){
+      const approved = rows.filter(o=>o.qualityApproved);
+      const inProcess = rows.filter(o=>!o.qualityApproved);
+      const withMaintenance = rows.filter(o=>o.maintenanceTotal);
+      const withCorrections = rows.filter(o=>o.corrections);
+      const stageAverages = [
+        {area:"I+D", indicator:"Recepcion a aprobacion MP", value:avg(rows.map(o=>o.idMs))},
+        {area:"Materia Prima", indicator:"Recepcion a emision a Sala Control", value:avg(rows.map(o=>o.mpTotalMs))},
+        {area:"Sala Control", indicator:"Recepcion a muestra lista", value:avg(rows.map(o=>o.controlMs))},
+        {area:"Calidad", indicator:"Recepcion de muestra a aprobacion", value:avg(rows.map(o=>o.qualityMs))}
+      ];
+      return {
+        total: rows.length,
+        approved: approved.length,
+        inProcess: inProcess.length,
+        avgTotal: avg(approved.map(o=>o.totalMs)),
+        firstPassId: rows.filter(o=>o.idApproved && !o.idAdjustments).length,
+        idApproved: rows.filter(o=>o.idApproved).length,
+        totalAdjustments: rows.reduce((s,o)=>s+o.idAdjustments,0),
+        adjustmentMs: rows.reduce((s,o)=>s+o.idAdjustmentMs,0),
+        corrections: rows.reduce((s,o)=>s+o.corrections,0),
+        correctionOrders: withCorrections.length,
+        qualityReformulations: rows.reduce((s,o)=>s+o.qualityReformulations,0),
+        qualityFirstPass: approved.filter(o=>o.qualityApprovedFirst).length,
+        maintenanceTotal: rows.reduce((s,o)=>s+o.maintenanceTotal,0),
+        maintenanceOpen: rows.reduce((s,o)=>s+o.maintenanceOpen,0),
+        maintenanceMs: rows.reduce((s,o)=>s+o.maintenanceMs,0),
+        withMaintenance: withMaintenance.length,
+        stageAverages
+      };
+    }
+    function renderFindings(rows,m){
+      const bottleneck = m.stageAverages.slice().sort((a,b)=>b.value-a.value)[0];
+      const mostAdjusted = groupBySum(rows.filter(o=>o.idAdjustments), o=>o.product, o=>o.idAdjustments)[0];
+      const busiest = groupBySum(rows, o=>dayOf(o.idReceived || o.createdAt || o.updatedAt))[0];
+      $("findings").innerHTML = [
+        `<div class="finding"><b>Cuello de botella:</b> ${bottleneck?.area || "-"} concentra el mayor tiempo promedio (${fmtShort(bottleneck?.value || 0)}). Esta etapa debe revisarse primero para reducir el tiempo total.</div>`,
+        `<div class="finding"><b>Calidad:</b> ${m.correctionOrders} orden(es) tuvieron correcciones y ${m.qualityReformulations} llegaron a reformulacion. Esto permite separar ajuste normal de decision critica.</div>`,
+        `<div class="finding"><b>I+D:</b> ${mostAdjusted ? mostAdjusted.label + " acumula " + mostAdjusted.value + " reformulacion(es)." : "sin reformulaciones en el periodo."}</div>`,
+        `<div class="finding"><b>Carga:</b> ${busiest ? busiest.label + " fue el dia mas cargado con " + busiest.value + " orden(es)." : "sin carga registrada."}</div>`,
+        `<div class="finding"><b>Mantenimiento:</b> ${m.maintenanceOpen} problema(s) siguen pendientes. Mientras existan pendientes, el flujo operativo queda bloqueado en la etapa correspondiente.</div>`
+      ].join("");
+    }
+    function refreshProducts(){
+      const current = $("productFilter").value;
+      const products = [...new Set(rawOrders.map(normalizeOrder).map(o=>o.product).filter(Boolean))].sort();
+      $("productFilter").innerHTML = `<option value="">Todos</option>` + products.map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join("");
+      $("productFilter").value = products.includes(current) ? current : "";
+    }
+    function render(){
+      refreshProducts();
+      const rows = filteredOrders().sort((a,b)=>String(b.updatedAt || b.createdAt).localeCompare(String(a.updatedAt || a.createdAt)));
+      const m = buildMetrics(rows);
+      $("kpiGrid").innerHTML = [
+        kpi("Ordenes Slurry",m.total,`${m.inProcess} en proceso`),
+        kpi("Aprobadas final",m.approved,`${pct(m.approved,m.total)} del periodo`),
+        kpi("Tiempo total prom.",fmtShort(m.avgTotal),"I+D recibe hoja hasta aprobacion final Calidad"),
+        kpi("Aprobacion I+D 1ra",pct(m.firstPassId,m.idApproved),`${m.totalAdjustments} reformulaciones registradas`),
+        kpi("Correcciones Calidad",m.corrections,`${m.correctionOrders} ordenes con correccion`),
+        kpi("Mantenimiento abierto",m.maintenanceOpen,`${m.maintenanceTotal} reportes totales`)
+      ].join("");
+      renderPipeline(rows);
+      renderBars("stageBars", m.stageAverages.map(x=>({label:x.area,value:x.value,display:fmtShort(x.value),className:x.area==="I+D"?"yellow":x.area==="Materia Prima"?"":x.area==="Sala Control"?"green":"red"})));
+      renderBars("qualityBars", [
+        {label:"Aprobadas primera",value:m.qualityFirstPass,display:m.qualityFirstPass,className:"green"},
+        {label:"Ordenes con correccion",value:m.correctionOrders,display:m.correctionOrders,className:"yellow"},
+        {label:"Correcciones totales",value:m.corrections,display:m.corrections,className:""},
+        {label:"Reformulaciones",value:m.qualityReformulations,display:m.qualityReformulations,className:"red"}
+      ]);
+      const maintenanceByArea = groupBySum(rows.flatMap(o=>o.maintenance.map(issue=>({area:issue.area || "SIN AREA"}))), x=>x.area);
+      renderBars("maintenanceBars", [
+        {label:"Reportes totales",value:m.maintenanceTotal,display:m.maintenanceTotal,className:""},
+        {label:"Pendientes",value:m.maintenanceOpen,display:m.maintenanceOpen,className:"red"},
+        {label:"Tiempo detenido",value:m.maintenanceMs,display:fmtShort(m.maintenanceMs),className:"yellow"},
+        ...maintenanceByArea.map(x=>({...x,display:x.value}))
+      ]);
+      renderBars("dailyBars", groupBySum(rows,o=>dayOf(o.idReceived || o.createdAt || o.updatedAt)).slice(0,10).map(x=>({...x,display:x.value})));
+      renderBars("reformulationBars", groupBySum(rows.filter(o=>o.idAdjustments),o=>o.product,o=>o.idAdjustments).slice(0,8).map(x=>({...x,display:x.value,className:"yellow"})));
+      renderTables(rows,m);
+      renderFindings(rows,m);
+      $("dataStatus").textContent = `${sourceLabel}: ${rawOrders.length} orden(es) cargadas. Vista filtrada: ${rows.length}. Ultima actualizacion ${new Date().toLocaleTimeString("es-EC",{hour:"2-digit",minute:"2-digit"})}.`;
     }
 
-    async function connectFirestore() {
-      try {
+    function loadLocal(){
+      const collected = [];
+      STORAGE_KEYS.forEach(key=>{
+        try{
+          const rows = JSON.parse(localStorage.getItem(key) || "[]");
+          if(Array.isArray(rows)) collected.push(...rows);
+        }catch{}
+      });
+      rawOrders = collected.filter(row=>RECORD_TYPES.includes(row.recordType));
+      sourceLabel = "Datos locales";
+      render();
+    }
+    async function connectFirestore(){
+      loadLocal();
+      try{
         const appModule = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js");
         const dbModule = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js");
         const app = appModule.initializeApp(firebaseConfig);
         const db = dbModule.getFirestore(app);
-        cloudApi = { db, doc: dbModule.doc, setDoc: dbModule.setDoc };
-        orders.forEach(persistCloud);
-        dbModule.onSnapshot(dbModule.collection(db, COLLECTION_NAME), (snapshot) => {
-          orders = snapshot.docs
-            .map((document) => ({ id: document.id, ...document.data() }))
-            .filter((order) => order.recordType === PLS_RECORD_TYPE);
-          saveOrders();
-          refresh();
-        }, (error) => {
-          console.warn("No se pudo leer la base PLs.", error);
-          showToast("Sin conexion con la base. Se usara respaldo local.");
+        dbModule.onSnapshot(dbModule.collection(db,COLLECTION_NAME), snapshot=>{
+          rawOrders = snapshot.docs.map(doc=>({id:doc.id,...doc.data()})).filter(row=>RECORD_TYPES.includes(row.recordType));
+          sourceLabel = "Firebase en tiempo real";
+          render();
+        }, error=>{
+          console.warn("No se pudo leer Firebase Slurrys.", error);
+          sourceLabel = "Datos locales (sin conexion Firebase)";
+          render();
         });
-      } catch (error) {
-        console.warn("No se pudo iniciar Firebase para PLs.", error);
-        showToast("Sin conexion con la base. Se usara respaldo local.");
+      }catch(error){
+        console.warn("No se pudo conectar Firebase Slurrys.", error);
+        sourceLabel = "Datos locales (sin conexion Firebase)";
+        render();
       }
     }
 
-    function escapeHTML(value) {
-      return String(value || "")
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#039;");
+    function initDates(){
+      const today = todayISO();
+      $("toDate").value = today;
+      $("fromDate").value = addDays(today,-30);
     }
-
-    function formatDate(value) {
-      if (!value) return '<span class="stamp pending">Pendiente</span>';
-      return `<span class="stamp">${new Intl.DateTimeFormat("es-EC", {
-        day: "2-digit",
-        month: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit"
-      }).format(new Date(value))}</span>`;
-    }
-
-    function elapsed(start, end) {
-      if (!start || !end) return "";
-      const minutes = Math.max(0, Math.round((new Date(end) - new Date(start)) / 60000));
-      if (minutes < 60) return `${minutes} min`;
-      return `${Math.floor(minutes / 60)} h ${minutes % 60} min`;
-    }
-
-    function stageOf(order) {
-      if (order.qualityStarted) return "done";
-      if (order.scStarted) return "quality";
-      if (order.mpReceived) return "sc";
-      return "mp";
-    }
-
-    function stageLabel(stage) {
-      return {
-        id: "En I+D",
-        mp: "En Materia Prima",
-        sc: "En Sala de Control",
-        quality: "En Calidad",
-        done: "Análisis iniciado"
-      }[stage];
-    }
-
-    function nextAction(order) {
-      if (!order.mpReceived) return ["Confirmar recepción de la hoja", "mpReceived"];
-      if (!order.scStarted) return ["Confirmar inicio de producción", "scStarted"];
-      if (!order.qualityStarted) return ["Confirmar inicio de análisis", "qualityStarted"];
-      return null;
-    }
-
-    function areaCanHandle(order) {
-      const action = nextAction(order);
-      if (!action) return currentArea === "sc";
-      return {
-        mpReceived: "mp",
-        scStarted: "sc",
-        qualityStarted: "quality"
-      }[action[1]] === currentArea;
-    }
-
-    function areaLabel(area) {
-      return {
-        id: "I+D",
-        mp: "Materia Prima",
-        sc: "Sala de Control",
-        quality: "Calidad"
-      }[area];
-    }
-
-    function timeBox(title, events) {
-      const first = events.find((event) => event[1]);
-      const last = [...events].reverse().find((event) => event[1]);
-      const duration = first && last && first !== last ? elapsed(first[1], last[1]) : "";
-      return `
-        <div class="time-box">
-          <b>${title}</b>
-          ${events.map(([label, value]) => `
-            <small>${label}</small>
-            ${formatDate(value)}
-          `).join("")}
-          ${duration ? `<small>Tiempo: ${duration}</small>` : ""}
-        </div>
-      `;
-    }
-
-    function renderOrders() {
-      const visible = orders.filter((order) => areaCanHandle(order) && !order.qualityStarted);
-      if (!visible.length) {
-        ordersContainer.innerHTML = '<div class="empty">No existen órdenes en esta etapa.</div>';
-        return;
-      }
-
-      ordersContainer.innerHTML = visible.map((order) => {
-        const stage = stageOf(order);
-        const action = nextAction(order);
-        return `
-          <article class="simple-card">
-            <div>
-              <span>Lote / N° de orden</span>
-              <strong>${escapeHTML(order.id)}</strong>
-              <span>Nombre del producto: ${escapeHTML(order.product)}</span>
-              <span>Tipo de producto: ${escapeHTML(order.description)}</span>
-            </div>
-            <div class="next">
-              <span>Acción disponible</span>
-              <p>${action[0]}</p>
-              <button class="btn action" type="button" data-order="${escapeHTML(order.id)}" data-action="${action[1]}">Confirmar</button>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    function refresh() {
-      renderOrders();
-    }
-
-    function enterArea(area) {
-      currentArea = area;
-      document.getElementById("accessScreen").hidden = true;
-      document.getElementById("appScreen").hidden = false;
-      document.getElementById("changeArea").hidden = false;
-      document.getElementById("currentArea").textContent = ` · Área: ${areaLabel(area)}`;
-      document.getElementById("openModal").hidden = area !== "id";
-      document.getElementById("ordersPanel").hidden = area === "id";
-      document.getElementById("areaHint").textContent = `Vista operativa: ${areaLabel(area)}`;
-      document.getElementById("areaDescription").textContent =
-        area === "id"
-          ? "Registra los tres datos principales cuando recibas la hoja física. No necesitas hacer nada más en este módulo."
-          : "Verifica lote, producto y descripción. Confirma únicamente el inicio de tu trabajo.";
-      refresh();
-    }
-
-    function leaveArea() {
-      currentArea = null;
-      document.getElementById("accessScreen").hidden = false;
-      document.getElementById("appScreen").hidden = true;
-      document.getElementById("changeArea").hidden = true;
-      document.getElementById("currentArea").textContent = "";
-    }
-
-    function setModal(open) {
-      modal.classList.toggle("show", open);
-      if (open) document.getElementById("order").focus();
-    }
-
-    function showToast(message) {
-      toast.textContent = message;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2400);
-    }
-
-    document.getElementById("openModal").addEventListener("click", () => setModal(true));
-    document.getElementById("closeModal").addEventListener("click", () => setModal(false));
-    document.getElementById("cancelModal").addEventListener("click", () => setModal(false));
-    modal.addEventListener("click", (event) => {
-      if (event.target === modal) setModal(false);
-    });
-
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const data = new FormData(form);
-      const orderId = data.get("order").trim();
-      if (orders.some((order) => order.id.toLowerCase() === orderId.toLowerCase())) {
-        showToast("Ese número de orden ya está registrado.");
-        return;
-      }
-      const now = new Date().toISOString();
-      saveOrder({
-        id: orderId,
-        recordType: PLS_RECORD_TYPE,
-        product: data.get("product").trim().toUpperCase(),
-        description: data.get("description").trim().toUpperCase(),
-        idReceived: now,
-        idSent: null,
-        mpReceived: null,
-        mpSent: null,
-        scReceived: null,
-        scStarted: null,
-        scSampleSent: null,
-        qualityReceived: null,
-        qualitySent: null,
-        scReleaseReceived: null,
-        stored: null,
-        qualityStarted: null,
-        createdAt: now
-      });
-      form.reset();
-      setModal(false);
-      showToast("Recepción en I+D registrada correctamente.");
-    });
-
-    ordersContainer.addEventListener("click", (event) => {
-      const button = event.target.closest("[data-action]");
-      if (!button) return;
-      const order = orders.find((item) => item.id === button.dataset.order);
-      if (!order) return;
-      const now = new Date().toISOString();
-      order[button.dataset.action] = now;
-      saveOrder(order);
-      showToast("Hora registrada correctamente.");
-    });
-
-    document.querySelectorAll("[data-access]").forEach((button) => {
-      button.addEventListener("click", () => enterArea(button.dataset.access));
-    });
-    document.getElementById("masterHub").addEventListener("click", () => {
-      location.href = "index.html";
-    });
-    document.getElementById("changeArea").addEventListener("click", leaveArea);
-
-    function updateClock() {
-      document.getElementById("clock").textContent = new Intl.DateTimeFormat("es-EC", {
-        dateStyle: "medium",
-        timeStyle: "short"
-      }).format(new Date());
-    }
-
-    updateClock();
-    setInterval(updateClock, 30000);
-    leaveArea();
+    ["fromDate","toDate","productFilter","statusFilter"].forEach(id=>$(id).addEventListener("input",render));
+    $("refreshBtn").addEventListener("click",()=>{ loadLocal(); render(); });
+    initDates();
     connectFirestore();
   </script>
 </body>
