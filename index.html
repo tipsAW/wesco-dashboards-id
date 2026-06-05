@@ -27,11 +27,16 @@ body.authLocked #masterHub,body.authLocked #filtersPage,body.authLocked .pageWra
 .authCard .btn{width:100%;margin-top:12px}
 .authError{min-height:18px;margin-top:10px;color:var(--red);font-size:12px;font-weight:900}
 #masterHub{display:none;min-height:100vh;align-items:center;justify-content:center;padding:28px}
-.masterShell{width:min(1040px,100%);background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:28px;padding:32px;box-shadow:var(--shadow)}
-.masterHead{margin-bottom:22px}.masterHead h1{margin:0;color:var(--blue-dark);font-size:31px}.masterHead p{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
-.moduleGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.moduleCard{display:flex;flex-direction:column;min-height:235px;padding:22px;border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:20px;background:#fbfcff}.moduleCard.pls{border-top-color:var(--yellow)}
-.moduleTag{color:var(--muted);font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.moduleCard h2{margin:11px 0 7px;color:var(--blue-dark);font-size:22px}.moduleCard p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}.moduleCard .btn{margin-top:auto;width:100%}
-@media(max-width:720px){.moduleGrid{grid-template-columns:1fr}.masterShell{padding:22px}.moduleCard{min-height:205px}}
+.masterShell{width:min(1160px,100%);background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:30px;padding:30px;box-shadow:0 24px 70px rgba(21,36,67,.16);position:relative;overflow:hidden}
+.masterShell:before{content:"";position:absolute;inset:auto -80px -130px auto;width:360px;height:360px;border-radius:999px;background:radial-gradient(circle,rgba(242,205,0,.24),rgba(242,205,0,0) 65%);pointer-events:none}
+.masterShell:after{content:"";position:absolute;left:0;top:0;width:100%;height:8px;background:linear-gradient(90deg,var(--yellow) 0 22%,var(--blue) 22% 100%)}
+.masterHead{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:center;margin-bottom:24px}
+.hubBrand{display:flex;align-items:center;gap:14px}.hubMark{width:70px;height:34px;border-radius:7px;background:var(--yellow);box-shadow:-12px 5px 0 rgba(242,205,0,.24)}.hubTitle small{display:block;color:var(--blue);font-size:12px;font-weight:1000;text-transform:uppercase;letter-spacing:.12em}.hubTitle h1{margin:4px 0 0;color:var(--blue-dark);font-size:42px;line-height:.96;letter-spacing:-.05em}.hubTitle p{margin:10px 0 0;color:var(--muted);font-size:14px;line-height:1.5;max-width:620px}
+.hubBrief{border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,#fbfcff,#f7faff);padding:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.hubBrief div{border:1px solid #e6edf7;border-radius:16px;background:#fff;padding:12px}.hubBrief b{display:block;color:var(--blue-dark);font-size:22px;line-height:1}.hubBrief span{display:block;margin-top:6px;color:var(--muted);font-size:11px;line-height:1.25;text-transform:uppercase;font-weight:900}
+.moduleGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.moduleCard{display:flex;flex-direction:column;min-height:250px;padding:22px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,#fff,#fbfcff);position:relative;overflow:hidden}.moduleCard:before{content:"";position:absolute;left:0;top:0;width:100%;height:6px;background:var(--blue)}.moduleCard.pls:before{background:var(--yellow)}.moduleCard:after{content:"";position:absolute;right:-32px;bottom:-42px;width:150px;height:150px;border-radius:999px;background:rgba(38,72,154,.07)}.moduleCard.pls:after{background:rgba(242,205,0,.18)}
+.moduleIcon{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue);margin-bottom:14px}.moduleCard.pls .moduleIcon{background:var(--yellow-soft);color:#8a6f00}.moduleIcon svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.moduleTag{color:var(--muted);font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.moduleCard h2{margin:10px 0 8px;color:var(--blue-dark);font-size:24px;line-height:1.05}.moduleCard p{margin:0;color:var(--muted);font-size:13px;line-height:1.55;max-width:430px}.moduleCard .btn{margin-top:auto;width:100%;position:relative;z-index:1}.hubFooter{margin-top:18px;display:flex;justify-content:space-between;gap:14px;align-items:center;color:var(--muted);font-size:12px}.hubFooter strong{color:var(--blue-dark)}
+@media(max-width:860px){.masterHead{grid-template-columns:1fr}.hubBrief{grid-template-columns:1fr}.moduleGrid{grid-template-columns:1fr}.masterShell{padding:22px}.moduleCard{min-height:225px}.hubTitle h1{font-size:34px}.hubFooter{flex-direction:column;align-items:flex-start}}
 #filtersPage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px}
 .filterShell{width:min(1060px,100%);background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:var(--shadow)}
 .brand{display:flex;gap:22px;align-items:center;margin-bottom:22px} .brand img{width:230px;height:auto} .brand h1{margin:0;font-size:31px;color:var(--blue-dark)} .brand p{margin:7px 0 0;color:var(--muted);line-height:1.48}
@@ -82,22 +87,39 @@ body.authLocked #masterHub,body.authLocked #filtersPage,body.authLocked .pageWra
 <section id="masterHub">
   <div class="masterShell">
     <div class="masterHead">
-      <h1>Sistema maestro WESCO</h1>
-      <p>Selecciona el modulo que deseas abrir.</p>
+      <div class="hubBrand">
+        <div class="hubMark" aria-hidden="true"></div>
+        <div class="hubTitle">
+          <small>WESCO Pinturas</small>
+          <h1>Sistema de Dashboards</h1>
+          <p>Centro gerencial para leer datos reales, convertirlos en decisiones y sostener mejora continua con trazabilidad.</p>
+        </div>
+      </div>
+      <div class="hubBrief">
+        <div><b>01</b><span>Registro I+D conectado</span></div>
+        <div><b>02</b><span>Slurrys / PLS en trazabilidad</span></div>
+        <div><b>CEO</b><span>Informes ejecutivos</span></div>
+      </div>
     </div>
     <div class="moduleGrid">
       <article class="moduleCard">
+        <div class="moduleIcon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 24V8"></path><path d="M5 24h22"></path><path d="M10 20v-6"></path><path d="M16 20V9"></path><path d="M22 20v-9"></path><path d="M9 7h15"></path></svg></div>
         <span class="moduleTag">Gerencia · I+D</span>
         <h2>Dashboards I+D</h2>
-        <p>Indicadores, analisis formal y mejora continua del area de Investigacion y Desarrollo.</p>
+        <p>Indicadores de capacidad, horas trazadas, carga por proceso, eficiencia del equipo e informe gerencial listo para toma de decisiones.</p>
         <button class="btn primary" id="openIdDashboards" type="button">Abrir dashboards I+D</button>
       </article>
       <article class="moduleCard pls">
+        <div class="moduleIcon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 8h20"></path><path d="M9 8v8a7 7 0 0 0 14 0V8"></path><path d="M11 25h10"></path><path d="M16 23v2"></path><path d="M12 14h8"></path></svg></div>
         <span class="moduleTag">Gerencia · Slurrys</span>
         <h2>Dashboard produccion Slurrys</h2>
-        <p>KPIs de trazabilidad, tiempos por area, calidad, correcciones, reformulaciones y mantenimiento.</p>
+        <p>KPIs de trazabilidad por lote, tiempos por area, calidad, correcciones, reformulaciones y mantenimiento conectado a produccion.</p>
         <button class="btn yellow" id="openPlsRegistry" type="button">Abrir dashboard Slurrys</button>
       </article>
+    </div>
+    <div class="hubFooter">
+      <span>Lectura ejecutiva: datos, causa, impacto y accion recomendada.</span>
+      <strong>Elaborado por Jhoel J.</strong>
     </div>
   </div>
 </section>
@@ -1308,6 +1330,32 @@ function renderManagementAnalysis(m){
     `<div class="finding"><b>Tiempos:</b> el mejor tiempo finalizado fue ${shortest?fmtDuration(shortest.horas)+' en '+trunc(shortest.proceso,24):'-'} y el peor ${longest?fmtDuration(longest.horas)+' en '+trunc(longest.proceso,24):'-'}. La diferencia debe revisarse como variacion del proceso, no como comparacion de personas.</div>`,
     `<div class="finding"><b>Flujo de trabajo:</b> ${pct(multiPct,0)} de actividades pasaron de un dia. Estos casos suelen revelar espera de informacion, aprobaciones, retrabajo o dependencia externa.</div>`,
     `<div class="finding"><b>Visitas y trazabilidad:</b> visitas registradas: ${fmt(gm.visitHours,1)} h. ${traceSentence} Ambos puntos deben cerrarse para que la lectura mensual sea defendible.</div>`
+  ].join('');
+  strengthenManagementReport(m);
+}
+function strengthenManagementReport(m){
+  const gm=buildManagerMetrics(m);
+  const dominant=gm.processStats[0]||null;
+  const bottleneck=[...gm.processStats].sort((a,b)=>b.avg-a.avg)[0]||null;
+  const longest=gm.longest;
+  const shortest=gm.shortest;
+  const multiPct=gm.activities.length?(gm.multi.length/gm.activities.length*100):0;
+  const untraced=gm.mix.find(x=>x.label==='Brecha sin trazabilidad')?.value||0;
+  const traceSentence=m.gapHours>=0
+    ? `Quedan ${fmt(untraced,1)} h sin trazabilidad frente a la capacidad disponible.`
+    : `La trazabilidad supera la capacidad estimada por ${fmt(Math.abs(m.gapHours),1)} h; se debe validar si corresponde a horas extra, registros acumulados o captura tardia.`;
+  $('summaryBody').innerHTML=[
+    ['Resultado ejecutivo', `${fmt(m.totalUsed,1)} h trazadas`, `I+D registro ${pct(m.coverage,0)} de su capacidad disponible en ${m.daysWithRecords} dia(s) con datos. Esta es la foto gerencial del uso real del equipo.`],
+    ['Concentracion del trabajo', dominant?.label||'-', dominant?`Este frente concentra ${pct(dominant.share,0)} del tiempo y ${dominant.count} actividades. Si gerencia quiere impacto rapido, la mejora debe empezar aqui.`:'No existe volumen suficiente para declarar un foco dominante.'],
+    ['Ritmo y variabilidad', `${fmt(gm.avg,1)} h promedio`, `La mediana fue ${fmt(gm.med,1)} h y el P90 ${fmt(gm.p90,1)} h. La distancia entre estos valores muestra cuanto se esta abriendo la variabilidad del proceso.`],
+    ['Mapa de tiempos', bottleneck?.label||'-', bottleneck?`Mayor tiempo promedio: ${fmt(bottleneck.avg,1)} h por actividad. Peor caso: ${longest?fmtDuration(longest.horas)+' en '+trunc(longest.proceso,24):'-'}.`:'Sin datos finalizados suficientes.'],
+    ['Riesgo de control', `${pct(multiPct,0)} multidia`, `${traceSentence} Las actividades multidia deben revisarse como posible espera, retrabajo o falta de cierre oportuno.`]
+  ].map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td></tr>`).join('');
+  $('findings').innerHTML=[
+    `<div class="finding"><b>Mensaje para gerencia:</b> el tablero ya permite pasar de percepcion a evidencia. La discusion no debe centrarse en quien trabajo mas, sino en que procesos consumen capacidad y por que.</div>`,
+    `<div class="finding"><b>Prioridad operativa:</b> ${dominant?dominant.label:'-'} es el frente que mas pesa en la carga. Una reduccion pequena en este proceso liberaria capacidad visible en todo el periodo.</div>`,
+    `<div class="finding"><b>Alerta de variabilidad:</b> ${shortest&&longest?`el rango va de ${fmtDuration(shortest.horas)} a ${fmtDuration(longest.horas)}.`:'aun faltan cierres suficientes para medir el rango.'} Esta diferencia debe tratarse como causa de proceso: espera de informacion, aprobaciones, ensayos o retrabajo.</div>`,
+    `<div class="finding"><b>Decision recomendada:</b> cerrar brechas de trazabilidad, revisar actividades multidia y pedir causa documentada cuando una actividad supere el P90 (${fmt(gm.p90,1)} h). Asi el informe deja de ser descriptivo y se convierte en control gerencial.</div>`
   ].join('');
 }
 function deltaText(diff,d=1,unit=''){

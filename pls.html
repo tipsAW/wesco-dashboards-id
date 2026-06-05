@@ -86,10 +86,22 @@
     .findings{display:grid;gap:10px}
     .finding{padding:14px}
     .finding b{color:var(--blue-dark)}
+    .executiveReport{margin-bottom:14px}
+    .reportHead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:14px}
+    .reportHead span{display:inline-block;margin-bottom:6px;color:var(--blue);font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em}
+    .reportHead h2{margin-bottom:4px}
+    .reportGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .reportBlock{position:relative;overflow:hidden;padding:16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#fff 0,#f6f9ff 100%)}
+    .reportBlock:before{content:"";position:absolute;left:0;top:0;width:6px;height:100%;background:var(--blue)}
+    .reportBlock.red:before{background:var(--red)}
+    .reportBlock.yellow:before{background:var(--yellow)}
+    .reportBlock.green:before{background:var(--green)}
+    .reportBlock b{display:block;margin-bottom:7px;color:var(--blue-dark);font-size:15px}
+    .reportBlock p{font-size:13px}
     .muted{color:var(--muted)}
     .empty{padding:28px;color:var(--muted);text-align:center;font-weight:900}
     @media(max-width:1180px){.kpiGrid{grid-template-columns:repeat(3,1fr)}.hero,.grid2,.grid3{grid-template-columns:1fr}.pipeline{grid-template-columns:1fr}.stage:after{display:none}}
-    @media(max-width:720px){.top{align-items:flex-start;flex-direction:column}.filters,.kpiGrid{grid-template-columns:1fr}.barRow{grid-template-columns:1fr}.barRow span{text-align:left}}
+    @media(max-width:720px){.top{align-items:flex-start;flex-direction:column}.filters,.kpiGrid,.reportGrid{grid-template-columns:1fr}.barRow{grid-template-columns:1fr}.barRow span{text-align:left}.reportHead{flex-direction:column}}
   </style>
 </head>
 <body>
@@ -196,6 +208,18 @@
       </div>
     </section>
 
+    <section class="panel executiveReport">
+      <div class="reportHead">
+        <div>
+          <span>Informe gerencial</span>
+          <h2>Lectura ejecutiva Slurrys / PLS</h2>
+          <p>Resumen para direccion: flujo real por lote, riesgos abiertos, calidad, mantenimiento y accion recomendada.</p>
+        </div>
+        <button class="btn primary" id="copyReportBtn" type="button">Copiar informe</button>
+      </div>
+      <div class="reportGrid" id="executiveReport"></div>
+    </section>
+
     <section class="tableWrap">
       <table>
         <thead>
@@ -208,7 +232,7 @@
 
   <script>
     const STORAGE_KEYS = ["wesco_pls_production_v1","wesco_pl_orders_cache_v1"];
-    const COLLECTION_NAME = "wesco_id_activities";
+    const COLLECTION_NAME = "slurrys_ordenes";
     const RECORD_TYPES = ["pls_production_order","pls_order"];
     const firebaseConfig = {
       apiKey: "AIzaSyDxxT5JYhn3u7IAcIC9QkPDUIL0QYUePLA",
@@ -222,6 +246,7 @@
     const $ = id => document.getElementById(id);
     let rawOrders = [];
     let sourceLabel = "Local";
+    let lastExecutiveReportText = "";
 
     function todayISO(){
       return new Date().toISOString().slice(0,10);
@@ -451,12 +476,62 @@
       const mostAdjusted = groupBySum(rows.filter(o=>o.idAdjustments), o=>o.product, o=>o.idAdjustments)[0];
       const busiest = groupBySum(rows, o=>dayOf(o.idReceived || o.createdAt || o.updatedAt))[0];
       $("findings").innerHTML = [
-        `<div class="finding"><b>Cuello de botella:</b> ${bottleneck?.area || "-"} concentra el mayor tiempo promedio (${fmtShort(bottleneck?.value || 0)}). Esta etapa debe revisarse primero para reducir el tiempo total.</div>`,
-        `<div class="finding"><b>Calidad:</b> ${m.correctionOrders} orden(es) tuvieron correcciones y ${m.qualityReformulations} llegaron a reformulacion. Esto permite separar ajuste normal de decision critica.</div>`,
-        `<div class="finding"><b>I+D:</b> ${mostAdjusted ? mostAdjusted.label + " acumula " + mostAdjusted.value + " reformulacion(es)." : "sin reformulaciones en el periodo."}</div>`,
-        `<div class="finding"><b>Carga:</b> ${busiest ? busiest.label + " fue el dia mas cargado con " + busiest.value + " orden(es)." : "sin carga registrada."}</div>`,
-        `<div class="finding"><b>Mantenimiento:</b> ${m.maintenanceOpen} problema(s) siguen pendientes. Mientras existan pendientes, el flujo operativo queda bloqueado en la etapa correspondiente.</div>`
+        `<div class="finding"><b>Cuello de botella:</b> ${bottleneck?.area || "-"} concentra el mayor tiempo promedio (${fmtShort(bottleneck?.value || 0)}). Esta etapa debe ser el primer frente de ataque para bajar el tiempo total de produccion.</div>`,
+        `<div class="finding"><b>Calidad:</b> ${m.correctionOrders} orden(es) tuvieron correcciones y ${m.qualityReformulations} llegaron a reformulacion. La diferencia separa ajuste operativo normal de decision critica.</div>`,
+        `<div class="finding"><b>I+D:</b> ${mostAdjusted ? mostAdjusted.label + " acumula " + mostAdjusted.value + " reformulacion(es)." : "sin reformulaciones en el periodo."} Este dato permite identificar productos que nacen con mayor riesgo antes de llegar a planta.</div>`,
+        `<div class="finding"><b>Carga:</b> ${busiest ? busiest.label + " fue el dia mas cargado con " + busiest.value + " orden(es)." : "sin carga registrada."} La carga diaria debe cruzarse con tiempos para distinguir volumen de demora.</div>`,
+        `<div class="finding"><b>Mantenimiento:</b> ${m.maintenanceOpen} problema(s) siguen pendientes. Mientras existan pendientes, el flujo operativo queda bloqueado en la etapa correspondiente y el tiempo improductivo queda trazado.</div>`
       ].join("");
+    }
+    function renderExecutiveReport(rows,m){
+      const bottleneck = m.stageAverages.slice().sort((a,b)=>b.value-a.value)[0];
+      const mostAdjusted = groupBySum(rows.filter(o=>o.idAdjustments), o=>o.product, o=>o.idAdjustments)[0];
+      const busiest = groupBySum(rows, o=>dayOf(o.idReceived || o.createdAt || o.updatedAt))[0];
+      const maintenanceByArea = groupBySum(rows.flatMap(o=>o.maintenance.map(issue=>({area:issue.area || "SIN AREA"}))), x=>x.area);
+      const topMaintenance = maintenanceByArea[0];
+      const approvedPct = pct(m.approved,m.total);
+      const firstPassPct = pct(m.qualityFirstPass,m.approved);
+      const flowTone = m.maintenanceOpen ? "red" : (m.inProcess ? "yellow" : "green");
+      const qualityTone = m.qualityReformulations ? "red" : (m.corrections ? "yellow" : "green");
+      const blocks = [
+        {
+          tone:flowTone,
+          title:"Estado del flujo",
+          text:`Se analizaron ${m.total} orden(es) Slurry; ${m.approved} ya tienen aprobacion final (${approvedPct}) y ${m.inProcess} siguen en proceso. El tiempo promedio total aprobado es ${fmtShort(m.avgTotal)}.`
+        },
+        {
+          tone:"yellow",
+          title:"Punto critico",
+          text:`El mayor tiempo promedio esta en ${bottleneck?.area || "sin dato"} con ${fmtShort(bottleneck?.value || 0)}. Esta lectura muestra donde se esta consumiendo capacidad real antes de hablar de productividad.`
+        },
+        {
+          tone:qualityTone,
+          title:"Calidad y decisiones",
+          text:`Calidad registra ${m.corrections} correccion(es), ${m.correctionOrders} orden(es) con ajuste y ${m.qualityReformulations} reformulacion(es). Aprobacion a la primera: ${firstPassPct}.`
+        },
+        {
+          tone:m.maintenanceOpen ? "red" : "green",
+          title:"Riesgo operativo",
+          text:`Mantenimiento acumula ${m.maintenanceTotal} reporte(s), ${m.maintenanceOpen} abierto(s) y ${fmtShort(m.maintenanceMs)} de tiempo detenido. Area mas reportada: ${topMaintenance?.label || "-"}.`
+        },
+        {
+          tone:"yellow",
+          title:"Carga y variabilidad",
+          text:`Dia mas cargado: ${busiest ? busiest.label + " con " + busiest.value + " orden(es)" : "sin dato"}. Producto con mas reajustes en I+D: ${mostAdjusted ? mostAdjusted.label + " (" + mostAdjusted.value + ")" : "sin reajustes"}.`
+        },
+        {
+          tone:"green",
+          title:"Decision recomendada",
+          text:`Gerencia debe priorizar tres acciones: reducir el tiempo de ${bottleneck?.area || "la etapa critica"}, cerrar reportes de mantenimiento abiertos y revisar productos con correcciones o reajustes repetidos.`
+        }
+      ];
+      $("executiveReport").innerHTML = blocks.map(item=>`
+        <article class="reportBlock ${esc(item.tone)}">
+          <b>${esc(item.title)}</b>
+          <p>${esc(item.text)}</p>
+        </article>
+      `).join("");
+      lastExecutiveReportText = blocks.map(item=>`${item.title}: ${item.text}`).join("\n\n");
     }
     function refreshProducts(){
       const current = $("productFilter").value;
@@ -495,6 +570,7 @@
       renderBars("reformulationBars", groupBySum(rows.filter(o=>o.idAdjustments),o=>o.product,o=>o.idAdjustments).slice(0,8).map(x=>({...x,display:x.value,className:"yellow"})));
       renderTables(rows,m);
       renderFindings(rows,m);
+      renderExecutiveReport(rows,m);
       $("dataStatus").textContent = `${sourceLabel}: ${rawOrders.length} orden(es) cargadas. Vista filtrada: ${rows.length}. Ultima actualizacion ${new Date().toLocaleTimeString("es-EC",{hour:"2-digit",minute:"2-digit"})}.`;
     }
 
@@ -515,7 +591,7 @@
       try{
         const appModule = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js");
         const dbModule = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js");
-        const app = appModule.initializeApp(firebaseConfig);
+        const app = appModule.getApps().length ? appModule.getApp() : appModule.initializeApp(firebaseConfig);
         const db = dbModule.getFirestore(app);
         dbModule.onSnapshot(dbModule.collection(db,COLLECTION_NAME), snapshot=>{
           rawOrders = snapshot.docs.map(doc=>({id:doc.id,...doc.data()})).filter(row=>RECORD_TYPES.includes(row.recordType));
@@ -540,6 +616,15 @@
     }
     ["fromDate","toDate","productFilter","statusFilter"].forEach(id=>$(id).addEventListener("input",render));
     $("refreshBtn").addEventListener("click",()=>{ loadLocal(); render(); });
+    $("copyReportBtn").addEventListener("click",async()=>{
+      if(!lastExecutiveReportText) return;
+      try{
+        await navigator.clipboard.writeText(lastExecutiveReportText);
+        $("dataStatus").textContent = "Informe ejecutivo copiado al portapapeles.";
+      }catch{
+        $("dataStatus").textContent = "No se pudo copiar automaticamente. El informe queda visible para seleccion manual.";
+      }
+    });
     initDates();
     connectFirestore();
   </script>
