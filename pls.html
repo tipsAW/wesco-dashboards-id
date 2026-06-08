@@ -1,632 +1,1838 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WESCO | Dashboard Slurrys</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboards Slurrys | WESCO</title>
   <style>
-    :root{
-      --blue:#294f9b;
-      --blue-dark:#0b2f79;
-      --yellow:#ffd200;
-      --bg:#edf3f8;
-      --card:#ffffff;
-      --line:#d5e0f1;
-      --text:#08245f;
-      --muted:#4f6694;
-      --green:#12945f;
-      --orange:#e9a600;
-      --red:#c9372c;
-      --purple:#7554a6;
-      --shadow:0 18px 38px rgba(18,45,93,.11);
+    :root {
+      --blue: #123f8c;
+      --blue-2: #2f57a6;
+      --blue-3: #eaf1ff;
+      --yellow: #ffd200;
+      --green: #0f9960;
+      --green-soft: #e8f8ef;
+      --red: #c9362b;
+      --red-soft: #fff0ed;
+      --orange: #d98500;
+      --orange-soft: #fff6df;
+      --ink: #09245a;
+      --muted: #526789;
+      --line: #cddbf2;
+      --bg: #eef3fa;
+      --card: #ffffff;
+      --shadow: 0 22px 55px rgba(18, 63, 140, 0.14);
+      --radius: 20px;
     }
-    *{box-sizing:border-box}
-    body{margin:0;background:linear-gradient(180deg,#f7faff 0,#e8eef7 100%);color:var(--text);font-family:"Segoe UI",Arial,sans-serif}
-    button,input,select{font:inherit}
-    button{cursor:pointer}
-    .top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 28px}
-    .brand{display:flex;align-items:center;gap:14px}
-    .mark{width:44px;height:20px;border-radius:4px;background:var(--yellow);box-shadow:-9px 3px 0 rgba(255,210,0,.35)}
-    .brand h1{margin:0;color:var(--blue-dark);font-size:26px;line-height:1}
-    .brand p{margin:5px 0 0;color:var(--muted);font-size:13px}
-    .actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-    .btn{border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--blue);padding:11px 15px;font-weight:900;text-decoration:none}
-    .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
-    .btn.yellow{background:var(--yellow);border-color:var(--yellow);color:#122457}
-    .btn:hover{transform:translateY(-1px)}
-    main{width:min(1440px,calc(100% - 36px));margin:0 auto;padding:0 0 34px}
-    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-bottom:14px}
-    .panel,.kpi,.tableWrap,.finding{border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.92);box-shadow:var(--shadow)}
-    .panel{padding:18px}
-    h2{margin:0 0 7px;color:var(--blue-dark);font-size:22px}
-    h3{margin:0 0 9px;color:var(--blue-dark);font-size:17px}
-    p{margin:0;color:var(--muted);line-height:1.45}
-    .filters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:end}
-    label{display:block;color:var(--muted);font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
-    input,select{width:100%;margin-top:6px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;color:var(--text);background:#fff;font-weight:800}
-    .statusLine{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:13px;background:#f6f9ff;color:var(--muted);font-size:13px}
-    .kpiGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:14px}
-    .kpi{padding:15px;min-height:112px}
-    .kpi span{display:block;color:var(--muted);font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
-    .kpi strong{display:block;margin-top:7px;color:var(--blue-dark);font-size:28px;line-height:1}
-    .kpi small{display:block;margin-top:8px;color:var(--muted);font-size:12px;line-height:1.3}
-    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
-    .grid3{display:grid;grid-template-columns:1.1fr .9fr .9fr;gap:14px;margin-bottom:14px}
-    .pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
-    .stage{position:relative;padding:14px;border:1px solid var(--line);border-radius:16px;background:#fff}
-    .stage:after{content:"";position:absolute;right:-12px;top:50%;width:14px;height:2px;background:#b9c8e4}
-    .stage:last-child:after{display:none}
-    .stage b{display:block;color:var(--blue-dark);font-size:15px}
-    .stage strong{display:block;margin-top:8px;font-size:28px;color:var(--blue)}
-    .stage small{display:block;margin-top:5px;color:var(--muted)}
-    .stage.id{border-top:5px solid var(--blue)}
-    .stage.mp{border-top:5px solid var(--orange)}
-    .stage.sc{border-top:5px solid var(--green)}
-    .stage.qa{border-top:5px solid var(--purple)}
-    .stage.done{border-top:5px solid var(--green)}
-    .bars{display:grid;gap:11px;margin-top:12px}
-    .barRow{display:grid;grid-template-columns:150px 1fr 76px;gap:10px;align-items:center}
-    .barRow b{overflow:hidden;color:#061d53;font-size:13px;text-overflow:ellipsis;white-space:nowrap}
-    .track{height:18px;border-radius:20px;background:#eaf0f8;overflow:hidden}
-    .fill{height:100%;min-width:4px;border-radius:20px;background:var(--blue)}
-    .fill.yellow{background:var(--yellow)}
-    .fill.green{background:var(--green)}
-    .fill.red{background:var(--red)}
-    .barRow span{text-align:right;color:var(--muted);font-size:12px;font-weight:900}
-    table{width:100%;border-collapse:collapse}
-    th{padding:10px 12px;background:var(--blue);color:#fff;text-align:left;font-size:12px;text-transform:uppercase}
-    td{padding:11px 12px;border-bottom:1px solid var(--line);color:#193b7c;font-size:13px;vertical-align:top}
-    tr:last-child td{border-bottom:0}
-    .tableWrap{overflow:hidden}
-    .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#edf3ff;color:var(--blue-dark);font-size:11px;font-weight:900}
-    .pill.green{background:#e8f7ef;color:var(--green)}
-    .pill.orange{background:#fff5d9;color:#9a6900}
-    .pill.red{background:#ffefed;color:var(--red)}
-    .pill.purple{background:#f2ecff;color:var(--purple)}
-    .findings{display:grid;gap:10px}
-    .finding{padding:14px}
-    .finding b{color:var(--blue-dark)}
-    .executiveReport{margin-bottom:14px}
-    .reportHead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:14px}
-    .reportHead span{display:inline-block;margin-bottom:6px;color:var(--blue);font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em}
-    .reportHead h2{margin-bottom:4px}
-    .reportGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-    .reportBlock{position:relative;overflow:hidden;padding:16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#fff 0,#f6f9ff 100%)}
-    .reportBlock:before{content:"";position:absolute;left:0;top:0;width:6px;height:100%;background:var(--blue)}
-    .reportBlock.red:before{background:var(--red)}
-    .reportBlock.yellow:before{background:var(--yellow)}
-    .reportBlock.green:before{background:var(--green)}
-    .reportBlock b{display:block;margin-bottom:7px;color:var(--blue-dark);font-size:15px}
-    .reportBlock p{font-size:13px}
-    .muted{color:var(--muted)}
-    .empty{padding:28px;color:var(--muted);text-align:center;font-weight:900}
-    @media(max-width:1180px){.kpiGrid{grid-template-columns:repeat(3,1fr)}.hero,.grid2,.grid3{grid-template-columns:1fr}.pipeline{grid-template-columns:1fr}.stage:after{display:none}}
-    @media(max-width:720px){.top{align-items:flex-start;flex-direction:column}.filters,.kpiGrid,.reportGrid{grid-template-columns:1fr}.barRow{grid-template-columns:1fr}.barRow span{text-align:left}.reportHead{flex-direction:column}}
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(255, 210, 0, 0.15), transparent 26rem),
+        linear-gradient(135deg, #f8fbff 0%, var(--bg) 100%);
+      min-height: 100vh;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .app {
+      width: min(1480px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 24px 0 34px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: start;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.86);
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      color: var(--blue);
+      font-size: 24px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 22px;
+      border-radius: 5px;
+      background: linear-gradient(90deg, var(--yellow), #ffe263);
+      box-shadow: 11px 0 0 rgba(255, 210, 0, 0.65), 22px 0 0 rgba(255, 210, 0, 0.35);
+      transform: skewX(-8deg);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 4vw, 54px);
+      line-height: 1;
+      color: var(--blue);
+    }
+
+    .lead {
+      margin: 12px 0 0;
+      max-width: 860px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.45;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      color: var(--blue);
+      font-weight: 900;
+      font-size: 16px;
+      padding: 13px 18px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(18, 63, 140, 0.16);
+    }
+
+    .btn.primary {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+
+    .btn.yellow {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      color: var(--ink);
+    }
+
+    .status-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      color: var(--muted);
+      background: #f4f8ff;
+      border: 1px solid var(--line);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 5px rgba(15, 153, 96, 0.12);
+    }
+
+    .filters,
+    .view-nav,
+    .section,
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 14px 34px rgba(18, 63, 140, 0.08);
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      padding: 18px;
+      margin-top: 18px;
+    }
+
+    label {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 7px;
+    }
+
+    input, select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      color: var(--ink);
+      padding: 12px 13px;
+      font-size: 16px;
+      outline: none;
+      text-transform: uppercase;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--blue-2);
+      box-shadow: 0 0 0 4px rgba(47, 87, 166, 0.13);
+    }
+
+    .view-nav {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 12px;
+      margin-top: 18px;
+    }
+
+    .nav-btn {
+      flex: 0 0 auto;
+      border: 1px solid transparent;
+      background: #f4f8ff;
+      color: var(--blue);
+      border-radius: 15px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: #fff;
+      background: var(--blue);
+      box-shadow: 0 10px 22px rgba(18, 63, 140, 0.18);
+    }
+
+    #content {
+      margin-top: 18px;
+    }
+
+    .section {
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    h2, h3 {
+      margin: 0;
+      color: var(--blue);
+    }
+
+    h2 { font-size: 26px; }
+    h3 { font-size: 20px; }
+
+    .subtitle {
+      margin: 6px 0 0;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .kpi {
+      position: relative;
+      overflow: hidden;
+      min-height: 118px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(180deg, #fff 0%, #f9fbff 100%);
+    }
+
+    .kpi::after {
+      content: "";
+      position: absolute;
+      right: -22px;
+      top: -24px;
+      width: 82px;
+      height: 82px;
+      border-radius: 999px;
+      background: rgba(255, 210, 0, 0.18);
+    }
+
+    .kpi strong {
+      position: relative;
+      z-index: 1;
+      display: block;
+      color: var(--blue);
+      font-size: 32px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .kpi span {
+      position: relative;
+      z-index: 1;
+      display: block;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.25;
+    }
+
+    .kpi.good::after { background: rgba(15, 153, 96, 0.14); }
+    .kpi.warn::after { background: rgba(255, 210, 0, 0.24); }
+    .kpi.bad::after { background: rgba(201, 54, 43, 0.12); }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .flow-step {
+      position: relative;
+      padding: 18px;
+      min-height: 162px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .flow-step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: -14px;
+      top: 50%;
+      width: 22px;
+      height: 22px;
+      transform: translateY(-50%) rotate(45deg);
+      border-top: 4px solid var(--yellow);
+      border-right: 4px solid var(--yellow);
+      z-index: 2;
+    }
+
+    .flow-step .icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      background: var(--blue-3);
+      color: var(--blue);
+      font-size: 24px;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .flow-step strong {
+      display: block;
+      color: var(--blue);
+      font-size: 19px;
+      margin-bottom: 7px;
+    }
+
+    .flow-step span {
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .flow-step.active {
+      border-color: #95c9ac;
+      background: var(--green-soft);
+    }
+
+    .flow-step.warn {
+      border-color: #f0c66a;
+      background: var(--orange-soft);
+    }
+
+    .flow-step.bad {
+      border-color: #efb2ad;
+      background: var(--red-soft);
+    }
+
+    .area-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .area-card {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #fff;
+      padding: 18px;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .area-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--blue);
+    }
+
+    .area-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: var(--blue-3);
+      color: var(--blue);
+      font-weight: 900;
+      font-size: 22px;
+    }
+
+    .mini-kpis {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .mini {
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #f8fbff;
+    }
+
+    .mini strong {
+      display: block;
+      color: var(--blue);
+      font-size: 22px;
+      margin-bottom: 3px;
+    }
+
+    .mini span {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.15;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .panel {
+      padding: 18px;
+    }
+
+    .bars {
+      display: grid;
+      gap: 13px;
+      margin-top: 16px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(120px, 190px) 1fr minmax(58px, auto);
+      gap: 12px;
+      align-items: center;
+    }
+
+    .bar-label {
+      font-weight: 900;
+      font-size: 14px;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bar-track {
+      height: 18px;
+      border-radius: 999px;
+      background: #eaf0f8;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--blue-2), #88a3dd);
+      min-width: 3px;
+    }
+
+    .bar-fill.yellow {
+      background: linear-gradient(90deg, var(--yellow), #ffe46f);
+    }
+
+    .bar-fill.green {
+      background: linear-gradient(90deg, var(--green), #74d19b);
+    }
+
+    .bar-fill.red {
+      background: linear-gradient(90deg, var(--red), #ef8278);
+    }
+
+    .bar-value {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 900;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .empty {
+      border: 1px dashed var(--line);
+      color: var(--muted);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      font-weight: 800;
+      background: #f8fbff;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 980px;
+    }
+
+    th {
+      text-align: left;
+      color: #fff;
+      background: var(--blue-2);
+      padding: 13px 14px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    td {
+      padding: 14px;
+      border-top: 1px solid #e2e9f5;
+      vertical-align: top;
+      color: var(--ink);
+    }
+
+    .lot {
+      color: var(--blue);
+      font-weight: 900;
+      font-size: 17px;
+    }
+
+    .muted { color: var(--muted); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 12px;
+      color: var(--blue);
+      background: var(--blue-3);
+      white-space: nowrap;
+    }
+
+    .badge.good {
+      color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .badge.warn {
+      color: #8a6200;
+      background: var(--orange-soft);
+    }
+
+    .badge.bad {
+      color: var(--red);
+      background: var(--red-soft);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+
+    .time-item {
+      display: grid;
+      grid-template-columns: 120px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: #f8fbff;
+    }
+
+    .time-node {
+      font-weight: 900;
+      color: var(--blue);
+    }
+
+    .report {
+      white-space: pre-wrap;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      background: #f8fbff;
+      color: var(--ink);
+      line-height: 1.45;
+      max-height: 420px;
+      overflow: auto;
+    }
+
+    .improvement-hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+    }
+
+    .signal {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .signal-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: var(--blue);
+      font-weight: 900;
+      font-size: 22px;
+    }
+
+    .signal h3 {
+      margin-bottom: 5px;
+    }
+
+    .loss-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .loss {
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .loss strong {
+      display: block;
+      font-size: 26px;
+      color: var(--blue);
+      margin-bottom: 5px;
+    }
+
+    .loss span {
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .footer-note {
+      color: var(--muted);
+      text-align: right;
+      margin-top: 12px;
+      font-weight: 800;
+    }
+
+    @media (max-width: 1180px) {
+      .filters { grid-template-columns: repeat(3, 1fr); }
+      .kpi-grid, .flow, .area-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-2, .improvement-hero { grid-template-columns: 1fr; }
+      .grid-3, .loss-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero { grid-template-columns: 1fr; }
+      .hero-actions { justify-content: flex-start; }
+      .flow-step::after { display: none; }
+    }
+
+    @media (max-width: 720px) {
+      .app { width: min(100vw - 18px, 1480px); padding-top: 10px; }
+      .hero, .section, .panel { padding: 16px; }
+      .filters, .kpi-grid, .flow, .area-grid, .grid-3, .loss-grid { grid-template-columns: 1fr; }
+      .bar-row { grid-template-columns: 1fr; }
+      .bar-value { text-align: left; }
+      .time-item { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <header class="top">
-    <div class="brand">
-      <div class="mark" aria-hidden="true"></div>
-      <div>
-        <h1>WESCO PINTURAS | Slurrys</h1>
-        <p>Dashboard gerencial de trazabilidad, tiempos, calidad y mantenimiento.</p>
-      </div>
-    </div>
-    <div class="actions">
-      <button class="btn" id="refreshBtn" type="button">Actualizar</button>
-      <a class="btn" href="index.html">Sistema maestro</a>
-    </div>
-  </header>
-
-  <main>
+  <main class="app">
     <section class="hero">
-      <div class="panel">
-        <h2>Produccion de Slurrys</h2>
-        <p>Este tablero consolida el flujo completo: I+D, Materia Prima, Sala de Control, Calidad y Mantenimiento. Los indicadores se calculan desde las ordenes trazadas por lote, producto y tipo de producto.</p>
-        <div class="statusLine" id="dataStatus">Conectando con base de datos...</div>
-      </div>
-      <div class="panel">
-        <div class="filters">
-          <div>
-            <label for="fromDate">Desde</label>
-            <input id="fromDate" type="date">
-          </div>
-          <div>
-            <label for="toDate">Hasta</label>
-            <input id="toDate" type="date">
-          </div>
-          <div>
-            <label for="productFilter">Producto</label>
-            <select id="productFilter"><option value="">Todos</option></select>
-          </div>
-          <div>
-            <label for="statusFilter">Estado</label>
-            <select id="statusFilter">
-              <option value="">Todos</option>
-              <option value="EN PROCESO">En proceso</option>
-              <option value="APROBADO">Aprobado</option>
-              <option value="CON PROBLEMAS">Con problemas</option>
-              <option value="CON CORRECCION">Con correccion</option>
-            </select>
-          </div>
+      <div>
+        <div class="brand"><span class="brand-mark"></span><span>WESCO PINTURAS</span></div>
+        <h1>Dashboards Slurrys</h1>
+        <p class="lead">
+          Tablero operativo y gerencial para la trazabilidad completa de la produccion de Slurrys:
+          I+D, Materia Prima, Sala de Control, Calidad y Mantenimiento.
+        </p>
+        <div class="status-line">
+          <span class="chip"><span class="dot"></span><span id="connectionState">Conectando Firebase...</span></span>
+          <span class="chip">Base: <strong id="sourceLabel">slurrys_ordenes</strong></span>
+          <span class="chip">Actualizado: <strong id="updatedAt">-</strong></span>
         </div>
       </div>
-    </section>
-
-    <section class="kpiGrid" id="kpiGrid"></section>
-
-    <section class="panel">
-      <h2>Flujo actual por area</h2>
-      <p>Lectura de embudo: donde se acumulan ordenes y donde se cierra el ciclo.</p>
-      <div class="pipeline" id="pipeline"></div>
-    </section>
-
-    <section class="grid3">
-      <div class="panel">
-        <h3>Tiempos promedio por etapa</h3>
-        <p>Comparacion de duracion por area para detectar cuello de botella.</p>
-        <div class="bars" id="stageBars"></div>
-      </div>
-      <div class="panel">
-        <h3>Calidad</h3>
-        <p>Aprobaciones, correcciones y reformulaciones de muestra.</p>
-        <div class="bars" id="qualityBars"></div>
-      </div>
-      <div class="panel">
-        <h3>Mantenimiento</h3>
-        <p>Problemas reportados por Materia Prima y Produccion.</p>
-        <div class="bars" id="maintenanceBars"></div>
+      <div class="hero-actions">
+        <button class="btn" id="refreshBtn" type="button">Actualizar</button>
+        <button class="btn yellow" id="copyReportBtn" type="button">Copiar informe</button>
+        <button class="btn primary" type="button" onclick="location.href='index.html'">Dashboard I+D</button>
       </div>
     </section>
 
-    <section class="grid2">
-      <div class="panel">
-        <h3>Carga diaria</h3>
-        <p>Ordenes recibidas por fecha de inicio de trazabilidad.</p>
-        <div class="bars" id="dailyBars"></div>
+    <section class="filters" aria-label="Filtros del dashboard">
+      <div>
+        <label for="fromDate">Desde</label>
+        <input id="fromDate" type="date" />
       </div>
-      <div class="panel">
-        <h3>Reformulaciones I+D</h3>
-        <p>Productos y tipos que concentran reajustes antes de pasar a Materia Prima.</p>
-        <div class="bars" id="reformulationBars"></div>
+      <div>
+        <label for="toDate">Hasta</label>
+        <input id="toDate" type="date" />
+      </div>
+      <div>
+        <label for="statusFilter">Estado</label>
+        <select id="statusFilter">
+          <option value="all">Todos</option>
+          <option value="active">Activos / pendientes</option>
+          <option value="approved">Aprobados</option>
+          <option value="issue">Con mantenimiento</option>
+          <option value="quality">En calidad</option>
+        </select>
+      </div>
+      <div>
+        <label for="areaFilter">Area actual</label>
+        <select id="areaFilter">
+          <option value="all">Todas</option>
+          <option value="id">I+D</option>
+          <option value="mp">Materia Prima</option>
+          <option value="sc">Sala de Control</option>
+          <option value="quality">Calidad</option>
+          <option value="maintenance">Mantenimiento</option>
+        </select>
+      </div>
+      <div>
+        <label for="searchInput">Buscar lote / producto</label>
+        <input id="searchInput" type="search" placeholder="LOTE O PRODUCTO" />
       </div>
     </section>
 
-    <section class="grid2">
-      <div class="tableWrap">
-        <table>
-          <thead>
-            <tr><th>Area</th><th>Indicador</th><th>Promedio</th><th>Lectura</th></tr>
-          </thead>
-          <tbody id="areaTable"></tbody>
-        </table>
-      </div>
-      <div class="panel">
-        <h3>Lectura gerencial</h3>
-        <div class="findings" id="findings"></div>
-      </div>
-    </section>
+    <nav class="view-nav" aria-label="Vistas del dashboard">
+      <button class="nav-btn active" data-view="general" type="button">General</button>
+      <button class="nav-btn" data-view="id" type="button">I+D</button>
+      <button class="nav-btn" data-view="mp" type="button">Materia Prima</button>
+      <button class="nav-btn" data-view="sc" type="button">Sala de Control</button>
+      <button class="nav-btn" data-view="quality" type="button">Calidad</button>
+      <button class="nav-btn" data-view="maintenance" type="button">Mantenimiento</button>
+      <button class="nav-btn" data-view="improvement" type="button">Mejora Continua</button>
+      <button class="nav-btn" data-view="orders" type="button">Ordenes</button>
+    </nav>
 
-    <section class="panel executiveReport">
-      <div class="reportHead">
-        <div>
-          <span>Informe gerencial</span>
-          <h2>Lectura ejecutiva Slurrys / PLS</h2>
-          <p>Resumen para direccion: flujo real por lote, riesgos abiertos, calidad, mantenimiento y accion recomendada.</p>
-        </div>
-        <button class="btn primary" id="copyReportBtn" type="button">Copiar informe</button>
-      </div>
-      <div class="reportGrid" id="executiveReport"></div>
-    </section>
-
-    <section class="tableWrap">
-      <table>
-        <thead>
-          <tr><th>Lote / producto</th><th>Estado</th><th>I+D</th><th>Materia Prima</th><th>Sala Control</th><th>Calidad</th><th>Mantenimiento</th></tr>
-        </thead>
-        <tbody id="recentRows"></tbody>
-      </table>
-    </section>
+    <div id="content"></div>
+    <div class="footer-note">Elaborado por Jhoel J.</div>
   </main>
 
-  <script>
-    const STORAGE_KEYS = ["wesco_pls_production_v1","wesco_pl_orders_cache_v1"];
-    const COLLECTION_NAME = "slurrys_ordenes";
-    const RECORD_TYPES = ["pls_production_order","pls_order"];
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, onSnapshot, query } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
     const firebaseConfig = {
-      apiKey: "AIzaSyDxxT5JYhn3u7IAcIC9QkPDUIL0QYUePLA",
-      authDomain: "wesco-id-registro-actividades.firebaseapp.com",
-      projectId: "wesco-id-registro-actividades",
-      storageBucket: "wesco-id-registro-actividades.firebasestorage.app",
-      messagingSenderId: "1023632184894",
-      appId: "1:1023632184894:web:cde7dcb8641faaa736a36f"
+      apiKey: "AIzaSyAMmKggrlMyZrRd9KYQZTYQw5wC5DkBo0U",
+      authDomain: "wesco-id-2026.firebaseapp.com",
+      projectId: "wesco-id-2026",
+      storageBucket: "wesco-id-2026.firebasestorage.app",
+      messagingSenderId: "886887349079",
+      appId: "1:886887349079:web:02c6c5e7d9d73d7f60d1a8",
+      measurementId: "G-RQFYNN1RDW"
     };
 
-    const $ = id => document.getElementById(id);
-    let rawOrders = [];
-    let sourceLabel = "Local";
-    let lastExecutiveReportText = "";
+    const COLLECTION_NAME = "slurrys_ordenes";
+    const RECORD_TYPES = ["pls_production_order", "pls_order"];
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
 
-    function todayISO(){
-      return new Date().toISOString().slice(0,10);
+    const state = {
+      orders: [],
+      view: "general",
+      unsubscribe: null,
+      report: "",
+      lastUpdated: null
+    };
+
+    const el = {
+      content: document.getElementById("content"),
+      fromDate: document.getElementById("fromDate"),
+      toDate: document.getElementById("toDate"),
+      statusFilter: document.getElementById("statusFilter"),
+      areaFilter: document.getElementById("areaFilter"),
+      searchInput: document.getElementById("searchInput"),
+      connectionState: document.getElementById("connectionState"),
+      updatedAt: document.getElementById("updatedAt"),
+      refreshBtn: document.getElementById("refreshBtn"),
+      copyReportBtn: document.getElementById("copyReportBtn")
+    };
+
+    const AREA_META = {
+      id: { title: "I+D", icon: "ID", text: "Revision y aprobacion de ordenes para liberar a Materia Prima." },
+      mp: { title: "Materia Prima", icon: "MP", text: "Recepcion, preparacion, pesaje y transporte de insumos." },
+      sc: { title: "Sala de Control", icon: "SC", text: "Produccion en SCADA y envio de muestra a Calidad." },
+      quality: { title: "Calidad", icon: "Q", text: "Analisis, correcciones y aprobacion final del producto." },
+      maintenance: { title: "Mantenimiento", icon: "MT", text: "Problemas reportados por Materia Prima y Sala de Control." }
+    };
+
+    const fmtDate = new Intl.DateTimeFormat("es-EC", { dateStyle: "short", timeStyle: "short" });
+    const fmtDay = new Intl.DateTimeFormat("es-EC", { weekday: "short", day: "2-digit", month: "2-digit" });
+
+    function todayISO() {
+      const d = new Date();
+      d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+      return d.toISOString().slice(0, 10);
     }
-    function addDays(date, days){
-      const d = new Date(date);
+
+    function addDaysISO(baseIso, days) {
+      const d = new Date(`${baseIso}T00:00:00`);
       d.setDate(d.getDate() + days);
-      return d.toISOString().slice(0,10);
+      return d.toISOString().slice(0, 10);
     }
-    function parseDate(value){
-      if(!value) return null;
+
+    function asDate(value) {
+      if (!value) return null;
+      if (typeof value?.toDate === "function") return value.toDate();
       const d = new Date(value);
       return Number.isNaN(d.getTime()) ? null : d;
     }
-    function dayOf(value){
-      if(!value) return "";
-      const d = parseDate(value);
-      return d ? d.toISOString().slice(0,10) : "";
-    }
-    function msBetween(start,end){
-      const a = parseDate(start), b = parseDate(end);
-      if(!a || !b) return 0;
-      return Math.max(0,b-a);
-    }
-    function fmtHours(ms, digits=1){
-      const h = Number(ms || 0) / 3600000;
-      return h.toLocaleString("es-EC",{minimumFractionDigits:digits,maximumFractionDigits:digits}) + " h";
-    }
-    function fmtShort(ms){
-      if(!ms) return "-";
-      const min = Math.round(ms/60000);
-      if(min < 60) return min + " min";
-      return fmtHours(ms,1);
-    }
-    function avg(values){
-      const clean = values.filter(v=>Number(v)>0);
-      return clean.length ? clean.reduce((s,v)=>s+v,0)/clean.length : 0;
-    }
-    function pct(value,total){
-      return total ? Math.round((value/total)*100) + "%" : "0%";
-    }
-    function esc(value){
-      return String(value ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");
-    }
-    function trunc(value,n=26){
-      const text = String(value || "-");
-      return text.length > n ? text.slice(0,n-1) + "..." : text;
-    }
-    function groupBySum(rows, keyFn, valueFn=()=>1){
-      const map = new Map();
-      rows.forEach(row=>{
-        const key = keyFn(row) || "SIN DATO";
-        map.set(key,(map.get(key)||0)+Number(valueFn(row)||0));
-      });
-      return [...map.entries()].map(([label,value])=>({label,value})).sort((a,b)=>b.value-a.value);
+
+    function isoDate(value) {
+      const d = asDate(value);
+      return d ? d.toISOString().slice(0, 10) : "";
     }
 
-    function normalizeOrder(raw){
-      const idArea = raw.idArea || {};
-      const mp = raw.rawMaterial || {};
-      const sc = raw.controlRoom || {};
-      const q = raw.quality || {};
-      const qualityDecisions = Array.isArray(q.decisions) ? q.decisions : [];
-      const maintenance = Array.isArray(raw.maintenance) ? raw.maintenance : [];
-      const lote = raw.lote || raw.order || raw.id || raw.tipoOrden || "-";
-      const product = raw.product || raw.producto || raw.productName || "-";
-      const productType = raw.productType || raw.description || raw.tipoProducto || "SLURRY";
-      const idReceived = idArea.receivedAt || raw.idReceived || raw.createdAt;
-      const idApproved = idArea.approvedAt || raw.idSent || raw.idApproved;
-      const qualityApproved = q.approvedAt || raw.qualitySent || raw.qualityApproved;
-      const normalized = {
-        sourceId: raw.id || lote,
-        lote,
-        product,
-        productType,
-        createdAt: raw.createdAt || idReceived || raw.updatedAt,
-        updatedAt: raw.updatedAt || qualityApproved || raw.createdAt,
-        status: raw.status || raw.currentStage || "",
-        idReceived,
-        idReviewed: idArea.reviewedAt || raw.idReviewed,
-        idDecision: idArea.reviewDecisionAt || raw.idDecision,
-        idDecisionType: idArea.reviewDecision || raw.idDecisionType || "",
-        idApproved,
-        idAdjustments: Array.isArray(idArea.adjustments) ? idArea.adjustments.length : Number(raw.reformulations || 0),
-        idAdjustmentMs: Number(idArea.adjustmentMs || raw.adjustmentMs || 0),
-        mpReceived: mp.receivedAt || raw.mpReceived,
-        mpSuppliesReady: mp.suppliesReadyAt || raw.mpSuppliesReady,
-        mpSent: mp.sentControlAt || raw.mpSent,
-        scReceived: sc.receivedAt || raw.scReceived,
-        productionReady: sc.productionStartedAt || raw.scStarted,
-        sentQuality: sc.sentQualityAt || raw.scSampleSent || raw.qualityStarted,
-        qualityReceived: q.receivedAt || raw.qualityReceived || raw.qualityStarted,
-        qualityApproved,
-        qualityDecisions,
-        maintenance
+    function msBetween(a, b) {
+      const da = asDate(a);
+      const db = asDate(b);
+      if (!da || !db || db < da) return 0;
+      return db.getTime() - da.getTime();
+    }
+
+    function hours(ms) {
+      return ms / 36e5;
+    }
+
+    function fmtHours(ms) {
+      const h = hours(ms);
+      if (!Number.isFinite(h) || h <= 0) return "0,00 h";
+      return `${h.toFixed(2).replace(".", ",")} h`;
+    }
+
+    function fmtNum(value, decimals = 0) {
+      const n = Number(value) || 0;
+      return n.toLocaleString("es-EC", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    }
+
+    function fmtPct(value) {
+      const n = Number(value) || 0;
+      return `${Math.round(n)}%`;
+    }
+
+    function fmtTime(value) {
+      const d = asDate(value);
+      return d ? fmtDate.format(d) : "-";
+    }
+
+    function esc(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function lastOf(...values) {
+      return values.find(Boolean) || "";
+    }
+
+    function normalizeIssue(issue, order) {
+      const reportedAt = lastOf(issue.reportedAt, issue.createdAt, issue.time);
+      const closedAt = lastOf(issue.validatedAt, issue.resolvedAt, issue.closedAt);
+      const status = String(issue.status || "").toLowerCase();
+      const open = !closedAt && status !== "solucionado" && status !== "closed";
+      const end = closedAt || (open ? new Date().toISOString() : "");
+      return {
+        area: issue.area || issue.sourceArea || order.currentArea || "-",
+        reason: issue.reason || issue.motivo || issue.description || "-",
+        reportedAt,
+        closedAt,
+        open,
+        deadMs: reportedAt && end ? msBetween(reportedAt, end) : 0
       };
-      normalized.totalMs = msBetween(normalized.idReceived, normalized.qualityApproved) || Number(q.totalMs || raw.totalMs || 0);
-      normalized.idMs = msBetween(normalized.idReceived, normalized.idApproved);
-      normalized.mpPrepMs = msBetween(normalized.mpReceived, normalized.mpSuppliesReady);
-      normalized.mpTotalMs = msBetween(normalized.mpReceived, normalized.mpSent);
-      normalized.controlMs = msBetween(normalized.scReceived, normalized.productionReady || normalized.sentQuality);
-      normalized.qualityMs = msBetween(normalized.qualityReceived, normalized.qualityApproved);
-      normalized.corrections = qualityDecisions.filter(d=>String(d.decision).toUpperCase().includes("CORRE")).length;
-      normalized.qualityReformulations = qualityDecisions.filter(d=>String(d.decision).toUpperCase().includes("REFORM")).length;
-      normalized.qualityApprovedFirst = qualityDecisions.length === 1 && String(qualityDecisions[0].decision).toUpperCase().includes("APROB");
-      normalized.maintenanceTotal = maintenance.length;
-      normalized.maintenanceOpen = maintenance.filter(issue=>!issue.validatedAt && issue.status !== "VALIDADO").length;
-      normalized.maintenanceMs = maintenance.reduce((sum,issue)=>sum+msBetween(issue.reportedAt, issue.validatedAt || issue.resolvedAt),0);
-      return normalized;
     }
 
-    function stageName(order){
-      if(order.qualityApproved) return "APROBADO";
-      if(order.qualityReceived || order.sentQuality) return "CALIDAD";
-      if(order.scReceived || order.productionReady) return "SALA CONTROL";
-      if(order.mpReceived || order.mpSuppliesReady || order.mpSent) return "MATERIA PRIMA";
-      if(order.idApproved) return "ESPERA MP";
-      return "I+D";
-    }
-    function statusKind(order){
-      if(order.maintenanceOpen) return "CON PROBLEMAS";
-      if(order.corrections) return "CON CORRECCION";
-      if(order.qualityApproved) return "APROBADO";
-      return "EN PROCESO";
-    }
-    function filteredOrders(){
-      const from = $("fromDate").value;
-      const to = $("toDate").value;
-      const product = $("productFilter").value;
-      const status = $("statusFilter").value;
-      return rawOrders.map(normalizeOrder).filter(order=>{
-        const baseDay = dayOf(order.idReceived || order.createdAt || order.updatedAt);
-        const dateOk = (!from || baseDay >= from) && (!to || baseDay <= to);
-        const productOk = !product || order.product === product;
-        const statusOk = !status || statusKind(order) === status;
-        return dateOk && productOk && statusOk;
-      });
-    }
+    function normalizeOrder(raw, id) {
+      const idArea = raw.idArea || raw.id || {};
+      const mp = raw.rawMaterial || raw.mp || {};
+      const sc = raw.controlRoom || raw.sc || {};
+      const quality = raw.quality || {};
+      const issuesRaw = Array.isArray(raw.maintenanceIssues)
+        ? raw.maintenanceIssues
+        : Array.isArray(raw.issues)
+          ? raw.issues
+          : [];
 
-    function kpi(label,value,sub){
-      return `<article class="kpi"><span>${label}</span><strong>${value}</strong><small>${sub}</small></article>`;
-    }
-    function renderBars(id, data, options={}){
-      const max = Math.max(...data.map(d=>Math.abs(d.value)),1);
-      $(id).innerHTML = data.length ? data.map((d,i)=>{
-        const cls = d.className || options.className || (i===0 ? "yellow" : "");
-        return `<div class="barRow"><b title="${esc(d.label)}">${esc(trunc(d.label,30))}</b><div class="track"><div class="fill ${cls}" style="width:${Math.max(3,Math.abs(d.value)/max*100)}%"></div></div><span>${esc(d.display ?? d.value)}</span></div>`;
-      }).join("") : `<div class="empty">Sin datos para este periodo.</div>`;
-    }
-    function renderPipeline(rows){
-      const stageCounts = {
-        "I+D": rows.filter(o=>!o.idApproved).length,
-        "Materia Prima": rows.filter(o=>o.idApproved && !o.mpSent).length,
-        "Sala Control": rows.filter(o=>o.mpSent && !o.sentQuality).length,
-        "Calidad": rows.filter(o=>o.sentQuality && !o.qualityApproved).length,
-        "Aprobado": rows.filter(o=>o.qualityApproved).length
+      const receivedAt = lastOf(idArea.receivedAt, raw.idReceivedAt, raw.createdAt, raw.timestamp);
+      const reviewAt = lastOf(idArea.reviewedAt, idArea.decisionAt, raw.idReviewedAt);
+      const idApprovedAt = lastOf(idArea.approvedAt, raw.idApprovedAt);
+      const mpReceivedAt = lastOf(mp.receivedAt, raw.mpReceivedAt);
+      const suppliesReadyAt = lastOf(mp.suppliesReadyAt, raw.suppliesReadyAt);
+      const mpSentAt = lastOf(mp.sentToControlAt, mp.sentAt, raw.mpSentAt);
+      const scReceivedAt = lastOf(sc.receivedAt, raw.scReceivedAt);
+      const productionStartedAt = lastOf(sc.productionStartedAt, raw.scStartedAt, raw.scStarted);
+      const productionReadyAt = lastOf(sc.productionReadyAt, raw.productionReadyAt);
+      const sentQualityAt = lastOf(sc.sentQualityAt, sc.sampleSentAt, raw.scSampleSent, raw.sentQualityAt);
+      const qualityReceivedAt = lastOf(quality.receivedAt, raw.qualityReceivedAt, sentQualityAt);
+      const qualityApprovedAt = lastOf(quality.approvedAt, raw.qualityApprovedAt, raw.finalApprovedAt);
+      const decisions = Array.isArray(quality.decisions) ? quality.decisions : [];
+      const corrections = decisions.filter(d => String(d.type || d.decision || "").toLowerCase().includes("corre")).length;
+      const reformulations = decisions.filter(d => String(d.type || d.decision || "").toLowerCase().includes("reform")).length;
+      const issues = issuesRaw.map(issue => normalizeIssue(issue, raw));
+      const openIssues = issues.filter(issue => issue.open);
+
+      const createdAt = lastOf(raw.createdAt, receivedAt, idApprovedAt, mpReceivedAt, scReceivedAt);
+      const product = lastOf(raw.product, raw.producto, raw.productName, raw.nombreProducto);
+      const lot = lastOf(raw.lot, raw.lote, raw.orderNumber, raw.orden);
+      const type = lastOf(raw.type, raw.tipo, raw.productType, "SLURRY");
+
+      const idMs = msBetween(receivedAt, idApprovedAt);
+      const mpPrepMs = msBetween(mpReceivedAt, suppliesReadyAt);
+      const mpTotalMs = msBetween(mpReceivedAt, mpSentAt);
+      const scRunMs = msBetween(productionStartedAt || scReceivedAt, productionReadyAt || sentQualityAt);
+      const scTotalMs = msBetween(scReceivedAt, sentQualityAt);
+      const qualityMs = msBetween(qualityReceivedAt, qualityApprovedAt);
+      const totalMs = msBetween(receivedAt, qualityApprovedAt);
+      const maintenanceMs = issues.reduce((total, issue) => total + issue.deadMs, 0);
+      const idAdjustments = Number(idArea.adjustments ?? raw.adjustments ?? raw.reformulations ?? 0) || 0;
+
+      return {
+        docId: id,
+        recordType: raw.recordType || "",
+        createdAt,
+        date: isoDate(createdAt || receivedAt),
+        lot: String(lot || "-").toUpperCase(),
+        product: String(product || "-").toUpperCase(),
+        type: String(type || "SLURRY").toUpperCase(),
+        receivedAt,
+        reviewAt,
+        idApprovedAt,
+        mpReceivedAt,
+        suppliesReadyAt,
+        mpSentAt,
+        scReceivedAt,
+        productionStartedAt,
+        productionReadyAt,
+        sentQualityAt,
+        qualityReceivedAt,
+        qualityApprovedAt,
+        qualityDecisions: decisions,
+        corrections,
+        qualityReformulations: reformulations,
+        issues,
+        openIssues,
+        idAdjustments,
+        idMs,
+        mpPrepMs,
+        mpTotalMs,
+        scRunMs,
+        scTotalMs,
+        qualityMs,
+        totalMs,
+        maintenanceMs,
+        raw
       };
-      $("pipeline").innerHTML = [
-        ["id","I+D",stageCounts["I+D"],"Revision, decision y aprobacion MP"],
-        ["mp","Materia Prima",stageCounts["Materia Prima"],"Recepcion, preparacion y transporte"],
-        ["sc","Sala Control",stageCounts["Sala Control"],"Produccion y primera muestra"],
-        ["qa","Calidad",stageCounts["Calidad"],"Analisis, correcciones y aprobacion"],
-        ["done","Aprobadas",stageCounts["Aprobado"],"Ciclo total cerrado"]
-      ].map(([cls,label,count,sub])=>`<div class="stage ${cls}"><b>${label}</b><strong>${count}</strong><small>${sub}</small></div>`).join("");
     }
-    function renderTables(rows, metrics){
-      const bottleneck = metrics.stageAverages.slice().sort((a,b)=>b.value-a.value)[0];
-      $("areaTable").innerHTML = metrics.stageAverages.map(item=>`
-        <tr>
-          <td><b>${esc(item.area)}</b></td>
-          <td>${esc(item.indicator)}</td>
-          <td>${fmtShort(item.value)}</td>
-          <td>${item.value && bottleneck && item.area===bottleneck.area ? '<span class="pill orange">Mayor tiempo promedio</span>' : '<span class="pill green">Controlado</span>'}</td>
-        </tr>
-      `).join("");
 
-      $("recentRows").innerHTML = rows.length ? rows.slice(0,14).map(order=>`
-        <tr>
-          <td><b>${esc(order.lote)}</b><br><span class="muted">${esc(order.product)} · ${esc(order.productType)}</span></td>
-          <td>${statusPill(order)}</td>
-          <td>${order.idApproved ? fmtShort(order.idMs) : stageName(order)==="I+D" ? '<span class="pill orange">Pendiente</span>' : '-'}</td>
-          <td>${order.mpSent ? fmtShort(order.mpTotalMs) : order.mpReceived ? '<span class="pill orange">En proceso</span>' : '-'}</td>
-          <td>${order.sentQuality ? fmtShort(order.controlMs) : order.scReceived ? '<span class="pill orange">En proceso</span>' : '-'}</td>
-          <td>${order.qualityApproved ? fmtShort(order.qualityMs) : order.qualityReceived ? '<span class="pill orange">En analisis</span>' : '-'}</td>
-          <td>${order.maintenanceTotal ? `<span class="pill ${order.maintenanceOpen?'red':'green'}">${order.maintenanceOpen}/${order.maintenanceTotal} pendientes</span>` : '-'}</td>
-        </tr>
-      `).join("") : `<tr><td colspan="7" class="empty">Sin ordenes de Slurrys para el periodo seleccionado.</td></tr>`;
+    function stage(order) {
+      if (order.qualityApprovedAt) return { key: "approved", area: "quality", label: "APROBADO", badge: "good" };
+      if (order.qualityReceivedAt || order.sentQualityAt) return { key: "quality", area: "quality", label: "CALIDAD", badge: "warn" };
+      if (order.productionReadyAt) return { key: "sc-ready", area: "sc", label: "PRODUCCION LISTA", badge: "good" };
+      if (order.productionStartedAt || order.scReceivedAt) return { key: "sc", area: "sc", label: "PRODUCCION", badge: "warn" };
+      if (order.mpSentAt) return { key: "wait-sc", area: "sc", label: "ESPERA SALA", badge: "warn" };
+      if (order.mpReceivedAt || order.suppliesReadyAt) return { key: "mp", area: "mp", label: "MATERIA PRIMA", badge: "warn" };
+      if (order.idApprovedAt) return { key: "wait-mp", area: "mp", label: "ESPERA MP", badge: "warn" };
+      return { key: "id", area: "id", label: "I+D", badge: "warn" };
     }
-    function statusPill(order){
-      const kind = statusKind(order);
-      const cls = kind==="APROBADO" ? "green" : kind==="CON PROBLEMAS" ? "red" : kind==="CON CORRECCION" ? "purple" : "orange";
-      return `<span class="pill ${cls}">${kind}</span><br><small class="muted">${stageName(order)}</small>`;
+
+    function withinDate(order, from, to) {
+      if (!from && !to) return true;
+      const date = order.date || isoDate(order.receivedAt);
+      if (!date) return true;
+      if (from && date < from) return false;
+      if (to && date > to) return false;
+      return true;
     }
-    function buildMetrics(rows){
-      const approved = rows.filter(o=>o.qualityApproved);
-      const inProcess = rows.filter(o=>!o.qualityApproved);
-      const withMaintenance = rows.filter(o=>o.maintenanceTotal);
-      const withCorrections = rows.filter(o=>o.corrections);
-      const stageAverages = [
-        {area:"I+D", indicator:"Recepcion a aprobacion MP", value:avg(rows.map(o=>o.idMs))},
-        {area:"Materia Prima", indicator:"Recepcion a emision a Sala Control", value:avg(rows.map(o=>o.mpTotalMs))},
-        {area:"Sala Control", indicator:"Recepcion a muestra lista", value:avg(rows.map(o=>o.controlMs))},
-        {area:"Calidad", indicator:"Recepcion de muestra a aprobacion", value:avg(rows.map(o=>o.qualityMs))}
+
+    function filteredOrders() {
+      const from = el.fromDate.value;
+      const to = el.toDate.value;
+      const status = el.statusFilter.value;
+      const area = el.areaFilter.value;
+      const q = el.searchInput.value.trim().toUpperCase();
+
+      return state.orders.filter(order => {
+        if (!withinDate(order, from, to)) return false;
+        const st = stage(order);
+        if (area !== "all" && st.area !== area) return false;
+        if (status === "active" && order.qualityApprovedAt) return false;
+        if (status === "approved" && !order.qualityApprovedAt) return false;
+        if (status === "issue" && order.issues.length === 0) return false;
+        if (status === "quality" && st.area !== "quality") return false;
+        if (q && !`${order.lot} ${order.product} ${order.type}`.includes(q)) return false;
+        return true;
+      }).sort((a, b) => (asDate(b.createdAt)?.getTime() || 0) - (asDate(a.createdAt)?.getTime() || 0));
+    }
+
+    function avgMs(values) {
+      const clean = values.filter(v => Number(v) > 0);
+      if (!clean.length) return 0;
+      return clean.reduce((a, b) => a + b, 0) / clean.length;
+    }
+
+    function uniqueCount(rows, predicate) {
+      return rows.filter(predicate).length;
+    }
+
+    function buildMetrics(rows) {
+      const approved = rows.filter(o => o.qualityApprovedAt);
+      const active = rows.filter(o => !o.qualityApprovedAt);
+      const issueRows = rows.filter(o => o.issues.length);
+      const openIssues = rows.flatMap(o => o.openIssues);
+      const allIssues = rows.flatMap(o => o.issues);
+      const stageCounts = rows.reduce((acc, order) => {
+        const s = stage(order);
+        acc[s.area] = (acc[s.area] || 0) + 1;
+        acc[s.key] = (acc[s.key] || 0) + 1;
+        return acc;
+      }, {});
+      const totalProductionMs = approved.reduce((total, order) => total + order.totalMs, 0);
+      const maintenanceMs = allIssues.reduce((total, issue) => total + issue.deadMs, 0);
+      const firstPassId = rows.filter(o => o.idApprovedAt && o.idAdjustments === 0).length;
+      const totalQualityDecisions = rows.reduce((total, o) => total + o.qualityDecisions.length, 0);
+      const corrections = rows.reduce((total, o) => total + o.corrections, 0);
+      const qualityReformulations = rows.reduce((total, o) => total + o.qualityReformulations, 0);
+
+      const areaTimes = [
+        { label: "I+D", value: avgMs(rows.map(o => o.idMs)), color: "blue" },
+        { label: "Materia Prima", value: avgMs(rows.map(o => o.mpTotalMs)), color: "yellow" },
+        { label: "Sala de Control", value: avgMs(rows.map(o => o.scTotalMs)), color: "green" },
+        { label: "Calidad", value: avgMs(rows.map(o => o.qualityMs)), color: "red" }
       ];
+      const bottleneck = [...areaTimes].sort((a, b) => b.value - a.value)[0] || { label: "-", value: 0 };
+
+      const daily = rows.reduce((acc, order) => {
+        const day = order.date || "SIN FECHA";
+        if (!acc[day]) acc[day] = { orders: 0, approved: 0, totalMs: 0 };
+        acc[day].orders += 1;
+        if (order.qualityApprovedAt) acc[day].approved += 1;
+        acc[day].totalMs += order.totalMs;
+        return acc;
+      }, {});
+
+      const productIssues = rows.reduce((acc, order) => {
+        const key = order.product || "-";
+        if (!acc[key]) acc[key] = { count: 0, corrections: 0, idAdjustments: 0, maintenance: 0 };
+        acc[key].count += 1;
+        acc[key].corrections += order.corrections;
+        acc[key].idAdjustments += order.idAdjustments;
+        acc[key].maintenance += order.issues.length;
+        return acc;
+      }, {});
+
       return {
         total: rows.length,
         approved: approved.length,
-        inProcess: inProcess.length,
-        avgTotal: avg(approved.map(o=>o.totalMs)),
-        firstPassId: rows.filter(o=>o.idApproved && !o.idAdjustments).length,
-        idApproved: rows.filter(o=>o.idApproved).length,
-        totalAdjustments: rows.reduce((s,o)=>s+o.idAdjustments,0),
-        adjustmentMs: rows.reduce((s,o)=>s+o.idAdjustmentMs,0),
-        corrections: rows.reduce((s,o)=>s+o.corrections,0),
-        correctionOrders: withCorrections.length,
-        qualityReformulations: rows.reduce((s,o)=>s+o.qualityReformulations,0),
-        qualityFirstPass: approved.filter(o=>o.qualityApprovedFirst).length,
-        maintenanceTotal: rows.reduce((s,o)=>s+o.maintenanceTotal,0),
-        maintenanceOpen: rows.reduce((s,o)=>s+o.maintenanceOpen,0),
-        maintenanceMs: rows.reduce((s,o)=>s+o.maintenanceMs,0),
-        withMaintenance: withMaintenance.length,
-        stageAverages
+        active: active.length,
+        issueRows: issueRows.length,
+        allIssues,
+        openIssues,
+        stageCounts,
+        totalProductionMs,
+        avgTotalMs: avgMs(approved.map(o => o.totalMs)),
+        maintenanceMs,
+        bottleneck,
+        areaTimes,
+        firstPassIdPct: rows.length ? (firstPassId / rows.length) * 100 : 0,
+        corrections,
+        qualityReformulations,
+        totalQualityDecisions,
+        daily,
+        productIssues,
+        areas: {
+          id: {
+            received: rows.filter(o => o.receivedAt).length,
+            reviewed: rows.filter(o => o.reviewAt).length,
+            approved: rows.filter(o => o.idApprovedAt).length,
+            pending: rows.filter(o => !o.idApprovedAt).length,
+            adjustments: rows.reduce((t, o) => t + o.idAdjustments, 0),
+            avg: avgMs(rows.map(o => o.idMs)),
+            firstPassPct: rows.length ? (firstPassId / rows.length) * 100 : 0
+          },
+          mp: {
+            available: rows.filter(o => o.idApprovedAt && !o.mpReceivedAt).length,
+            received: rows.filter(o => o.mpReceivedAt).length,
+            ready: rows.filter(o => o.suppliesReadyAt).length,
+            sent: rows.filter(o => o.mpSentAt).length,
+            inPrep: rows.filter(o => o.mpReceivedAt && !o.mpSentAt).length,
+            avgPrep: avgMs(rows.map(o => o.mpPrepMs)),
+            avgTotal: avgMs(rows.map(o => o.mpTotalMs)),
+            maintenanceOpen: openIssues.filter(i => String(i.area).toLowerCase().includes("materia") || String(i.area).toLowerCase().includes("mp")).length
+          },
+          sc: {
+            available: rows.filter(o => o.mpSentAt && !o.scReceivedAt).length,
+            received: rows.filter(o => o.scReceivedAt).length,
+            inProduction: rows.filter(o => (o.scReceivedAt || o.productionStartedAt) && !o.sentQualityAt).length,
+            ready: rows.filter(o => o.productionReadyAt).length,
+            sentQuality: rows.filter(o => o.sentQualityAt).length,
+            avgRun: avgMs(rows.map(o => o.scRunMs)),
+            avgTotal: avgMs(rows.map(o => o.scTotalMs)),
+            maintenanceOpen: openIssues.filter(i => String(i.area).toLowerCase().includes("sala") || String(i.area).toLowerCase().includes("control") || String(i.area).toLowerCase().includes("produccion")).length
+          },
+          quality: {
+            available: rows.filter(o => o.sentQualityAt && !o.qualityReceivedAt).length,
+            received: rows.filter(o => o.qualityReceivedAt).length,
+            inAnalysis: rows.filter(o => o.qualityReceivedAt && !o.qualityApprovedAt).length,
+            approved: rows.filter(o => o.qualityApprovedAt).length,
+            corrections,
+            correctionOrders: rows.filter(o => o.corrections > 0).length,
+            reformulations: qualityReformulations,
+            firstPassPct: rows.length ? (rows.filter(o => o.qualityApprovedAt && o.corrections === 0 && o.qualityReformulations === 0).length / rows.length) * 100 : 0,
+            avg: avgMs(rows.map(o => o.qualityMs))
+          },
+          maintenance: {
+            total: allIssues.length,
+            open: openIssues.length,
+            closed: allIssues.filter(i => !i.open).length,
+            deadMs: maintenanceMs,
+            mp: allIssues.filter(i => String(i.area).toLowerCase().includes("materia") || String(i.area).toLowerCase().includes("mp")).length,
+            production: allIssues.filter(i => String(i.area).toLowerCase().includes("sala") || String(i.area).toLowerCase().includes("control") || String(i.area).toLowerCase().includes("produccion")).length
+          }
+        }
       };
     }
-    function renderFindings(rows,m){
-      const bottleneck = m.stageAverages.slice().sort((a,b)=>b.value-a.value)[0];
-      const mostAdjusted = groupBySum(rows.filter(o=>o.idAdjustments), o=>o.product, o=>o.idAdjustments)[0];
-      const busiest = groupBySum(rows, o=>dayOf(o.idReceived || o.createdAt || o.updatedAt))[0];
-      $("findings").innerHTML = [
-        `<div class="finding"><b>Cuello de botella:</b> ${bottleneck?.area || "-"} concentra el mayor tiempo promedio (${fmtShort(bottleneck?.value || 0)}). Esta etapa debe ser el primer frente de ataque para bajar el tiempo total de produccion.</div>`,
-        `<div class="finding"><b>Calidad:</b> ${m.correctionOrders} orden(es) tuvieron correcciones y ${m.qualityReformulations} llegaron a reformulacion. La diferencia separa ajuste operativo normal de decision critica.</div>`,
-        `<div class="finding"><b>I+D:</b> ${mostAdjusted ? mostAdjusted.label + " acumula " + mostAdjusted.value + " reformulacion(es)." : "sin reformulaciones en el periodo."} Este dato permite identificar productos que nacen con mayor riesgo antes de llegar a planta.</div>`,
-        `<div class="finding"><b>Carga:</b> ${busiest ? busiest.label + " fue el dia mas cargado con " + busiest.value + " orden(es)." : "sin carga registrada."} La carga diaria debe cruzarse con tiempos para distinguir volumen de demora.</div>`,
-        `<div class="finding"><b>Mantenimiento:</b> ${m.maintenanceOpen} problema(s) siguen pendientes. Mientras existan pendientes, el flujo operativo queda bloqueado en la etapa correspondiente y el tiempo improductivo queda trazado.</div>`
-      ].join("");
-    }
-    function renderExecutiveReport(rows,m){
-      const bottleneck = m.stageAverages.slice().sort((a,b)=>b.value-a.value)[0];
-      const mostAdjusted = groupBySum(rows.filter(o=>o.idAdjustments), o=>o.product, o=>o.idAdjustments)[0];
-      const busiest = groupBySum(rows, o=>dayOf(o.idReceived || o.createdAt || o.updatedAt))[0];
-      const maintenanceByArea = groupBySum(rows.flatMap(o=>o.maintenance.map(issue=>({area:issue.area || "SIN AREA"}))), x=>x.area);
-      const topMaintenance = maintenanceByArea[0];
-      const approvedPct = pct(m.approved,m.total);
-      const firstPassPct = pct(m.qualityFirstPass,m.approved);
-      const flowTone = m.maintenanceOpen ? "red" : (m.inProcess ? "yellow" : "green");
-      const qualityTone = m.qualityReformulations ? "red" : (m.corrections ? "yellow" : "green");
-      const blocks = [
-        {
-          tone:flowTone,
-          title:"Estado del flujo",
-          text:`Se analizaron ${m.total} orden(es) Slurry; ${m.approved} ya tienen aprobacion final (${approvedPct}) y ${m.inProcess} siguen en proceso. El tiempo promedio total aprobado es ${fmtShort(m.avgTotal)}.`
-        },
-        {
-          tone:"yellow",
-          title:"Punto critico",
-          text:`El mayor tiempo promedio esta en ${bottleneck?.area || "sin dato"} con ${fmtShort(bottleneck?.value || 0)}. Esta lectura muestra donde se esta consumiendo capacidad real antes de hablar de productividad.`
-        },
-        {
-          tone:qualityTone,
-          title:"Calidad y decisiones",
-          text:`Calidad registra ${m.corrections} correccion(es), ${m.correctionOrders} orden(es) con ajuste y ${m.qualityReformulations} reformulacion(es). Aprobacion a la primera: ${firstPassPct}.`
-        },
-        {
-          tone:m.maintenanceOpen ? "red" : "green",
-          title:"Riesgo operativo",
-          text:`Mantenimiento acumula ${m.maintenanceTotal} reporte(s), ${m.maintenanceOpen} abierto(s) y ${fmtShort(m.maintenanceMs)} de tiempo detenido. Area mas reportada: ${topMaintenance?.label || "-"}.`
-        },
-        {
-          tone:"yellow",
-          title:"Carga y variabilidad",
-          text:`Dia mas cargado: ${busiest ? busiest.label + " con " + busiest.value + " orden(es)" : "sin dato"}. Producto con mas reajustes en I+D: ${mostAdjusted ? mostAdjusted.label + " (" + mostAdjusted.value + ")" : "sin reajustes"}.`
-        },
-        {
-          tone:"green",
-          title:"Decision recomendada",
-          text:`Gerencia debe priorizar tres acciones: reducir el tiempo de ${bottleneck?.area || "la etapa critica"}, cerrar reportes de mantenimiento abiertos y revisar productos con correcciones o reajustes repetidos.`
-        }
-      ];
-      $("executiveReport").innerHTML = blocks.map(item=>`
-        <article class="reportBlock ${esc(item.tone)}">
-          <b>${esc(item.title)}</b>
-          <p>${esc(item.text)}</p>
-        </article>
-      `).join("");
-      lastExecutiveReportText = blocks.map(item=>`${item.title}: ${item.text}`).join("\n\n");
-    }
-    function refreshProducts(){
-      const current = $("productFilter").value;
-      const products = [...new Set(rawOrders.map(normalizeOrder).map(o=>o.product).filter(Boolean))].sort();
-      $("productFilter").innerHTML = `<option value="">Todos</option>` + products.map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join("");
-      $("productFilter").value = products.includes(current) ? current : "";
-    }
-    function render(){
-      refreshProducts();
-      const rows = filteredOrders().sort((a,b)=>String(b.updatedAt || b.createdAt).localeCompare(String(a.updatedAt || a.createdAt)));
-      const m = buildMetrics(rows);
-      $("kpiGrid").innerHTML = [
-        kpi("Ordenes Slurry",m.total,`${m.inProcess} en proceso`),
-        kpi("Aprobadas final",m.approved,`${pct(m.approved,m.total)} del periodo`),
-        kpi("Tiempo total prom.",fmtShort(m.avgTotal),"I+D recibe hoja hasta aprobacion final Calidad"),
-        kpi("Aprobacion I+D 1ra",pct(m.firstPassId,m.idApproved),`${m.totalAdjustments} reformulaciones registradas`),
-        kpi("Correcciones Calidad",m.corrections,`${m.correctionOrders} ordenes con correccion`),
-        kpi("Mantenimiento abierto",m.maintenanceOpen,`${m.maintenanceTotal} reportes totales`)
-      ].join("");
-      renderPipeline(rows);
-      renderBars("stageBars", m.stageAverages.map(x=>({label:x.area,value:x.value,display:fmtShort(x.value),className:x.area==="I+D"?"yellow":x.area==="Materia Prima"?"":x.area==="Sala Control"?"green":"red"})));
-      renderBars("qualityBars", [
-        {label:"Aprobadas primera",value:m.qualityFirstPass,display:m.qualityFirstPass,className:"green"},
-        {label:"Ordenes con correccion",value:m.correctionOrders,display:m.correctionOrders,className:"yellow"},
-        {label:"Correcciones totales",value:m.corrections,display:m.corrections,className:""},
-        {label:"Reformulaciones",value:m.qualityReformulations,display:m.qualityReformulations,className:"red"}
-      ]);
-      const maintenanceByArea = groupBySum(rows.flatMap(o=>o.maintenance.map(issue=>({area:issue.area || "SIN AREA"}))), x=>x.area);
-      renderBars("maintenanceBars", [
-        {label:"Reportes totales",value:m.maintenanceTotal,display:m.maintenanceTotal,className:""},
-        {label:"Pendientes",value:m.maintenanceOpen,display:m.maintenanceOpen,className:"red"},
-        {label:"Tiempo detenido",value:m.maintenanceMs,display:fmtShort(m.maintenanceMs),className:"yellow"},
-        ...maintenanceByArea.map(x=>({...x,display:x.value}))
-      ]);
-      renderBars("dailyBars", groupBySum(rows,o=>dayOf(o.idReceived || o.createdAt || o.updatedAt)).slice(0,10).map(x=>({...x,display:x.value})));
-      renderBars("reformulationBars", groupBySum(rows.filter(o=>o.idAdjustments),o=>o.product,o=>o.idAdjustments).slice(0,8).map(x=>({...x,display:x.value,className:"yellow"})));
-      renderTables(rows,m);
-      renderFindings(rows,m);
-      renderExecutiveReport(rows,m);
-      $("dataStatus").textContent = `${sourceLabel}: ${rawOrders.length} orden(es) cargadas. Vista filtrada: ${rows.length}. Ultima actualizacion ${new Date().toLocaleTimeString("es-EC",{hour:"2-digit",minute:"2-digit"})}.`;
+
+    function section(title, subtitle, body, action = "") {
+      return `
+        <section class="section">
+          <div class="section-head">
+            <div>
+              <h2>${esc(title)}</h2>
+              ${subtitle ? `<p class="subtitle">${esc(subtitle)}</p>` : ""}
+            </div>
+            ${action}
+          </div>
+          ${body}
+        </section>
+      `;
     }
 
-    function loadLocal(){
-      const collected = [];
-      STORAGE_KEYS.forEach(key=>{
-        try{
-          const rows = JSON.parse(localStorage.getItem(key) || "[]");
-          if(Array.isArray(rows)) collected.push(...rows);
-        }catch{}
-      });
-      rawOrders = collected.filter(row=>RECORD_TYPES.includes(row.recordType));
-      sourceLabel = "Datos locales";
-      render();
+    function kpis(items) {
+      return `
+        <div class="kpi-grid">
+          ${items.map(item => `
+            <div class="kpi ${item.kind || ""}">
+              <strong>${item.value}</strong>
+              <span>${esc(item.label)}</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
     }
-    async function connectFirestore(){
-      loadLocal();
-      try{
-        const appModule = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js");
-        const dbModule = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js");
-        const app = appModule.getApps().length ? appModule.getApp() : appModule.initializeApp(firebaseConfig);
-        const db = dbModule.getFirestore(app);
-        dbModule.onSnapshot(dbModule.collection(db,COLLECTION_NAME), snapshot=>{
-          rawOrders = snapshot.docs.map(doc=>({id:doc.id,...doc.data()})).filter(row=>RECORD_TYPES.includes(row.recordType));
-          sourceLabel = "Firebase en tiempo real";
+
+    function bars(items, options = {}) {
+      const clean = items.filter(item => options.showZero || Number(item.value) > 0);
+      if (!clean.length) return `<div class="empty">Aun no hay datos suficientes para graficar esta vista.</div>`;
+      const max = Math.max(1, ...clean.map(item => Math.abs(Number(item.value) || 0)));
+      return `
+        <div class="bars">
+          ${clean.map(item => {
+            const width = Math.max(2, Math.round(((Number(item.value) || 0) / max) * 100));
+            return `
+              <div class="bar-row">
+                <div class="bar-label" title="${esc(item.label)}">${esc(item.label)}</div>
+                <div class="bar-track"><div class="bar-fill ${item.color || ""}" style="width:${width}%"></div></div>
+                <div class="bar-value">${esc(item.display ?? item.value)}</div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function areaCard(key, data, metrics) {
+      const meta = AREA_META[key];
+      const current = metrics.stageCounts[key] || 0;
+      let mini = [];
+      if (key === "id") {
+        mini = [
+          ["Recibidas", data.received],
+          ["Aprobadas", data.approved],
+          ["Pendientes", data.pending],
+          ["Tiempo prom.", fmtHours(data.avg)]
+        ];
+      } else if (key === "mp") {
+        mini = [
+          ["Disponibles", data.available],
+          ["En preparacion", data.inPrep],
+          ["Emitidas", data.sent],
+          ["Tiempo prom.", fmtHours(data.avgTotal)]
+        ];
+      } else if (key === "sc") {
+        mini = [
+          ["Disponibles", data.available],
+          ["En produccion", data.inProduction],
+          ["A calidad", data.sentQuality],
+          ["Tiempo prom.", fmtHours(data.avgTotal)]
+        ];
+      } else if (key === "quality") {
+        mini = [
+          ["En analisis", data.inAnalysis],
+          ["Aprobadas", data.approved],
+          ["Correcciones", data.corrections],
+          ["Tiempo prom.", fmtHours(data.avg)]
+        ];
+      } else {
+        mini = [
+          ["Reportes", data.total],
+          ["Pendientes", data.open],
+          ["Solucionados", data.closed],
+          ["Tiempo muerto", fmtHours(data.deadMs)]
+        ];
+      }
+
+      return `
+        <article class="area-card">
+          <div class="area-title"><span class="area-icon">${esc(meta.icon)}</span><span>${esc(meta.title)}</span></div>
+          <p class="subtitle">${esc(meta.text)}</p>
+          <span class="badge ${current ? "warn" : "good"}">${current} orden(es) en esta etapa</span>
+          <div class="mini-kpis">
+            ${mini.map(([label, value]) => `
+              <div class="mini"><strong>${value}</strong><span>${esc(label)}</span></div>
+            `).join("")}
+          </div>
+        </article>
+      `;
+    }
+
+    function flow(metrics) {
+      const steps = [
+        { key: "id", title: "I+D", icon: "1", value: metrics.stageCounts.id || 0, text: "Ordenes recibidas, revisadas o pendientes de aprobacion." },
+        { key: "mp", title: "Materia Prima", icon: "2", value: metrics.stageCounts.mp || 0, text: "Separacion, pesaje y transporte de insumos." },
+        { key: "sc", title: "Sala de Control", icon: "3", value: metrics.stageCounts.sc || 0, text: "Produccion activa o pendiente de enviar muestra." },
+        { key: "quality", title: "Calidad", icon: "4", value: metrics.stageCounts.quality || 0, text: "Muestras en analisis, correccion o aprobacion." },
+        { key: "approved", title: "Liberado", icon: "5", value: metrics.approved || 0, text: "Ordenes aprobadas con trazabilidad completa." }
+      ];
+
+      return `
+        <div class="flow">
+          ${steps.map(step => `
+            <div class="flow-step ${step.value ? "active" : ""}">
+              <div class="icon">${esc(step.icon)}</div>
+              <strong>${esc(step.title)}</strong>
+              <span>${esc(step.text)}</span>
+              <div style="margin-top:14px"><span class="badge ${step.value ? "good" : ""}">${step.value} orden(es)</span></div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderGeneral(rows, metrics) {
+      return [
+        section("Vista general", "Resumen ejecutivo del flujo completo de Slurrys.", kpis([
+          { value: fmtNum(metrics.total), label: "Ordenes en el periodo", kind: "warn" },
+          { value: fmtNum(metrics.active), label: "Activas o pendientes", kind: metrics.active ? "warn" : "good" },
+          { value: fmtNum(metrics.approved), label: "Aprobadas por Calidad", kind: "good" },
+          { value: fmtHours(metrics.avgTotalMs), label: "Tiempo total promedio", kind: "warn" },
+          { value: fmtNum(metrics.openIssues.length), label: "Problemas abiertos", kind: metrics.openIssues.length ? "bad" : "good" }
+        ])),
+        section("Flujo de produccion", "Estado actual por etapa, desde I+D hasta liberacion final.", flow(metrics)),
+        section("Areas", "Cada area tiene sus propios indicadores operativos.", `
+          <div class="area-grid">
+            ${areaCard("id", metrics.areas.id, metrics)}
+            ${areaCard("mp", metrics.areas.mp, metrics)}
+            ${areaCard("sc", metrics.areas.sc, metrics)}
+            ${areaCard("quality", metrics.areas.quality, metrics)}
+            ${areaCard("maintenance", metrics.areas.maintenance, metrics)}
+          </div>
+        `),
+        section("Lectura rapida", "Tiempos, cargas y principales puntos de atencion.", `
+          <div class="grid-2">
+            <div class="panel">
+              <h3>Tiempo promedio por area</h3>
+              ${bars(metrics.areaTimes.map(item => ({ label: item.label, value: item.value, display: fmtHours(item.value), color: item.color })), { showZero: true })}
+            </div>
+            <div class="panel">
+              <h3>Carga diaria</h3>
+              ${bars(dailyBars(metrics), { showZero: true })}
+            </div>
+          </div>
+        `),
+        section("Informe ejecutivo", "Texto listo para copiar y usar en una presentacion o correo gerencial.", `
+          <div class="report" id="reportText">${esc(buildExecutiveReport(rows, metrics))}</div>
+        `)
+      ].join("");
+    }
+
+    function renderArea(key, rows, metrics) {
+      const meta = AREA_META[key];
+      const data = metrics.areas[key];
+      const body = {
+        id: renderIdArea(rows, data),
+        mp: renderMpArea(rows, data),
+        sc: renderScArea(rows, data),
+        quality: renderQualityArea(rows, data),
+        maintenance: renderMaintenanceArea(rows, data)
+      }[key];
+
+      return section(meta.title, meta.text, body);
+    }
+
+    function renderIdArea(rows, data) {
+      const productAdjustments = Object.entries(rows.reduce((acc, o) => {
+        acc[o.product] = (acc[o.product] || 0) + o.idAdjustments;
+        return acc;
+      }, {})).map(([label, value]) => ({ label, value, display: fmtNum(value), color: "yellow" }));
+
+      return `
+        ${kpis([
+          { value: fmtNum(data.received), label: "Ordenes recibidas", kind: "warn" },
+          { value: fmtNum(data.approved), label: "Liberadas a MP", kind: "good" },
+          { value: fmtNum(data.adjustments), label: "Reajustes totales", kind: data.adjustments ? "bad" : "good" },
+          { value: fmtPct(data.firstPassPct), label: "Aprobacion a la primera", kind: "good" },
+          { value: fmtHours(data.avg), label: "Tiempo promedio I+D", kind: "warn" }
+        ])}
+        <div class="grid-2" style="margin-top:18px">
+          <div class="panel">
+            <h3>Productos con mas reajustes</h3>
+            ${bars(productAdjustments.sort((a, b) => b.value - a.value).slice(0, 8), { showZero: false })}
+          </div>
+          <div class="panel">
+            <h3>Secuencia I+D</h3>
+            ${bars([
+              { label: "Recibidas", value: data.received, display: fmtNum(data.received), color: "blue" },
+              { label: "Revisadas", value: data.reviewed, display: fmtNum(data.reviewed), color: "yellow" },
+              { label: "Aprobadas", value: data.approved, display: fmtNum(data.approved), color: "green" },
+              { label: "Pendientes", value: data.pending, display: fmtNum(data.pending), color: "red" }
+            ], { showZero: true })}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMpArea(rows, data) {
+      return `
+        ${kpis([
+          { value: fmtNum(data.available), label: "Disponibles desde I+D", kind: "warn" },
+          { value: fmtNum(data.inPrep), label: "En preparacion", kind: data.inPrep ? "warn" : "good" },
+          { value: fmtNum(data.ready), label: "Insumos listos", kind: "good" },
+          { value: fmtHours(data.avgPrep), label: "Preparacion promedio", kind: "warn" },
+          { value: fmtNum(data.maintenanceOpen), label: "Mantenimiento abierto", kind: data.maintenanceOpen ? "bad" : "good" }
+        ])}
+        <div class="grid-2" style="margin-top:18px">
+          <div class="panel">
+            <h3>Flujo Materia Prima</h3>
+            ${bars([
+              { label: "Recibidas", value: data.received, display: fmtNum(data.received), color: "blue" },
+              { label: "Insumos listos", value: data.ready, display: fmtNum(data.ready), color: "yellow" },
+              { label: "Emitidas a Sala", value: data.sent, display: fmtNum(data.sent), color: "green" },
+              { label: "En preparacion", value: data.inPrep, display: fmtNum(data.inPrep), color: "red" }
+            ], { showZero: true })}
+          </div>
+          <div class="panel">
+            <h3>Ordenes en Materia Prima</h3>
+            ${miniTable(rows.filter(o => stage(o).area === "mp").slice(0, 8))}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderScArea(rows, data) {
+      return `
+        ${kpis([
+          { value: fmtNum(data.available), label: "Disponibles desde MP", kind: "warn" },
+          { value: fmtNum(data.inProduction), label: "En produccion", kind: data.inProduction ? "warn" : "good" },
+          { value: fmtNum(data.sentQuality), label: "Muestras a Calidad", kind: "good" },
+          { value: fmtHours(data.avgRun), label: "Produccion promedio", kind: "warn" },
+          { value: fmtNum(data.maintenanceOpen), label: "Mantenimiento abierto", kind: data.maintenanceOpen ? "bad" : "good" }
+        ])}
+        <div class="grid-2" style="margin-top:18px">
+          <div class="panel">
+            <h3>Flujo Sala de Control</h3>
+            ${bars([
+              { label: "Recibidas", value: data.received, display: fmtNum(data.received), color: "blue" },
+              { label: "En produccion", value: data.inProduction, display: fmtNum(data.inProduction), color: "yellow" },
+              { label: "Produccion lista", value: data.ready, display: fmtNum(data.ready), color: "green" },
+              { label: "A calidad", value: data.sentQuality, display: fmtNum(data.sentQuality), color: "green" }
+            ], { showZero: true })}
+          </div>
+          <div class="panel">
+            <h3>Ordenes en Sala de Control</h3>
+            ${miniTable(rows.filter(o => stage(o).area === "sc").slice(0, 8))}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQualityArea(rows, data) {
+      return `
+        ${kpis([
+          { value: fmtNum(data.inAnalysis), label: "En analisis", kind: data.inAnalysis ? "warn" : "good" },
+          { value: fmtNum(data.approved), label: "Aprobadas", kind: "good" },
+          { value: fmtNum(data.corrections), label: "Correcciones", kind: data.corrections ? "warn" : "good" },
+          { value: fmtNum(data.reformulations), label: "Reformulaciones", kind: data.reformulations ? "bad" : "good" },
+          { value: fmtHours(data.avg), label: "Tiempo promedio Calidad", kind: "warn" }
+        ])}
+        <div class="grid-2" style="margin-top:18px">
+          <div class="panel">
+            <h3>Decisiones de Calidad</h3>
+            ${bars([
+              { label: "Aprobaciones", value: data.approved, display: fmtNum(data.approved), color: "green" },
+              { label: "Correcciones", value: data.corrections, display: fmtNum(data.corrections), color: "yellow" },
+              { label: "Reformulaciones", value: data.reformulations, display: fmtNum(data.reformulations), color: "red" },
+              { label: "Aprobacion directa", value: Math.round(data.firstPassPct), display: fmtPct(data.firstPassPct), color: "blue" }
+            ], { showZero: true })}
+          </div>
+          <div class="panel">
+            <h3>Ordenes en Calidad</h3>
+            ${miniTable(rows.filter(o => stage(o).area === "quality").slice(0, 8))}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMaintenanceArea(rows, data) {
+      const issues = rows.flatMap(order => order.issues.map(issue => ({ ...issue, order })));
+      return `
+        ${kpis([
+          { value: fmtNum(data.total), label: "Reportes totales", kind: data.total ? "warn" : "good" },
+          { value: fmtNum(data.open), label: "Pendientes", kind: data.open ? "bad" : "good" },
+          { value: fmtNum(data.closed), label: "Solucionados", kind: "good" },
+          { value: fmtHours(data.deadMs), label: "Tiempo muerto registrado", kind: data.deadMs ? "bad" : "good" },
+          { value: fmtNum(data.production), label: "Reportes en produccion", kind: "warn" }
+        ])}
+        <div class="grid-2" style="margin-top:18px">
+          <div class="panel">
+            <h3>Origen de reportes</h3>
+            ${bars([
+              { label: "Materia Prima", value: data.mp, display: fmtNum(data.mp), color: "yellow" },
+              { label: "Sala de Control", value: data.production, display: fmtNum(data.production), color: "red" }
+            ], { showZero: true })}
+          </div>
+          <div class="panel">
+            <h3>Ultimos reportes</h3>
+            ${maintenanceList(issues)}
+          </div>
+        </div>
+      `;
+    }
+
+    function dailyBars(metrics) {
+      return Object.entries(metrics.daily)
+        .sort(([a], [b]) => a.localeCompare(b))
+        .slice(-10)
+        .map(([date, item]) => ({
+          label: date === "SIN FECHA" ? date : fmtDay.format(new Date(`${date}T12:00:00`)),
+          value: item.orders,
+          display: `${item.orders} ord.`,
+          color: item.approved === item.orders ? "green" : "blue"
+        }));
+    }
+
+    function renderImprovement(rows, metrics) {
+      const productRisk = Object.entries(metrics.productIssues)
+        .map(([label, v]) => ({
+          label,
+          value: v.corrections + v.idAdjustments + v.maintenance,
+          display: `${v.corrections + v.idAdjustments + v.maintenance} eventos`,
+          color: "red"
+        }))
+        .sort((a, b) => b.value - a.value)
+        .slice(0, 8);
+
+      const lossItems = [
+        { title: "Cuello de botella", value: metrics.bottleneck.label, text: `Promedio actual: ${fmtHours(metrics.bottleneck.value)}` },
+        { title: "Tiempo muerto", value: fmtHours(metrics.maintenanceMs), text: `${metrics.areas.maintenance.total} reporte(s) de mantenimiento` },
+        { title: "Calidad", value: fmtNum(metrics.corrections), text: "Correcciones acumuladas en el periodo" },
+        { title: "Reformulacion", value: fmtNum(metrics.qualityReformulations), text: "Casos criticos enviados a decision superior" }
+      ];
+
+      return [
+        section("Mejora continua", "Lectura completa de la produccion, enfocada en flujo, perdidas, carga y oportunidades.", `
+          <div class="improvement-hero">
+            <div class="panel">
+              <h3>Mapa de tiempo promedio por etapa</h3>
+              ${bars(metrics.areaTimes.map(item => ({ label: item.label, value: item.value, display: fmtHours(item.value), color: item.color })), { showZero: true })}
+            </div>
+            <div class="panel">
+              <h3>Senales ejecutivas</h3>
+              <div class="loss-grid" style="grid-template-columns:1fr 1fr;margin-top:14px">
+                ${lossItems.map(item => `
+                  <div class="loss">
+                    <strong>${esc(item.value)}</strong>
+                    <span><b>${esc(item.title)}</b><br>${esc(item.text)}</span>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        `),
+        section("Perdidas y variabilidad", "Eventos que aumentan el tiempo total de produccion.", `
+          <div class="grid-2">
+            <div class="panel">
+              <h3>Productos con mayor carga de eventos</h3>
+              ${bars(productRisk)}
+            </div>
+            <div class="panel">
+              <h3>Carga por dia</h3>
+              ${bars(dailyBars(metrics), { showZero: true })}
+            </div>
+          </div>
+        `),
+        section("Acciones sugeridas", "Prioridades generadas con los datos disponibles.", `
+          <div class="grid-3">
+            ${recommendations(metrics).map(item => `
+              <div class="signal">
+                <div class="signal-mark">${esc(item.mark)}</div>
+                <div>
+                  <h3>${esc(item.title)}</h3>
+                  <p class="subtitle">${esc(item.text)}</p>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `),
+        section("Informe Slurrys", "Resumen ejecutivo de mejora continua para gerencia.", `
+          <div class="report" id="reportText">${esc(buildExecutiveReport(rows, metrics, true))}</div>
+        `)
+      ].join("");
+    }
+
+    function recommendations(metrics) {
+      const recs = [];
+      recs.push({
+        mark: "1",
+        title: `Atacar ${metrics.bottleneck.label}`,
+        text: metrics.bottleneck.value
+          ? `Es la etapa con mayor tiempo promedio. Conviene revisar causas operativas y carga del area.`
+          : "Aun no hay tiempos completos para definir un cuello de botella real."
+      });
+      recs.push({
+        mark: "2",
+        title: "Controlar tiempo muerto",
+        text: metrics.maintenanceMs
+          ? `Mantenimiento esta generando ${fmtHours(metrics.maintenanceMs)} de tiempo muerto visible. Cada reporte debe cerrarse desde el area que lo valido.`
+          : "No existen tiempos muertos registrados en el periodo filtrado."
+      });
+      recs.push({
+        mark: "3",
+        title: "Reducir reprocesos",
+        text: metrics.corrections || metrics.qualityReformulations
+          ? `Calidad registra ${metrics.corrections} correccion(es) y ${metrics.qualityReformulations} reformulacion(es). Este es el punto para estandarizar criterios.`
+          : "No hay reprocesos visibles en calidad para este periodo."
+      });
+      return recs;
+    }
+
+    function renderOrders(rows, metrics) {
+      return section("Ordenes de produccion", "Detalle trazable de los lotes filtrados.", `
+        ${kpis([
+          { value: fmtNum(metrics.total), label: "Ordenes visibles", kind: "warn" },
+          { value: fmtNum(metrics.active), label: "Pendientes", kind: metrics.active ? "warn" : "good" },
+          { value: fmtNum(metrics.approved), label: "Aprobadas", kind: "good" },
+          { value: fmtNum(metrics.issueRows), label: "Con mantenimiento", kind: metrics.issueRows ? "bad" : "good" },
+          { value: fmtHours(metrics.avgTotalMs), label: "Tiempo total promedio", kind: "warn" }
+        ])}
+        <div style="height:16px"></div>
+        ${ordersTable(rows)}
+      `);
+    }
+
+    function miniTable(rows) {
+      if (!rows.length) return `<div class="empty">No hay ordenes activas en esta area.</div>`;
+      return `
+        <div class="table-wrap">
+          <table style="min-width:680px">
+            <thead><tr><th>Lote / Producto</th><th>Estado</th><th>Ultimo hito</th></tr></thead>
+            <tbody>
+              ${rows.map(order => {
+                const st = stage(order);
+                return `
+                  <tr>
+                    <td><div class="lot">${esc(order.lot)}</div><div>${esc(order.product)}</div><div class="muted">${esc(order.type)}</div></td>
+                    <td><span class="badge ${st.badge}">${esc(st.label)}</span></td>
+                    <td>${esc(lastMilestone(order))}</td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function maintenanceList(items) {
+      const sorted = items.sort((a, b) => (asDate(b.reportedAt)?.getTime() || 0) - (asDate(a.reportedAt)?.getTime() || 0)).slice(0, 8);
+      if (!sorted.length) return `<div class="empty">No hay reportes de mantenimiento en el periodo.</div>`;
+      return `
+        <div class="timeline">
+          ${sorted.map(item => `
+            <div class="time-item">
+              <div class="time-node">${esc(item.order.lot)}</div>
+              <div>
+                <strong>${esc(item.area)}</strong><br>
+                <span class="muted">${esc(item.reason)}</span>
+              </div>
+              <span class="badge ${item.open ? "bad" : "good"}">${item.open ? "PENDIENTE" : "SOLUCIONADO"}</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function lastMilestone(order) {
+      const items = [
+        ["Calidad aprobo", order.qualityApprovedAt],
+        ["Calidad recibio", order.qualityReceivedAt],
+        ["Muestra enviada", order.sentQualityAt],
+        ["Produccion lista", order.productionReadyAt],
+        ["Produccion inicio", order.productionStartedAt],
+        ["Sala recibio", order.scReceivedAt],
+        ["MP envio a Sala", order.mpSentAt],
+        ["Insumos listos", order.suppliesReadyAt],
+        ["MP recibio", order.mpReceivedAt],
+        ["I+D aprobo", order.idApprovedAt],
+        ["I+D recibio", order.receivedAt]
+      ];
+      const found = items.find(([, value]) => value);
+      return found ? `${found[0]}: ${fmtTime(found[1])}` : "-";
+    }
+
+    function ordersTable(rows) {
+      if (!rows.length) return `<div class="empty">No hay ordenes con los filtros seleccionados.</div>`;
+      return `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Lote / Producto</th>
+                <th>Estado actual</th>
+                <th>I+D</th>
+                <th>Materia Prima</th>
+                <th>Sala de Control</th>
+                <th>Calidad</th>
+                <th>Mantenimiento</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(order => {
+                const st = stage(order);
+                return `
+                  <tr>
+                    <td>
+                      <div class="lot">${esc(order.lot)}</div>
+                      <div>${esc(order.product)}</div>
+                      <div class="muted">${esc(order.type)}</div>
+                    </td>
+                    <td><span class="badge ${st.badge}">${esc(st.label)}</span></td>
+                    <td>
+                      Recibe: ${fmtTime(order.receivedAt)}<br>
+                      Aprueba: ${fmtTime(order.idApprovedAt)}<br>
+                      Reajustes: ${fmtNum(order.idAdjustments)}
+                    </td>
+                    <td>
+                      Recibe: ${fmtTime(order.mpReceivedAt)}<br>
+                      Listos: ${fmtTime(order.suppliesReadyAt)}<br>
+                      Emite: ${fmtTime(order.mpSentAt)}
+                    </td>
+                    <td>
+                      Recibe: ${fmtTime(order.scReceivedAt)}<br>
+                      Inicio: ${fmtTime(order.productionStartedAt)}<br>
+                      A calidad: ${fmtTime(order.sentQualityAt)}
+                    </td>
+                    <td>
+                      Recibe: ${fmtTime(order.qualityReceivedAt)}<br>
+                      Aprueba: ${fmtTime(order.qualityApprovedAt)}<br>
+                      Correcciones: ${fmtNum(order.corrections)}
+                    </td>
+                    <td>
+                      <span class="badge ${order.openIssues.length ? "bad" : "good"}">
+                        ${order.openIssues.length ? `${order.openIssues.length} pendiente(s)` : `${order.issues.length} reporte(s)`}
+                      </span><br>
+                      Tiempo muerto: ${fmtHours(order.maintenanceMs)}
+                    </td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function buildExecutiveReport(rows, metrics, improvement = false) {
+      const from = el.fromDate.value || "inicio";
+      const to = el.toDate.value || "hoy";
+      const bottleneck = metrics.bottleneck.value ? `${metrics.bottleneck.label} (${fmtHours(metrics.bottleneck.value)})` : "sin datos suficientes";
+      const activeText = metrics.active
+        ? `${metrics.active} orden(es) siguen activas o pendientes dentro del flujo.`
+        : "No quedan ordenes pendientes dentro del periodo filtrado.";
+      const issueText = metrics.areas.maintenance.total
+        ? `Mantenimiento registra ${metrics.areas.maintenance.total} reporte(s), con ${metrics.areas.maintenance.open} pendiente(s) y ${fmtHours(metrics.areas.maintenance.deadMs)} de tiempo muerto visible.`
+        : "No hay reportes de mantenimiento asociados al periodo filtrado.";
+
+      const lines = [
+        `Informe ejecutivo Slurrys | ${from} a ${to}`,
+        "",
+        `Se registran ${metrics.total} orden(es) de produccion de Slurrys. ${metrics.approved} ya fueron aprobadas por Calidad y ${activeText}`,
+        `El tiempo total promedio desde recepcion en I+D hasta aprobacion final de Calidad es ${fmtHours(metrics.avgTotalMs)}.`,
+        `El cuello de botella operativo actual se ubica en ${bottleneck}.`,
+        `Calidad registra ${metrics.corrections} correccion(es) y ${metrics.qualityReformulations} reformulacion(es).`,
+        issueText
+      ];
+
+      if (improvement) {
+        lines.push("");
+        lines.push("Lectura de mejora continua:");
+        lines.push(`1. Priorizar la reduccion del tiempo promedio en ${metrics.bottleneck.label}.`);
+        lines.push("2. Mantener el cierre de problemas desde el area que reporta para que el tiempo muerto sea confiable.");
+        lines.push("3. Revisar productos con mayor cantidad de correcciones, reajustes o fallas para atacar variabilidad antes de producir.");
+      }
+
+      state.report = lines.join("\n");
+      return state.report;
+    }
+
+    function render() {
+      const rows = filteredOrders();
+      const metrics = buildMetrics(rows);
+      state.report = buildExecutiveReport(rows, metrics, state.view === "improvement");
+      const views = {
+        general: () => renderGeneral(rows, metrics),
+        id: () => renderArea("id", rows, metrics),
+        mp: () => renderArea("mp", rows, metrics),
+        sc: () => renderArea("sc", rows, metrics),
+        quality: () => renderArea("quality", rows, metrics),
+        maintenance: () => renderArea("maintenance", rows, metrics),
+        improvement: () => renderImprovement(rows, metrics),
+        orders: () => renderOrders(rows, metrics)
+      };
+      el.content.innerHTML = (views[state.view] || views.general)();
+      el.updatedAt.textContent = state.lastUpdated ? fmtDate.format(state.lastUpdated) : "-";
+    }
+
+    function connectFirebase() {
+      if (state.unsubscribe) return;
+      try {
+        const q = query(collection(db, COLLECTION_NAME));
+        state.unsubscribe = onSnapshot(q, snapshot => {
+          state.orders = snapshot.docs
+            .map(doc => normalizeOrder(doc.data(), doc.id))
+            .filter(order => RECORD_TYPES.includes(order.recordType));
+          state.lastUpdated = new Date();
+          el.connectionState.textContent = `Conectado: ${state.orders.length} orden(es)`;
           render();
-        }, error=>{
-          console.warn("No se pudo leer Firebase Slurrys.", error);
-          sourceLabel = "Datos locales (sin conexion Firebase)";
+        }, error => {
+          console.error(error);
+          el.connectionState.textContent = "Error leyendo Firebase";
+        });
+      } catch (error) {
+        console.error(error);
+        el.connectionState.textContent = "No se pudo conectar Firebase";
+      }
+    }
+
+    function init() {
+      const today = todayISO();
+      el.fromDate.value = addDaysISO(today, -30);
+      el.toDate.value = today;
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.view = btn.dataset.view;
+          document.querySelectorAll(".nav-btn").forEach(item => item.classList.toggle("active", item === btn));
           render();
         });
-      }catch(error){
-        console.warn("No se pudo conectar Firebase Slurrys.", error);
-        sourceLabel = "Datos locales (sin conexion Firebase)";
-        render();
-      }
+      });
+      [el.fromDate, el.toDate, el.statusFilter, el.areaFilter, el.searchInput].forEach(input => {
+        input.addEventListener("input", render);
+        input.addEventListener("change", render);
+      });
+      el.refreshBtn.addEventListener("click", render);
+      el.copyReportBtn.addEventListener("click", async () => {
+        if (!state.report) {
+          const rows = filteredOrders();
+          state.report = buildExecutiveReport(rows, buildMetrics(rows));
+        }
+        try {
+          await navigator.clipboard.writeText(state.report);
+          el.copyReportBtn.textContent = "Informe copiado";
+          setTimeout(() => { el.copyReportBtn.textContent = "Copiar informe"; }, 1600);
+        } catch {
+          alert("No se pudo copiar el informe automaticamente.");
+        }
+      });
+      render();
+      connectFirebase();
     }
 
-    function initDates(){
-      const today = todayISO();
-      $("toDate").value = today;
-      $("fromDate").value = addDays(today,-30);
-    }
-    ["fromDate","toDate","productFilter","statusFilter"].forEach(id=>$(id).addEventListener("input",render));
-    $("refreshBtn").addEventListener("click",()=>{ loadLocal(); render(); });
-    $("copyReportBtn").addEventListener("click",async()=>{
-      if(!lastExecutiveReportText) return;
-      try{
-        await navigator.clipboard.writeText(lastExecutiveReportText);
-        $("dataStatus").textContent = "Informe ejecutivo copiado al portapapeles.";
-      }catch{
-        $("dataStatus").textContent = "No se pudo copiar automaticamente. El informe queda visible para seleccion manual.";
-      }
-    });
-    initDates();
-    connectFirestore();
+    init();
   </script>
 </body>
 </html>
