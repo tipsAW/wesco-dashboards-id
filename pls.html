@@ -901,6 +901,26 @@
       return values.find(Boolean) || "";
     }
 
+    function inferMachine(issue) {
+      const direct = issue.machine || issue.equipment || issue.equipo || issue.maquina || issue.asset || "";
+      if (direct) return String(direct).toUpperCase();
+      const text = String(issue.reason || issue.motivo || issue.detail || issue.description || "").toUpperCase();
+      const patterns = [
+        ["MONTACARGAS", ["MONTACARGA", "MONTACARGAS"]],
+        ["BALANZA", ["BALANZA", "BALANZAS", "BASCULA", "BASCULAS"]],
+        ["BOMBA", ["BOMBA", "BOMBAS"]],
+        ["MOTOR", ["MOTOR", "MOTORES"]],
+        ["DISPERSOR", ["DISPERSOR", "DISPERSORES"]],
+        ["MEZCLADOR", ["MEZCLADOR", "MEZCLADORA", "MIXER"]],
+        ["TANQUE", ["TANQUE", "TANQUES"]],
+        ["SCADA", ["SCADA", "PANTALLA", "PLC"]],
+        ["COMPRESOR", ["COMPRESOR", "COMPRESORA"]],
+        ["ENVASADORA", ["ENVASADORA", "ENVASADO"]]
+      ];
+      const found = patterns.find(([, words]) => words.some(word => text.includes(word)));
+      return found ? found[0] : "NO ESPECIFICADO";
+    }
+
     function normalizeIssue(issue, order) {
       const reportedAt = lastOf(issue.reportedAt, issue.createdAt, issue.time);
       const closedAt = lastOf(issue.validatedAt, issue.resolvedAt, issue.closedAt);
@@ -910,6 +930,7 @@
       return {
         area: issue.area || issue.sourceArea || order.currentArea || "-",
         reason: issue.reason || issue.motivo || issue.detail || issue.description || "-",
+        machine: inferMachine(issue),
         reportedAt,
         closedAt,
         open,
@@ -1219,6 +1240,172 @@
       `;
     }
 
+    function orderCell(order) {
+      return `<div class="lot">${esc(order.lot)}</div><div>${esc(order.product)}</div><div class="muted">${esc(order.type)}</div>`;
+    }
+
+    function riskScore(order) {
+      return order.idAdjustments + order.corrections + order.qualityReformulations + order.issues.length;
+    }
+
+    function groupAggregate(rows, keyFn, seedFn, reducer) {
+      const map = new Map();
+      rows.forEach(row => {
+        const key = keyFn(row) || "-";
+        if (!map.has(key)) map.set(key, seedFn(key));
+        reducer(map.get(key), row);
+      });
+      return [...map.values()];
+    }
+
+    function topByProduct(rows, config) {
+      return groupAggregate(
+        rows,
+        order => order.product,
+        product => ({ label: product, value: 0, count: 0, totalMs: 0, lots: new Set(), color: config.color || "blue" }),
+        (item, order) => {
+          item.count += 1;
+          item.lots.add(order.lot);
+          item.value += Number(config.value(order) || 0);
+          item.totalMs += Number(config.ms ? config.ms(order) : 0);
+        }
+      )
+        .map(item => ({
+          label: item.label,
+          value: config.average ? (item.count ? item.value / item.count : 0) : item.value,
+          display: config.display
+            ? config.display(item)
+            : config.isTime
+              ? fmtHours(config.average ? (item.count ? item.value / item.count : 0) : item.value)
+              : `${fmtNum(config.average ? (item.count ? item.value / item.count : 0) : item.value)} | ${item.lots.size} lote(s)`,
+          color: item.color
+        }))
+        .sort((a, b) => b.value - a.value)
+        .slice(0, config.limit || 8);
+    }
+
+    function topLots(rows, valueFn, displayFn, limit = 10, color = "red") {
+      return rows
+        .map(order => ({
+          label: `${order.lot} | ${order.product}`,
+          value: Number(valueFn(order) || 0),
+          display: displayFn(order),
+          color
+        }))
+        .filter(item => item.value > 0)
+        .sort((a, b) => b.value - a.value)
+        .slice(0, limit);
+    }
+
+    function issueItems(rows) {
+      return rows.flatMap(order => order.issues.map(issue => ({ ...issue, order })));
+    }
+
+    function machineBars(rows, areaMatcher = null) {
+      const issues = issueItems(rows).filter(item => !areaMatcher || areaMatcher(item));
+      const grouped = groupAggregate(
+        issues,
+        item => item.machine || "NO ESPECIFICADO",
+        machine => ({ label: machine, value: 0, deadMs: 0, open: 0, lots: new Set(), color: "red" }),
+        (item, issue) => {
+          item.value += 1;
+          item.deadMs += issue.deadMs;
+          if (issue.open) item.open += 1;
+          item.lots.add(issue.order.lot);
+        }
+      );
+      return grouped
+        .map(item => ({
+          label: item.label,
+          value: item.value,
+          display: `${item.value} rep. | ${fmtHours(item.deadMs)} | ${item.open} pend.`,
+          color: item.open ? "red" : "yellow"
+        }))
+        .sort((a, b) => b.value - a.value)
+        .slice(0, 8);
+    }
+
+    function detailTable(columns, rows, emptyText = "No hay datos para este detalle.") {
+      if (!rows.length) return `<div class="empty">${esc(emptyText)}</div>`;
+      return `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>${columns.map(col => `<th>${esc(col.head)}</th>`).join("")}</tr>
+            </thead>
+            <tbody>
+              ${rows.map(row => `
+                <tr>${columns.map(col => `<td>${col.html ? col.cell(row) : esc(col.cell(row))}</td>`).join("")}</tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function areaOrderDetail(rows, area) {
+      const areaRows = {
+        id: rows.filter(o => o.receivedAt || o.idApprovedAt),
+        mp: rows.filter(o => o.idApprovedAt || o.mpReceivedAt || o.mpSentAt),
+        sc: rows.filter(o => o.mpSentAt || o.scReceivedAt || o.sentQualityAt),
+        quality: rows.filter(o => o.sentQualityAt || o.qualityReceivedAt || o.qualityApprovedAt)
+      }[area] || rows;
+
+      const columns = {
+        id: [
+          { head: "Lote / Producto", html: true, cell: orderCell },
+          { head: "Recibio", cell: o => fmtTime(o.receivedAt) },
+          { head: "Reviso", cell: o => fmtTime(o.reviewAt) },
+          { head: "Aprobo", cell: o => fmtTime(o.idApprovedAt) },
+          { head: "Reajustes", cell: o => fmtNum(o.idAdjustments) },
+          { head: "Tiempo I+D", cell: o => fmtHours(o.idMs) },
+          { head: "Estado", html: true, cell: o => `<span class="badge ${stage(o).badge}">${esc(stage(o).label)}</span>` }
+        ],
+        mp: [
+          { head: "Lote / Producto", html: true, cell: orderCell },
+          { head: "Recibio", cell: o => fmtTime(o.mpReceivedAt) },
+          { head: "Insumos listos", cell: o => fmtTime(o.suppliesReadyAt) },
+          { head: "Envio a Sala", cell: o => fmtTime(o.mpSentAt) },
+          { head: "Preparacion", cell: o => fmtHours(o.mpPrepMs) },
+          { head: "Total MP", cell: o => fmtHours(o.mpTotalMs) },
+          { head: "Problemas", cell: o => fmtNum(o.issues.filter(i => String(i.area).toLowerCase().includes("materia") || String(i.area).toLowerCase().includes("mp")).length) }
+        ],
+        sc: [
+          { head: "Lote / Producto", html: true, cell: orderCell },
+          { head: "Recibio", cell: o => fmtTime(o.scReceivedAt) },
+          { head: "Inicio", cell: o => fmtTime(o.productionStartedAt) },
+          { head: "Produccion lista", cell: o => fmtTime(o.productionReadyAt) },
+          { head: "A Calidad", cell: o => fmtTime(o.sentQualityAt) },
+          { head: "Produccion", cell: o => fmtHours(o.scRunMs) },
+          { head: "Problemas", cell: o => fmtNum(o.issues.filter(i => String(i.area).toLowerCase().includes("sala") || String(i.area).toLowerCase().includes("control") || String(i.area).toLowerCase().includes("produccion")).length) }
+        ],
+        quality: [
+          { head: "Lote / Producto", html: true, cell: orderCell },
+          { head: "Recibio muestra", cell: o => fmtTime(o.qualityReceivedAt) },
+          { head: "Aprobo", cell: o => fmtTime(o.qualityApprovedAt) },
+          { head: "Correcciones", cell: o => fmtNum(o.corrections) },
+          { head: "Reformulaciones", cell: o => fmtNum(o.qualityReformulations) },
+          { head: "Decisiones", cell: o => fmtNum(o.qualityDecisions.length) },
+          { head: "Tiempo Calidad", cell: o => fmtHours(o.qualityMs) }
+        ]
+      }[area];
+
+      return detailTable(columns, areaRows.slice(0, 20), "No hay lotes vinculados a esta area con los filtros actuales.");
+    }
+
+    function maintenanceDetail(rows) {
+      const items = issueItems(rows).sort((a, b) => (asDate(b.reportedAt)?.getTime() || 0) - (asDate(a.reportedAt)?.getTime() || 0));
+      return detailTable([
+        { head: "Hora reporte", cell: item => fmtTime(item.reportedAt) },
+        { head: "Lote / Producto", html: true, cell: item => orderCell(item.order) },
+        { head: "Area", cell: item => item.area },
+        { head: "Maquina / equipo", cell: item => item.machine },
+        { head: "Motivo", cell: item => item.reason },
+        { head: "Tiempo muerto", cell: item => fmtHours(item.deadMs) },
+        { head: "Estado", html: true, cell: item => `<span class="badge ${item.open ? "bad" : "good"}">${item.open ? "PENDIENTE" : "SOLUCIONADO"}</span>` }
+      ], items.slice(0, 25), "No hay reportes de mantenimiento con los filtros actuales.");
+    }
+
     function areaCard(key, data, metrics) {
       const meta = AREA_META[key];
       const current = metrics.stageCounts[key] || 0;
@@ -1328,6 +1515,26 @@
             </div>
           </div>
         `),
+        section("De macro a micro", "Principales lotes y productos que explican la carga, los reprocesos y los problemas.", `
+          <div class="grid-3">
+            <div class="panel">
+              <h3>Lotes con mayor variabilidad</h3>
+              ${bars(topLots(rows, riskScore, order => `${riskScore(order)} eventos`, 8, "red"))}
+            </div>
+            <div class="panel">
+              <h3>Productos con mas eventos</h3>
+              ${bars(topByProduct(rows, {
+                value: order => riskScore(order),
+                display: item => `${fmtNum(item.value)} eventos | ${item.lots.size} lote(s)`,
+                color: "yellow"
+              }))}
+            </div>
+            <div class="panel">
+              <h3>Maquinas / equipos criticos</h3>
+              ${bars(machineBars(rows))}
+            </div>
+          </div>
+        `),
         section("Informe ejecutivo", "Texto listo para copiar y usar en una presentacion o correo gerencial.", `
           <div class="report" id="reportText">${esc(buildExecutiveReport(rows, metrics))}</div>
         `)
@@ -1377,6 +1584,28 @@
             ], { showZero: true })}
           </div>
         </div>
+        <div class="grid-2" style="margin-top:18px">
+          <div class="panel">
+            <h3>Lotes con mayor tiempo en I+D</h3>
+            ${bars(topLots(rows, order => order.idMs, order => fmtHours(order.idMs), 8, "red"))}
+          </div>
+          <div class="panel">
+            <h3>Productos con mayor tiempo I+D</h3>
+            ${bars(topByProduct(rows, {
+              value: order => order.idMs,
+              average: true,
+              isTime: true,
+              color: "yellow"
+            }))}
+          </div>
+        </div>
+        <div style="height:18px"></div>
+        <div class="panel">
+          <h3>Detalle por lote - I+D</h3>
+          <p class="subtitle">Permite saber que lote se recibio, cuando se reviso, si tuvo reajustes y cuando paso a Materia Prima.</p>
+          <div style="height:12px"></div>
+          ${areaOrderDetail(rows, "id")}
+        </div>
       `;
     }
 
@@ -1403,6 +1632,28 @@
             <h3>Ordenes en Materia Prima</h3>
             ${miniTable(rows.filter(o => stage(o).area === "mp").slice(0, 8))}
           </div>
+        </div>
+        <div class="grid-2" style="margin-top:18px">
+          <div class="panel">
+            <h3>Lotes con mayor tiempo de preparacion</h3>
+            ${bars(topLots(rows, order => order.mpPrepMs, order => fmtHours(order.mpPrepMs), 8, "red"))}
+          </div>
+          <div class="panel">
+            <h3>Productos con mayor tiempo MP</h3>
+            ${bars(topByProduct(rows, {
+              value: order => order.mpTotalMs,
+              average: true,
+              isTime: true,
+              color: "yellow"
+            }))}
+          </div>
+        </div>
+        <div style="height:18px"></div>
+        <div class="panel">
+          <h3>Detalle por lote - Materia Prima</h3>
+          <p class="subtitle">Identifica en que lote se recibieron, prepararon y enviaron los insumos a Sala de Control.</p>
+          <div style="height:12px"></div>
+          ${areaOrderDetail(rows, "mp")}
         </div>
       `;
     }
@@ -1431,6 +1682,28 @@
             ${miniTable(rows.filter(o => stage(o).area === "sc").slice(0, 8))}
           </div>
         </div>
+        <div class="grid-2" style="margin-top:18px">
+          <div class="panel">
+            <h3>Lotes con mayor tiempo de produccion</h3>
+            ${bars(topLots(rows, order => order.scRunMs, order => fmtHours(order.scRunMs), 8, "red"))}
+          </div>
+          <div class="panel">
+            <h3>Productos con mayor tiempo en Sala</h3>
+            ${bars(topByProduct(rows, {
+              value: order => order.scTotalMs,
+              average: true,
+              isTime: true,
+              color: "yellow"
+            }))}
+          </div>
+        </div>
+        <div style="height:18px"></div>
+        <div class="panel">
+          <h3>Detalle por lote - Sala de Control</h3>
+          <p class="subtitle">Muestra que lote entro a produccion, cuando inicio, cuando estuvo listo y cuando se envio a Calidad.</p>
+          <div style="height:12px"></div>
+          ${areaOrderDetail(rows, "sc")}
+        </div>
       `;
     }
 
@@ -1458,6 +1731,27 @@
             ${miniTable(rows.filter(o => stage(o).area === "quality").slice(0, 8))}
           </div>
         </div>
+        <div class="grid-2" style="margin-top:18px">
+          <div class="panel">
+            <h3>Productos con mas correcciones</h3>
+            ${bars(topByProduct(rows, {
+              value: order => order.corrections,
+              display: item => `${fmtNum(item.value)} corr. | ${item.lots.size} lote(s)`,
+              color: "red"
+            }))}
+          </div>
+          <div class="panel">
+            <h3>Lotes con mas decisiones de Calidad</h3>
+            ${bars(topLots(rows, order => order.qualityDecisions.length, order => `${order.qualityDecisions.length} decision(es)`, 8, "yellow"))}
+          </div>
+        </div>
+        <div style="height:18px"></div>
+        <div class="panel">
+          <h3>Detalle por lote - Calidad</h3>
+          <p class="subtitle">Permite ver que producto se aprobo, corrigio o reformulo, y cuantas decisiones tuvo cada lote.</p>
+          <div style="height:12px"></div>
+          ${areaOrderDetail(rows, "quality")}
+        </div>
       `;
     }
 
@@ -1483,6 +1777,23 @@
             <h3>Ultimos reportes</h3>
             ${maintenanceList(issues)}
           </div>
+        </div>
+        <div class="grid-2" style="margin-top:18px">
+          <div class="panel">
+            <h3>Maquina / equipo que mas se reporta</h3>
+            ${bars(machineBars(rows))}
+          </div>
+          <div class="panel">
+            <h3>Lotes con mas tiempo muerto</h3>
+            ${bars(topLots(rows, order => order.maintenanceMs, order => fmtHours(order.maintenanceMs), 8, "red"))}
+          </div>
+        </div>
+        <div style="height:18px"></div>
+        <div class="panel">
+          <h3>Detalle de reportes - Mantenimiento</h3>
+          <p class="subtitle">Cada problema queda conectado al lote, producto, area, maquina/equipo inferido y tiempo muerto.</p>
+          <div style="height:12px"></div>
+          ${maintenanceDetail(rows)}
         </div>
       `;
     }
