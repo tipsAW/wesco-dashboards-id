@@ -787,13 +787,12 @@
     import { getFirestore, collection, onSnapshot, query } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyAMmKggrlMyZrRd9KYQZTYQw5wC5DkBo0U",
-      authDomain: "wesco-id-2026.firebaseapp.com",
-      projectId: "wesco-id-2026",
-      storageBucket: "wesco-id-2026.firebasestorage.app",
-      messagingSenderId: "886887349079",
-      appId: "1:886887349079:web:02c6c5e7d9d73d7f60d1a8",
-      measurementId: "G-RQFYNN1RDW"
+      apiKey: "AIzaSyDxxT5JYhn3u7IAcIC9QkPDUIL0QYUePLA",
+      authDomain: "wesco-id-registro-actividades.firebaseapp.com",
+      projectId: "wesco-id-registro-actividades",
+      storageBucket: "wesco-id-registro-actividades.firebasestorage.app",
+      messagingSenderId: "1023632184894",
+      appId: "1:1023632184894:web:cde7dcb8641faaa736a36f"
     };
 
     const COLLECTION_NAME = "slurrys_ordenes";
@@ -910,7 +909,7 @@
       const end = closedAt || (open ? new Date().toISOString() : "");
       return {
         area: issue.area || issue.sourceArea || order.currentArea || "-",
-        reason: issue.reason || issue.motivo || issue.description || "-",
+        reason: issue.reason || issue.motivo || issue.detail || issue.description || "-",
         reportedAt,
         closedAt,
         open,
@@ -927,14 +926,16 @@
         ? raw.maintenanceIssues
         : Array.isArray(raw.issues)
           ? raw.issues
-          : [];
+          : Array.isArray(raw.maintenance)
+            ? raw.maintenance
+            : [];
 
       const receivedAt = lastOf(idArea.receivedAt, raw.idReceivedAt, raw.createdAt, raw.timestamp);
       const reviewAt = lastOf(idArea.reviewedAt, idArea.decisionAt, raw.idReviewedAt);
       const idApprovedAt = lastOf(idArea.approvedAt, raw.idApprovedAt);
       const mpReceivedAt = lastOf(mp.receivedAt, raw.mpReceivedAt);
       const suppliesReadyAt = lastOf(mp.suppliesReadyAt, raw.suppliesReadyAt);
-      const mpSentAt = lastOf(mp.sentToControlAt, mp.sentAt, raw.mpSentAt);
+      const mpSentAt = lastOf(mp.sentToControlAt, mp.sentControlAt, mp.sentAt, raw.mpSentAt);
       const scReceivedAt = lastOf(sc.receivedAt, raw.scReceivedAt);
       const productionStartedAt = lastOf(sc.productionStartedAt, raw.scStartedAt, raw.scStarted);
       const productionReadyAt = lastOf(sc.productionReadyAt, raw.productionReadyAt);
@@ -960,7 +961,9 @@
       const qualityMs = msBetween(qualityReceivedAt, qualityApprovedAt);
       const totalMs = msBetween(receivedAt, qualityApprovedAt);
       const maintenanceMs = issues.reduce((total, issue) => total + issue.deadMs, 0);
-      const idAdjustments = Number(idArea.adjustments ?? raw.adjustments ?? raw.reformulations ?? 0) || 0;
+      const idAdjustments = Array.isArray(idArea.adjustments)
+        ? idArea.adjustments.length
+        : (Number(idArea.adjustments ?? raw.adjustments ?? raw.reformulations ?? 0) || 0);
 
       return {
         docId: id,
