@@ -1121,17 +1121,28 @@ function productStatsForProcess(m, processName){
 }
 function drawDetailBars(id,items,mode='count'){
   const el=$(id); el.innerHTML='';
-  const w=el.clientWidth||520, h=el.clientHeight||230, m={t:14,r:76,b:18,l:180}, iw=w-m.l-m.r, rowH=Math.min(30,(h-m.t-m.b)/Math.max(1,items.length));
-  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('viewBox',`0 0 ${w} ${h}`); svg.setAttribute('preserveAspectRatio','none');
+  const data=(items||[]).filter(item=>(mode==='hours'?Number(item.hours):Number(item.count))>0).slice(0,8);
+  const w=560, h=Math.max(206, data.length*26+26), m={t:12,r:74,b:12,l:186}, iw=w-m.l-m.r;
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+  svg.style.width='100%';
+  svg.style.height='100%';
   const add=(tag,attrs,text='')=>{ let n=document.createElementNS('http://www.w3.org/2000/svg',tag); Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v)); if(text) n.textContent=text; svg.appendChild(n); return n; };
   const valueFor=item=>mode==='hours'?item.hours:item.count;
-  const max=Math.max(1,...items.map(valueFor));
-  items.slice(0,8).forEach((item,i)=>{
-    const y=m.t+i*rowH+4, value=valueFor(item), bw=(value/max)*iw;
-    add('text',{x:10,y:y+rowH*.52,'font-size':9.5,fill:'#152443','font-weight':800},trunc(item.product,27));
-    add('rect',{x:m.l,y:y,width:iw,height:rowH-8,rx:7,fill:'#edf2f8'});
-    add('rect',{x:m.l,y:y,width:bw,height:rowH-8,rx:7,fill:mode==='hours'?'#768fcd':'#26489a'});
-    add('text',{x:w-12,y:y+rowH*.52,'text-anchor':'end','font-size':9.3,fill:'#627291','font-weight':800},mode==='hours'?`${fmt(value,1)} h`:value);
+  if(!data.length){
+    add('text',{x:w/2,y:h/2,'text-anchor':'middle','font-size':12,fill:'#627291','font-weight':800},'Sin datos para graficar en el periodo.');
+    el.appendChild(svg);
+    return;
+  }
+  const max=Math.max(1,...data.map(valueFor));
+  const rowH=(h-m.t-m.b)/data.length;
+  data.forEach((item,i)=>{
+    const y=m.t+i*rowH+5, value=valueFor(item), bw=Math.max(3,(value/max)*iw);
+    add('text',{x:12,y:y+10,'font-size':10,fill:'#152443','font-weight':900},trunc(item.product,30));
+    add('rect',{x:m.l,y:y,width:iw,height:13,rx:7,fill:'#edf2f8'});
+    add('rect',{x:m.l,y:y,width:bw,height:13,rx:7,fill:mode==='hours'?'#768fcd':'#284b96'});
+    add('text',{x:w-14,y:y+10,'text-anchor':'end','font-size':10,fill:'#627291','font-weight':900},mode==='hours'?`${fmt(value,1)} h`:value);
   });
   el.appendChild(svg);
 }
