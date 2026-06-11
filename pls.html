@@ -237,10 +237,22 @@
     }
 
     .kpi {
-      min-height: 122px;
-      padding: 16px;
-      border-radius: 20px;
-      box-shadow: 0 12px 30px rgba(18, 63, 140, .08);
+      position: relative;
+      overflow: hidden;
+      min-height: 112px;
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, .94);
+      box-shadow: 0 10px 26px rgba(18, 63, 140, .06);
+    }
+
+    .kpi::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 4px;
+      background: linear-gradient(180deg, var(--blue), var(--blue-2));
+      opacity: .45;
     }
 
     .kpi strong {
@@ -259,38 +271,52 @@
       line-height: 1.3;
     }
 
-    .kpi.good { border-color: #bfe6cf; background: linear-gradient(180deg, #fff, var(--green-soft)); }
-    .kpi.warn { border-color: #ffe4a3; background: linear-gradient(180deg, #fff, var(--yellow-soft)); }
-    .kpi.bad { border-color: #ffd0cc; background: linear-gradient(180deg, #fff, var(--red-soft)); }
+    .kpi.good, .kpi.warn, .kpi.bad { background: rgba(255, 255, 255, .94); }
+    .kpi.good { border-color: #cfe9d9; }
+    .kpi.good::before { background: var(--green); opacity: .75; }
+    .kpi.warn { border-color: #f5df9b; }
+    .kpi.warn::before { background: var(--yellow); opacity: .95; }
+    .kpi.bad { border-color: #efc6c2; }
+    .kpi.bad::before { background: var(--red); opacity: .85; }
 
-    .decision-card {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 16px;
-      align-items: center;
-      padding: 20px;
+    .executive-panel {
+      padding: 22px;
       border: 1px solid var(--line);
-      border-radius: 24px;
-      background: linear-gradient(135deg, #fff, #f7faff);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, .96);
+      box-shadow: 0 10px 26px rgba(18, 63, 140, .05);
     }
 
-    .decision-badge {
-      display: grid;
-      place-items: center;
-      width: 92px;
-      height: 92px;
-      border-radius: 28px;
-      background: var(--blue);
-      color: #fff;
-      font-size: 14px;
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #f7faff;
+      color: var(--blue);
+      font-size: 12px;
       font-weight: 950;
-      text-align: center;
-      line-height: 1.1;
-      box-shadow: 0 18px 36px rgba(18, 63, 140, .2);
+      text-transform: uppercase;
+      letter-spacing: .04em;
     }
 
-    .decision-card h3 { font-size: 28px; }
-    .decision-card p { margin: 8px 0 0; color: var(--muted); line-height: 1.45; }
+    .status-pill.good { border-color: #cfe9d9; color: var(--green); background: #f7fffa; }
+    .status-pill.warn { border-color: #f5df9b; color: #8a6900; background: #fffaf0; }
+    .status-pill.bad { border-color: #efc6c2; color: var(--red); background: #fff8f7; }
+    .status-pill::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .executive-panel h3 { font-size: 25px; letter-spacing: -.035em; }
+    .executive-panel p { max-width: 980px; margin: 8px 0 0; color: var(--muted); line-height: 1.45; }
 
     .grid-2, .grid-3, .grid-4 {
       display: grid;
@@ -304,7 +330,8 @@
     .panel {
       padding: 17px;
       border-radius: 21px;
-      box-shadow: 0 12px 30px rgba(18, 63, 140, .08);
+      background: rgba(255, 255, 255, .95);
+      box-shadow: 0 10px 26px rgba(18, 63, 140, .055);
     }
 
     .panel h3 { margin-bottom: 10px; }
@@ -322,23 +349,23 @@
 
     .bar-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .bar-track {
-      height: 18px;
+      height: 14px;
       overflow: hidden;
       border-radius: 999px;
-      background: #edf3fb;
+      background: #eef3fb;
     }
 
     .bar-fill {
       height: 100%;
       min-width: 3px;
       border-radius: inherit;
-      background: var(--blue);
+      background: linear-gradient(90deg, var(--blue), var(--blue-2));
     }
 
-    .bar-fill.yellow { background: var(--yellow); }
-    .bar-fill.green { background: var(--green); }
-    .bar-fill.red { background: var(--red); }
-    .bar-fill.orange { background: var(--orange); }
+    .bar-fill.yellow { background: linear-gradient(90deg, var(--yellow), #ffe36c); }
+    .bar-fill.green { background: linear-gradient(90deg, var(--blue), var(--blue-2)); }
+    .bar-fill.red { background: linear-gradient(90deg, var(--blue), var(--blue-2)); }
+    .bar-fill.orange { background: linear-gradient(90deg, #5d78ad, var(--blue-2)); }
     .bar-value { color: var(--muted); font-weight: 900; text-align: right; }
 
     .table-wrap {
@@ -447,7 +474,7 @@
       .kpi-grid { grid-template-columns: 1fr; }
       .bar-row { grid-template-columns: 1fr; }
       .bar-value { text-align: left; }
-      .decision-card { grid-template-columns: 1fr; }
+      .executive-panel { padding: 18px; }
     }
   </style>
 </head>
@@ -826,9 +853,9 @@
       const oee = (availability * performance * Math.max(0, qualityRate)) / 10000;
       const areaTimes = [
         { label: "Materia Prima", value: avgMpMs, display: fmtHours(avgMpMs), color: "yellow" },
-        { label: "Traspaso MP-Sala", value: avgTransferMs, display: fmtHours(avgTransferMs), color: "orange" },
+        { label: "Traspaso MP-Sala", value: avgTransferMs, display: fmtHours(avgTransferMs) },
         { label: "Produccion", value: avgProductionMs, display: fmtHours(avgProductionMs), color: "blue" },
-        { label: "Calidad", value: avgQualityMs, display: fmtHours(avgQualityMs), color: "red" }
+        { label: "Calidad", value: avgQualityMs, display: fmtHours(avgQualityMs) }
       ];
       const bottleneck = [...areaTimes].sort((a, b) => b.value - a.value)[0] || areaTimes[0];
       const totalAreaMs = areaTimes.reduce((sum, item) => sum + item.value, 0);
@@ -959,7 +986,7 @@
         .sort((a, b) => b.value - a.value);
     }
 
-    function topLots(rows, valueFn, displayFn, color = "red", limit = 8) {
+    function topLots(rows, valueFn, displayFn, color = "blue", limit = 8) {
       return rows.map(order => ({
         label: `${order.lot} | ${order.product}`,
         value: Number(valueFn(order)) || 0,
@@ -979,7 +1006,7 @@
       return [...map.values()]
         .sort((a, b) => b.time - a.time || b.value - a.value)
         .slice(0, 8)
-        .map(item => ({ label: item.label, value: item.time || item.value, display: `${fmtHours(item.time)} | ${item.value} rep.`, color: "red" }));
+        .map(item => ({ label: item.label, value: item.time || item.value, display: `${fmtHours(item.time)} | ${item.value} rep.` }));
     }
 
     function dailyBars(rows) {
@@ -1022,21 +1049,19 @@
 
     function renderGeneral(rows, metrics) {
       return [
-        section("Lectura ejecutiva", "Historia operativa del flujo PLs: que lote se hizo, donde se consumio tiempo y que area explica la variacion.", `
-          <div class="decision-card">
-            <div class="decision-badge">${esc(metrics.decision.label)}</div>
-            <div>
-              <h3>${esc(metrics.decision.label === "MEDIR PRIMERO" ? "Todavia falta cerrar ciclos completos para leer tendencia." : "El tablero ya esta contando donde se mueve o se detiene el proceso.")}</h3>
-              <p>${esc(metrics.decision.text)}</p>
-            </div>
+        section("Estado general PLs", "Seguimiento gerencial del flujo: lote, producto, tiempos por area y factores que explican la variacion.", `
+          <div class="executive-panel">
+            <span class="status-pill ${esc(metrics.decision.kind)}">${esc(metrics.decision.label)}</span>
+            <h3>${esc(metrics.decision.label === "MEDIR PRIMERO" ? "Se requiere cerrar mas ciclos para consolidar tendencia." : "Control operativo del proceso PLs por lote y producto.")}</h3>
+            <p>${esc(metrics.decision.text)}</p>
           </div>
         `),
-        section("Indicadores macro", "Resumen del periodo seleccionado y del desempeno real del flujo.", kpis([
-          { value: fmtNum(metrics.total), label: "PLs en el periodo", kind: "warn" },
-          { value: fmtNum(metrics.completed), label: "PLs aprobados por Calidad", kind: "good" },
+        section("Indicadores generales", "Resumen del periodo seleccionado y del desempeno real del flujo.", kpis([
+          { value: fmtNum(metrics.total), label: "PLs en el periodo" },
+          { value: fmtNum(metrics.completed), label: "PLs aprobados por Calidad" },
           { value: fmtNum(metrics.active), label: "PLs activos o pendientes", kind: metrics.active ? "warn" : "good" },
-          { value: fmtHours(metrics.avgTotalMs), label: "Tiempo total promedio", kind: "warn" },
-          { value: metrics.bottleneck.label, label: "Cuello de botella", kind: "bad" }
+          { value: fmtHours(metrics.avgTotalMs), label: "Tiempo total promedio" },
+          { value: metrics.bottleneck.label, label: "Mayor consumo de tiempo" }
         ])),
         section("Flujo completo", "Estado de los lotes desde Materia Prima hasta aprobacion final de Calidad.", renderFlow(rows)),
         section("Tiempos promedio por area", "Permite ver que parte del proceso consume mas tiempo del ciclo total.", `
@@ -1055,7 +1080,7 @@
           <div class="grid-3">
             <div class="panel">
               <h3>Productos mas lentos</h3>
-              ${bars(groupByProduct(rows, order => order.totalMs, { average: true }).slice(0, 8).map(item => ({ label: item.label, value: item.value, display: fmtHours(item.value), color: "red" })))}
+              ${bars(groupByProduct(rows, order => order.totalMs, { average: true }).slice(0, 8).map(item => ({ label: item.label, value: item.value, display: fmtHours(item.value) })))}
             </div>
             <div class="panel">
               <h3>Productos con mas correcciones</h3>
@@ -1114,13 +1139,13 @@
           </div>
           <div class="panel">
             <h3>Lotes mas lentos en MP</h3>
-            ${bars(topLots(rows, order => order.mpMs, order => fmtHours(order.mpMs), "red"))}
+            ${bars(topLots(rows, order => order.mpMs, order => fmtHours(order.mpMs)))}
           </div>
         </div>
         <div class="grid-2" style="margin-top:18px">
           <div class="panel">
             <h3>Traslado MP -> Sala</h3>
-            ${bars(groupByProduct(rows, order => order.transferMs, { average: true }).slice(0, 10).map(item => ({ label: item.label, value: item.value, display: fmtHours(item.value), color: "orange" })))}
+            ${bars(groupByProduct(rows, order => order.transferMs, { average: true }).slice(0, 10).map(item => ({ label: item.label, value: item.value, display: fmtHours(item.value) })))}
           </div>
           <div class="panel">
             <h3>Problemas en Materia Prima</h3>
@@ -1165,14 +1190,14 @@
         <div class="grid-2" style="margin-top:18px">
           <div class="panel">
             <h3>Lotes mas lentos en produccion</h3>
-            ${bars(topLots(rows, order => order.productionMs, order => fmtHours(order.productionMs), "red"))}
+            ${bars(topLots(rows, order => order.productionMs, order => fmtHours(order.productionMs)))}
           </div>
           <div class="panel">
             <h3>Tiempo de ciclo</h3>
             ${bars([
               { label: "Mejor ciclo cerrado", value: metrics.idealCycleMs, display: fmtHours(metrics.idealCycleMs), color: "green" },
               { label: "Ciclo produccion", value: metrics.avgProductionMs, display: fmtHours(metrics.avgProductionMs), color: "blue" },
-              { label: "Ciclo total", value: metrics.avgTotalMs, display: fmtHours(metrics.avgTotalMs), color: "red" },
+              { label: "Ciclo total", value: metrics.avgTotalMs, display: fmtHours(metrics.avgTotalMs) },
               { label: "Variacion del ciclo", value: metrics.cycleVariationMs, display: fmtHours(metrics.cycleVariationMs), color: "yellow" }
             ], { showZero: true })}
           </div>
@@ -1199,11 +1224,11 @@
           </div>
           <div class="panel">
             <h3>Tiempo Calidad por producto</h3>
-            ${bars(groupByProduct(rows, order => order.qualityMs, { average: true }).slice(0, 10).map(item => ({ label: item.label, value: item.value, display: fmtHours(item.value), color: "red" })))}
+            ${bars(groupByProduct(rows, order => order.qualityMs, { average: true }).slice(0, 10).map(item => ({ label: item.label, value: item.value, display: fmtHours(item.value) })))}
           </div>
           <div class="panel">
             <h3>Reprocesos por lote</h3>
-            ${bars(topLots(rows, order => order.reprocessMs || (order.corrections + order.reformulations), order => order.reprocessMs ? fmtHours(order.reprocessMs) : `${order.corrections + order.reformulations} eventos`, "red"))}
+            ${bars(topLots(rows, order => order.reprocessMs || (order.corrections + order.reformulations), order => order.reprocessMs ? fmtHours(order.reprocessMs) : `${order.corrections + order.reformulations} eventos`))}
           </div>
         </div>
         <div style="height:18px"></div>
@@ -1340,7 +1365,7 @@
         ``,
         `2. Historia del flujo`,
         `El tiempo total promedio de un PL cerrado es ${fmtHours(metrics.avgTotalMs)}. El cuello de botella actual es ${metrics.bottleneck.label}, con ${metrics.bottleneck.display} promedio y una concentracion estimada de ${fmtPct(metrics.bottleneckShare)} del tiempo medido por area.`,
-        `Lectura ejecutiva: ${metrics.decision.label}. ${metrics.decision.text}`,
+        `Resumen gerencial: ${metrics.decision.label}. ${metrics.decision.text}`,
         ``,
         `3. Materia Prima`,
         `Materia Prima tarda en promedio ${fmtHours(metrics.avgMpMs)} en preparacion y ${fmtHours(metrics.avgTransferMs)} en el traspaso hacia Sala de Control. Este bloque permite identificar si el retraso nace en seleccion, pesaje, traslado o coordinacion entre areas.`,
