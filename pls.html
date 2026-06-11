@@ -447,15 +447,16 @@
       display: grid;
       gap: 8px;
       color: var(--ink);
-      max-width: 210mm;
-      min-height: 297mm;
+      width: 210mm;
+      height: 297mm;
       margin: 0 auto;
-      padding: 10mm;
+      padding: 8mm;
       background: #fff;
       border: 1px solid var(--line);
       border-radius: 18px;
       box-shadow: 0 18px 40px rgba(18, 63, 140, .10);
       align-content: start;
+      overflow: hidden;
     }
 
     .report-cover {
@@ -719,8 +720,9 @@
       .report-doc {
         width: 210mm;
         min-height: 297mm;
-        max-height: 297mm;
-        padding: 9mm;
+      height: 297mm;
+      max-height: 297mm;
+      padding: 8mm;
         border: 0;
         border-radius: 0;
         box-shadow: none;
@@ -808,7 +810,8 @@
     <div class="footer-note">Elaborado por Jhoel J.</div>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, collection, onSnapshot, query } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -1331,15 +1334,9 @@
           document.title = fileName.replace(".pdf", "");
           pdfBtn.textContent = "Generando PDF...";
           try {
-            if (window.html2pdf) {
-              await window.html2pdf().set({
-                margin: [10, 10, 10, 10],
-                filename: fileName,
-                image: { type: "jpeg", quality: 0.98 },
-                html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" },
-                jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
-                pagebreak: { mode: ["css", "legacy"], avoid: [".report-block", ".report-kpi", ".report-flow-step"] }
-              }).from(target).save();
+            await ensurePdfLibraries();
+            if (window.html2canvas && window.jspdf?.jsPDF) {
+              await exportReportAsSinglePagePdf(target, fileName);
             } else {
               window.print();
             }
@@ -1362,6 +1359,95 @@
           }
         });
       }
+    }
+
+    async function ensurePdfLibraries() {
+      const loadFirst = async (globalCheck, urls) => {
+        if (globalCheck()) return true;
+        for (const url of urls) {
+          try {
+            await loadScriptOnce(url);
+            if (globalCheck()) return true;
+          } catch {
+            // Try the next CDN.
+          }
+        }
+        return globalCheck();
+      };
+
+      await loadFirst(() => !!window.html2canvas, [
+        "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",
+        "https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js",
+        "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"
+      ]);
+
+      await loadFirst(() => !!window.jspdf?.jsPDF, [
+        "https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js",
+        "https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js",
+        "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
+      ]);
+    }
+
+    function loadScriptOnce(src) {
+      return new Promise((resolve, reject) => {
+        const existing = [...document.scripts].find(script => script.src === src);
+        if (existing?.dataset.loaded === "true") return resolve();
+        if (existing) {
+          existing.addEventListener("load", resolve, { once: true });
+          existing.addEventListener("error", reject, { once: true });
+          return;
+        }
+        const script = document.createElement("script");
+        script.src = src;
+        script.crossOrigin = "anonymous";
+        script.referrerPolicy = "no-referrer";
+        script.onload = () => {
+          script.dataset.loaded = "true";
+          resolve();
+        };
+        script.onerror = reject;
+        document.head.appendChild(script);
+      });
+    }
+
+    async function exportReportAsSinglePagePdf(target, fileName) {
+      const previousTransform = target.style.transform;
+      const previousOrigin = target.style.transformOrigin;
+      target.style.transform = "none";
+      target.style.transformOrigin = "top left";
+
+      const canvas = await window.html2canvas(target, {
+        scale: 2.5,
+        useCORS: true,
+        backgroundColor: "#ffffff",
+        scrollX: 0,
+        scrollY: 0,
+        width: target.offsetWidth,
+        height: target.offsetHeight,
+        windowWidth: target.offsetWidth,
+        windowHeight: target.offsetHeight
+      });
+
+      target.style.transform = previousTransform;
+      target.style.transformOrigin = previousOrigin;
+
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4", compress: true });
+      const pageW = 210;
+      const pageH = 297;
+      const imgData = canvas.toDataURL("image/jpeg", 0.98);
+      let imgW = pageW;
+      let imgH = (canvas.height * imgW) / canvas.width;
+
+      if (imgH > pageH) {
+        imgH = pageH;
+        imgW = (canvas.width * imgH) / canvas.height;
+      }
+
+      const x = (pageW - imgW) / 2;
+      const y = (pageH - imgH) / 2;
+      pdf.addImage(imgData, "JPEG", x, y, imgW, imgH, undefined, "FAST");
+      pdf.save(fileName);
     }
 
     function renderGeneral(rows, metrics) {
