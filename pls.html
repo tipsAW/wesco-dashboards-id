@@ -443,6 +443,181 @@
       white-space: pre-wrap;
     }
 
+    .report-doc {
+      display: grid;
+      gap: 18px;
+      color: var(--ink);
+    }
+
+    .report-cover {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: start;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at top right, rgba(255, 210, 0, .18), transparent 18rem),
+        linear-gradient(135deg, #fff, #f7faff);
+    }
+
+    .report-cover h2 {
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: .98;
+    }
+
+    .report-meta {
+      display: grid;
+      gap: 8px;
+      min-width: 210px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .84);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .report-meta strong { color: var(--blue); font-size: 14px; }
+
+    .report-block {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, .96);
+      box-shadow: 0 10px 26px rgba(18, 63, 140, .05);
+      break-inside: avoid;
+    }
+
+    .report-block h3 {
+      margin-bottom: 8px;
+      color: var(--blue);
+      font-size: 22px;
+    }
+
+    .report-block p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .report-kpis {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .report-kpi {
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+    }
+
+    .report-kpi strong {
+      display: block;
+      color: var(--blue);
+      font-size: 28px;
+      line-height: 1;
+      letter-spacing: -.04em;
+    }
+
+    .report-kpi span {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.3;
+    }
+
+    .report-flow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .report-flow-step {
+      position: relative;
+      min-height: 132px;
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+    }
+
+    .report-flow-step::after {
+      content: "";
+      position: absolute;
+      top: 34px;
+      right: -8px;
+      width: 16px;
+      height: 2px;
+      background: var(--yellow);
+    }
+
+    .report-flow-step:last-child::after { display: none; }
+    .report-flow-step strong { display: block; color: var(--blue); font-size: 16px; margin-bottom: 7px; }
+    .report-flow-step span { display: block; color: var(--muted); font-size: 12px; line-height: 1.35; }
+    .report-flow-step b { display: block; margin-top: 13px; color: var(--ink); font-size: 20px; }
+
+    .report-bars {
+      display: grid;
+      gap: 10px;
+    }
+
+    .report-bar-row {
+      display: grid;
+      grid-template-columns: minmax(120px, 190px) 1fr auto;
+      gap: 10px;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 850;
+    }
+
+    .report-bar-track {
+      height: 13px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #edf3fb;
+    }
+
+    .report-bar-fill {
+      height: 100%;
+      min-width: 3px;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--blue), var(--blue-2));
+    }
+
+    .report-highlight {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .report-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .report-table {
+      width: 100%;
+      min-width: 0;
+      font-size: 12px;
+    }
+
+    .print-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .print-only { display: none; }
+
     .empty {
       padding: 24px;
       text-align: center;
@@ -463,8 +638,8 @@
 
     @media (max-width: 1100px) {
       .hero, .filters { grid-template-columns: 1fr 1fr; }
-      .kpi-grid, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid-2, .grid-3, .flow { grid-template-columns: 1fr; }
+      .kpi-grid, .grid-4, .report-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2, .grid-3, .flow, .report-flow, .report-highlight { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 720px) {
@@ -475,6 +650,64 @@
       .bar-row { grid-template-columns: 1fr; }
       .bar-value { text-align: left; }
       .executive-panel { padding: 18px; }
+      .report-cover { grid-template-columns: 1fr; padding: 18px; }
+      .report-kpis { grid-template-columns: 1fr; }
+      .report-bar-row { grid-template-columns: 1fr; }
+    }
+
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+
+    @media print {
+      body {
+        background: #fff !important;
+        color: #000;
+      }
+
+      .app {
+        width: auto;
+        padding: 0;
+        margin: 0;
+      }
+
+      .hero, .filters, .nav, .footer-note, .no-print, .print-actions {
+        display: none !important;
+      }
+
+      #content { margin: 0; }
+
+      .section {
+        padding: 0;
+        margin: 0;
+        border: 0;
+        box-shadow: none;
+        background: #fff;
+      }
+
+      .section-head { display: none; }
+
+      .report-doc { gap: 10mm; }
+      .report-cover, .report-block, .report-kpi, .report-flow-step {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+
+      .report-cover {
+        min-height: 250px;
+        border-radius: 18px;
+      }
+
+      .report-block {
+        padding: 14px;
+        border-radius: 16px;
+      }
+
+      .report-kpis { grid-template-columns: repeat(5, 1fr); }
+      .report-flow { grid-template-columns: repeat(4, 1fr); }
+      .report-highlight { grid-template-columns: 1fr 1fr; }
+      .print-only { display: block; }
     }
   </style>
 </head>
@@ -539,6 +772,7 @@
     <div class="footer-note">Elaborado por Jhoel J.</div>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, collection, onSnapshot, query } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -1045,6 +1279,53 @@
       el.content.innerHTML = rows.length || state.orders.length
         ? views[state.view](rows, metrics)
         : section("Sin datos de PLs", "La base esta conectada, pero aun no hay registros para analizar.", `<div class="empty">Cuando Materia Prima empiece a registrar lotes, este tablero se alimentara automaticamente.</div>`);
+      bindReportActions();
+    }
+
+    function bindReportActions() {
+      const pdfBtn = document.getElementById("downloadPdfBtn");
+      if (pdfBtn) {
+        pdfBtn.addEventListener("click", async () => {
+          const previousTitle = document.title;
+          const from = el.fromDate.value || "inicio";
+          const to = el.toDate.value || "hoy";
+          const fileName = `Informe_PLs_WESCO_${from}_${to}.pdf`;
+          const target = document.getElementById("printReport");
+          if (!target) return;
+          document.title = fileName.replace(".pdf", "");
+          pdfBtn.textContent = "Generando PDF...";
+          try {
+            if (window.html2pdf) {
+              await window.html2pdf().set({
+                margin: [10, 10, 10, 10],
+                filename: fileName,
+                image: { type: "jpeg", quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" },
+                jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+                pagebreak: { mode: ["css", "legacy"], avoid: [".report-block", ".report-kpi", ".report-flow-step"] }
+              }).from(target).save();
+            } else {
+              window.print();
+            }
+          } finally {
+            pdfBtn.textContent = "Descargar PDF A4";
+            setTimeout(() => { document.title = previousTitle; }, 600);
+          }
+        });
+      }
+
+      const copyBtn = document.getElementById("copyReportInlineBtn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(state.lastReport || "");
+            copyBtn.textContent = "Narrativa copiada";
+            setTimeout(() => { copyBtn.textContent = "Copiar narrativa"; }, 1400);
+          } catch {
+            alert(state.lastReport || "Sin informe disponible.");
+          }
+        });
+      }
     }
 
     function renderGeneral(rows, metrics) {
@@ -1266,7 +1547,178 @@
     }
 
     function renderReport(rows, metrics) {
-      return section("Informe ejecutivo", "Resumen con lenguaje gerencial listo para copiar.", `<div class="report" id="reportText">${esc(buildReport(rows, metrics))}</div>`);
+      const from = el.fromDate.value || "inicio";
+      const to = el.toDate.value || "hoy";
+      const topProducts = groupByProduct(rows, order => order.totalMs, { average: true }).slice(0, 5);
+      const topCorrections = groupByProduct(rows, order => order.corrections + order.reformulations).slice(0, 5);
+      const topMachines = machineBars(rows).slice(0, 5);
+      return section("Informe gerencial PLs", "Documento A4 listo para imprimir o guardar como PDF.", `
+        <div class="print-actions no-print">
+          <button class="btn" id="copyReportInlineBtn" type="button">Copiar narrativa</button>
+          <button class="btn primary" id="downloadPdfBtn" type="button">Descargar PDF A4</button>
+        </div>
+        <article class="report-doc" id="printReport">
+          <header class="report-cover">
+            <div>
+              <div class="brand" style="margin-bottom:18px"><span class="brand-mark"></span><span>WESCO PINTURAS</span></div>
+              <h2>Informe de Trazabilidad y Control de PLs</h2>
+              <p class="lead" style="margin-top:14px">
+                Analisis del flujo operativo de PLs como producto intermedio: Materia Prima, Produccion,
+                Calidad y Mantenimiento. El objetivo es explicar donde se consume el tiempo, que productos
+                generan mayor variacion y que foco debe atacarse primero.
+              </p>
+            </div>
+            <aside class="report-meta">
+              <span>Periodo analizado</span>
+              <strong>${esc(from)} a ${esc(to)}</strong>
+              <span>Base de datos</span>
+              <strong>${esc(COLLECTION_NAME)}</strong>
+              <span>Generado</span>
+              <strong>${esc(fmtDate.format(new Date()))}</strong>
+            </aside>
+          </header>
+
+          <section class="report-block">
+            <h3>1. Resumen gerencial</h3>
+            <p>
+              En el periodo seleccionado se analizaron <b>${fmtNum(metrics.total)}</b> PL(s).
+              <b>${fmtNum(metrics.completed)}</b> se encuentran aprobados por Calidad y
+              <b>${fmtNum(metrics.active)}</b> siguen activos o pendientes. La lectura principal del sistema es
+              <b>${esc(metrics.decision.label)}</b>: ${esc(metrics.decision.text)}
+            </p>
+          </section>
+
+          <section class="report-kpis">
+            ${reportKpi(fmtNum(metrics.total), "PLs en el periodo")}
+            ${reportKpi(fmtNum(metrics.completed), "Aprobados por Calidad")}
+            ${reportKpi(fmtHours(metrics.avgTotalMs), "Tiempo total promedio")}
+            ${reportKpi(metrics.bottleneck.label, "Mayor consumo de tiempo")}
+            ${reportKpi(fmtHours(metrics.deadMs + metrics.reprocessMs), "Perdida visible")}
+          </section>
+
+          <section class="report-block">
+            <h3>2. Mapa del proceso</h3>
+            ${reportFlowDiagram(metrics)}
+          </section>
+
+          <section class="report-highlight">
+            <div class="report-block">
+              <h3>3. Tiempo promedio por area</h3>
+              ${reportBars(metrics.areaTimes, { showZero: true })}
+            </div>
+            <div class="report-block">
+              <h3>4. Distribucion diaria</h3>
+              ${reportBars(dailyBars(rows), { showZero: true })}
+            </div>
+          </section>
+
+          <section class="report-highlight">
+            <div class="report-block">
+              <h3>5. Productos con mayor tiempo</h3>
+              ${reportBars(topProducts.map(item => ({ label: item.label, value: item.value, display: fmtHours(item.value) })))}
+            </div>
+            <div class="report-block">
+              <h3>6. Calidad: correcciones y reformulaciones</h3>
+              ${reportBars(topCorrections.map(item => ({ label: item.label, value: item.value, display: `${fmtNum(item.value)} eventos` })))}
+            </div>
+          </section>
+
+          <section class="report-highlight">
+            <div class="report-block">
+              <h3>7. Mantenimiento</h3>
+              <p>
+                Se registraron <b>${fmtNum(metrics.allIssues.length)}</b> reporte(s) de mantenimiento.
+                <b>${fmtNum(metrics.openIssues.length)}</b> permanecen abiertos. El tiempo muerto acumulado es
+                <b>${fmtHours(metrics.deadMs)}</b>.
+              </p>
+              <div style="height:12px"></div>
+              ${reportBars(topMachines)}
+            </div>
+            <div class="report-block">
+              <h3>8. Hipotesis y foco recomendado</h3>
+              <p>${esc(rootCauseHypothesis(rows, metrics))}</p>
+              <ul class="report-list">
+                ${reportRecommendations(rows, metrics).map(item => `<li>${esc(item)}</li>`).join("")}
+              </ul>
+            </div>
+          </section>
+
+          <section class="report-block">
+            <h3>9. Trazabilidad por lote</h3>
+            <p>Detalle resumido de los ultimos PLs dentro del periodo seleccionado.</p>
+            <div style="height:12px"></div>
+            ${reportOrderTable(rows)}
+          </section>
+        </article>
+      `);
+    }
+
+    function reportKpi(value, label) {
+      return `<div class="report-kpi"><strong>${esc(value)}</strong><span>${esc(label)}</span></div>`;
+    }
+
+    function reportFlowDiagram(metrics) {
+      const steps = [
+        ["Materia Prima", "Preparacion, pesaje y traslado de insumos.", metrics.avgMpMs],
+        ["Traspaso", "Tiempo entre MP lista y recepcion en Sala de Control.", metrics.avgTransferMs],
+        ["Produccion", "Proceso en sala de control y SCADA.", metrics.avgProductionMs],
+        ["Calidad", "Analisis, correcciones y aprobacion final.", metrics.avgQualityMs]
+      ];
+      return `<div class="report-flow">${steps.map(([title, text, value]) => `
+        <div class="report-flow-step">
+          <strong>${esc(title)}</strong>
+          <span>${esc(text)}</span>
+          <b>${fmtHours(value)}</b>
+        </div>
+      `).join("")}</div>`;
+    }
+
+    function reportBars(items, options = {}) {
+      const clean = items.filter(item => options.showZero || Number(item.value) > 0);
+      if (!clean.length) return `<div class="empty">Sin datos suficientes para graficar.</div>`;
+      const max = Math.max(...clean.map(item => Number(item.value) || 0), 1);
+      return `<div class="report-bars">${clean.map(item => {
+        const width = Math.max(3, ((Number(item.value) || 0) / max) * 100);
+        return `
+          <div class="report-bar-row">
+            <div title="${esc(item.label)}">${esc(item.label)}</div>
+            <div class="report-bar-track"><div class="report-bar-fill" style="width:${width}%"></div></div>
+            <div>${item.display ?? fmtNum(item.value)}</div>
+          </div>
+        `;
+      }).join("")}</div>`;
+    }
+
+    function reportRecommendations(rows, metrics) {
+      const list = [];
+      if (!rows.length) return ["Completar registros para iniciar lectura gerencial del proceso."];
+      list.push(`Atacar primero ${metrics.bottleneck.label}, porque concentra el mayor tiempo promedio del flujo.`);
+      if (metrics.deadMs) list.push("Separar formalmente tiempo productivo y tiempo muerto asociado a mantenimiento.");
+      if (metrics.corrections || metrics.reformulations) list.push("Revisar productos con correcciones para identificar variabilidad de metodo, material o parametro.");
+      if (metrics.avgTransferMs > metrics.avgMpMs * .5) list.push("Medir coordinacion entre Materia Prima y Sala de Control por el peso del traspaso.");
+      if (!list.length) list.push("Mantener captura diaria y comparar tendencia por lote/producto.");
+      return list;
+    }
+
+    function reportOrderTable(rows) {
+      const body = rows.slice(0, 12).map(order => {
+        const st = stage(order);
+        return `
+          <tr>
+            <td><b>${esc(order.lot)}</b></td>
+            <td>${esc(order.product)}</td>
+            <td>${badge(st.label, st.badge)}</td>
+            <td>${fmtHours(order.mpMs)}</td>
+            <td>${fmtHours(order.productionMs)}</td>
+            <td>${fmtHours(order.qualityMs)}</td>
+            <td>${order.issues.length ? esc(`${order.issues.length} rep.`) : "0"}</td>
+          </tr>
+        `;
+      }).join("");
+      return `<div class="table-wrap"><table class="report-table">
+        <thead><tr><th>Lote</th><th>Producto</th><th>Estado</th><th>MP</th><th>Produccion</th><th>Calidad</th><th>Mant.</th></tr></thead>
+        <tbody>${body || `<tr><td colspan="7">Sin ordenes para el periodo seleccionado.</td></tr>`}</tbody>
+      </table></div>`;
     }
 
     function rootCauseHypothesis(rows, metrics) {
