@@ -3,95 +3,99 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboards Slurrys | WESCO</title>
+  <title>Dashboard PLs / Slurrys | WESCO</title>
   <style>
     :root {
       --blue: #123f8c;
       --blue-2: #2f57a6;
-      --blue-3: #eaf1ff;
+      --blue-soft: #eaf1ff;
       --yellow: #ffd200;
+      --yellow-soft: #fff7d6;
       --green: #0f9960;
       --green-soft: #e8f8ef;
       --red: #c9362b;
       --red-soft: #fff0ed;
       --orange: #d98500;
-      --orange-soft: #fff6df;
+      --orange-soft: #fff4dc;
       --ink: #09245a;
-      --muted: #526789;
-      --line: #cddbf2;
+      --muted: #5f7191;
+      --line: #d5e0f2;
       --bg: #eef3fa;
-      --card: #ffffff;
-      --shadow: 0 22px 55px rgba(18, 63, 140, 0.14);
-      --radius: 20px;
+      --card: rgba(255, 255, 255, .9);
+      --shadow: 0 22px 60px rgba(18, 63, 140, .12);
+      --radius: 24px;
     }
 
     * { box-sizing: border-box; }
 
     body {
+      min-height: 100vh;
       margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
       color: var(--ink);
       background:
-        radial-gradient(circle at top left, rgba(255, 210, 0, 0.15), transparent 26rem),
-        linear-gradient(135deg, #f8fbff 0%, var(--bg) 100%);
-      min-height: 100vh;
+        radial-gradient(circle at top left, rgba(255, 210, 0, .17), transparent 30rem),
+        radial-gradient(circle at top right, rgba(18, 63, 140, .10), transparent 34rem),
+        linear-gradient(135deg, #fbfcff 0%, var(--bg) 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, Helvetica, sans-serif;
     }
 
-    button, input, select {
-      font-family: inherit;
-    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
 
     .app {
-      width: min(1480px, calc(100vw - 32px));
+      width: min(1500px, calc(100vw - 32px));
       margin: 0 auto;
-      padding: 24px 0 34px;
+      padding: 22px 0 34px;
+    }
+
+    .hero, .filters, .nav, .section, .panel, .kpi {
+      border: 1px solid rgba(213, 224, 242, .95);
+      background: var(--card);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
     }
 
     .hero {
       display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 20px;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 22px;
       align-items: start;
-      padding: 26px;
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      background: rgba(255, 255, 255, 0.86);
-      box-shadow: var(--shadow);
+      padding: 28px;
+      border-radius: 30px;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 14px;
-      margin-bottom: 12px;
-      font-weight: 900;
-      letter-spacing: 0.02em;
+      margin-bottom: 14px;
       color: var(--blue);
       font-size: 24px;
+      font-weight: 950;
+      letter-spacing: .01em;
     }
 
     .brand-mark {
-      width: 44px;
+      width: 46px;
       height: 22px;
       border-radius: 5px;
-      background: linear-gradient(90deg, var(--yellow), #ffe263);
-      box-shadow: 11px 0 0 rgba(255, 210, 0, 0.65), 22px 0 0 rgba(255, 210, 0, 0.35);
+      background: linear-gradient(90deg, var(--yellow), #ffe36c);
+      box-shadow: 12px 0 0 rgba(255, 210, 0, .65), 24px 0 0 rgba(255, 210, 0, .32);
       transform: skewX(-8deg);
+      flex: 0 0 auto;
     }
 
-    h1 {
-      margin: 0;
-      font-size: clamp(30px, 4vw, 54px);
-      line-height: 1;
-      color: var(--blue);
-    }
+    h1, h2, h3 { margin: 0; color: var(--blue); letter-spacing: -.04em; }
+    h1 { font-size: clamp(34px, 5vw, 62px); line-height: .95; }
+    h2 { font-size: 27px; }
+    h3 { font-size: 20px; }
 
     .lead {
-      margin: 12px 0 0;
-      max-width: 860px;
+      max-width: 940px;
+      margin: 13px 0 0;
       color: var(--muted);
       font-size: 17px;
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     .hero-actions {
@@ -103,32 +107,17 @@
 
     .btn {
       border: 1px solid var(--line);
-      border-radius: 16px;
+      border-radius: 999px;
       background: #fff;
       color: var(--blue);
       font-weight: 900;
-      font-size: 16px;
-      padding: 13px 18px;
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      padding: 12px 17px;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
     }
 
-    .btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 14px 30px rgba(18, 63, 140, 0.16);
-    }
-
-    .btn.primary {
-      background: var(--blue);
-      color: #fff;
-      border-color: var(--blue);
-    }
-
-    .btn.yellow {
-      background: var(--yellow);
-      border-color: var(--yellow);
-      color: var(--ink);
-    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 14px 30px rgba(18, 63, 140, .16); }
+    .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn.yellow { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
 
     .status-line {
       display: flex;
@@ -142,12 +131,12 @@
       align-items: center;
       gap: 8px;
       padding: 9px 12px;
-      border-radius: 999px;
-      color: var(--muted);
-      background: #f4f8ff;
       border: 1px solid var(--line);
-      font-weight: 700;
+      border-radius: 999px;
+      background: #f7faff;
+      color: var(--muted);
       font-size: 13px;
+      font-weight: 750;
     }
 
     .dot {
@@ -155,375 +144,202 @@
       height: 10px;
       border-radius: 50%;
       background: var(--green);
-      box-shadow: 0 0 0 5px rgba(15, 153, 96, 0.12);
-    }
-
-    .filters,
-    .view-nav,
-    .section,
-    .panel {
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: rgba(255, 255, 255, 0.9);
-      box-shadow: 0 14px 34px rgba(18, 63, 140, 0.08);
+      box-shadow: 0 0 0 5px rgba(15, 153, 96, .12);
     }
 
     .filters {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 14px;
       padding: 18px;
       margin-top: 18px;
+      border-radius: var(--radius);
     }
 
     label {
       display: block;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
       margin-bottom: 7px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: .06em;
     }
 
     input, select {
       width: 100%;
       border: 1px solid var(--line);
-      border-radius: 14px;
+      border-radius: 16px;
       background: #fff;
       color: var(--ink);
       padding: 12px 13px;
-      font-size: 16px;
       outline: none;
       text-transform: uppercase;
+      font-weight: 700;
     }
 
     input:focus, select:focus {
       border-color: var(--blue-2);
-      box-shadow: 0 0 0 4px rgba(47, 87, 166, 0.13);
+      box-shadow: 0 0 0 4px rgba(47, 87, 166, .13);
     }
 
-    .view-nav {
+    .nav {
       display: flex;
       gap: 10px;
       overflow-x: auto;
       padding: 12px;
       margin-top: 18px;
+      border-radius: var(--radius);
     }
 
     .nav-btn {
       flex: 0 0 auto;
       border: 1px solid transparent;
+      border-radius: 999px;
       background: #f4f8ff;
       color: var(--blue);
-      border-radius: 15px;
       padding: 12px 16px;
-      font-size: 15px;
-      font-weight: 900;
-      cursor: pointer;
+      font-weight: 950;
     }
 
     .nav-btn.active {
-      color: #fff;
       background: var(--blue);
-      box-shadow: 0 10px 22px rgba(18, 63, 140, 0.18);
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(18, 63, 140, .18);
     }
 
-    #content {
-      margin-top: 18px;
-    }
+    #content { margin-top: 18px; }
 
     .section {
-      padding: 20px;
+      padding: 21px;
       margin-bottom: 18px;
+      border-radius: var(--radius);
     }
 
     .section-head {
       display: flex;
       justify-content: space-between;
-      align-items: start;
-      gap: 16px;
-      margin-bottom: 16px;
+      align-items: flex-start;
+      gap: 18px;
+      margin-bottom: 17px;
     }
-
-    h2, h3 {
-      margin: 0;
-      color: var(--blue);
-    }
-
-    h2 { font-size: 26px; }
-    h3 { font-size: 20px; }
 
     .subtitle {
-      margin: 6px 0 0;
+      margin: 7px 0 0;
       color: var(--muted);
-      line-height: 1.35;
+      line-height: 1.45;
     }
 
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 14px;
+      gap: 12px;
     }
 
     .kpi {
-      position: relative;
-      overflow: hidden;
-      min-height: 118px;
-      padding: 18px;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: linear-gradient(180deg, #fff 0%, #f9fbff 100%);
-    }
-
-    .kpi::after {
-      content: "";
-      position: absolute;
-      right: -22px;
-      top: -24px;
-      width: 82px;
-      height: 82px;
-      border-radius: 999px;
-      background: rgba(255, 210, 0, 0.18);
+      min-height: 122px;
+      padding: 16px;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(18, 63, 140, .08);
     }
 
     .kpi strong {
-      position: relative;
-      z-index: 1;
       display: block;
       color: var(--blue);
-      font-size: 32px;
+      font-size: clamp(25px, 3vw, 37px);
       line-height: 1;
-      margin-bottom: 8px;
+      letter-spacing: -.05em;
     }
 
     .kpi span {
-      position: relative;
-      z-index: 1;
       display: block;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.25;
-    }
-
-    .kpi.good::after { background: rgba(15, 153, 96, 0.14); }
-    .kpi.warn::after { background: rgba(255, 210, 0, 0.24); }
-    .kpi.bad::after { background: rgba(201, 54, 43, 0.12); }
-
-    .flow {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
       margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.3;
     }
 
-    .flow-step {
-      position: relative;
-      padding: 18px;
-      min-height: 162px;
-      border-radius: 18px;
+    .kpi.good { border-color: #bfe6cf; background: linear-gradient(180deg, #fff, var(--green-soft)); }
+    .kpi.warn { border-color: #ffe4a3; background: linear-gradient(180deg, #fff, var(--yellow-soft)); }
+    .kpi.bad { border-color: #ffd0cc; background: linear-gradient(180deg, #fff, var(--red-soft)); }
+
+    .decision-card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      align-items: center;
+      padding: 20px;
       border: 1px solid var(--line);
-      background: #fff;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #fff, #f7faff);
     }
 
-    .flow-step:not(:last-child)::after {
-      content: "";
-      position: absolute;
-      right: -14px;
-      top: 50%;
-      width: 22px;
-      height: 22px;
-      transform: translateY(-50%) rotate(45deg);
-      border-top: 4px solid var(--yellow);
-      border-right: 4px solid var(--yellow);
-      z-index: 2;
-    }
-
-    .flow-step .icon {
-      width: 46px;
-      height: 46px;
+    .decision-badge {
       display: grid;
       place-items: center;
-      border-radius: 16px;
-      background: var(--blue-3);
-      color: var(--blue);
-      font-size: 24px;
-      font-weight: 900;
-      margin-bottom: 12px;
+      width: 92px;
+      height: 92px;
+      border-radius: 28px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 950;
+      text-align: center;
+      line-height: 1.1;
+      box-shadow: 0 18px 36px rgba(18, 63, 140, .2);
     }
 
-    .flow-step strong {
-      display: block;
-      color: var(--blue);
-      font-size: 19px;
-      margin-bottom: 7px;
-    }
+    .decision-card h3 { font-size: 28px; }
+    .decision-card p { margin: 8px 0 0; color: var(--muted); line-height: 1.45; }
 
-    .flow-step span {
-      color: var(--muted);
-      line-height: 1.35;
-    }
-
-    .flow-step.active {
-      border-color: #95c9ac;
-      background: var(--green-soft);
-    }
-
-    .flow-step.warn {
-      border-color: #f0c66a;
-      background: var(--orange-soft);
-    }
-
-    .flow-step.bad {
-      border-color: #efb2ad;
-      background: var(--red-soft);
-    }
-
-    .area-grid {
+    .grid-2, .grid-3, .grid-4 {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
       gap: 14px;
     }
 
-    .area-card {
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      background: #fff;
-      padding: 18px;
-      min-height: 210px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .area-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 18px;
-      font-weight: 900;
-      color: var(--blue);
-    }
-
-    .area-icon {
-      width: 42px;
-      height: 42px;
-      display: grid;
-      place-items: center;
-      border-radius: 15px;
-      background: var(--blue-3);
-      color: var(--blue);
-      font-weight: 900;
-      font-size: 22px;
-    }
-
-    .mini-kpis {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .mini {
-      padding: 10px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: #f8fbff;
-    }
-
-    .mini strong {
-      display: block;
-      color: var(--blue);
-      font-size: 22px;
-      margin-bottom: 3px;
-    }
-
-    .mini span {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.15;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
     .panel {
-      padding: 18px;
+      padding: 17px;
+      border-radius: 21px;
+      box-shadow: 0 12px 30px rgba(18, 63, 140, .08);
     }
 
-    .bars {
-      display: grid;
-      gap: 13px;
-      margin-top: 16px;
-    }
+    .panel h3 { margin-bottom: 10px; }
 
+    .bar-list { display: grid; gap: 12px; }
     .bar-row {
       display: grid;
-      grid-template-columns: minmax(120px, 190px) 1fr minmax(58px, auto);
+      grid-template-columns: minmax(130px, 220px) 1fr auto;
       gap: 12px;
       align-items: center;
-    }
-
-    .bar-label {
-      font-weight: 900;
-      font-size: 14px;
       color: var(--ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 13px;
+      font-weight: 850;
     }
 
+    .bar-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .bar-track {
       height: 18px;
-      border-radius: 999px;
-      background: #eaf0f8;
       overflow: hidden;
+      border-radius: 999px;
+      background: #edf3fb;
     }
 
     .bar-fill {
       height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--blue-2), #88a3dd);
       min-width: 3px;
+      border-radius: inherit;
+      background: var(--blue);
     }
 
-    .bar-fill.yellow {
-      background: linear-gradient(90deg, var(--yellow), #ffe46f);
-    }
-
-    .bar-fill.green {
-      background: linear-gradient(90deg, var(--green), #74d19b);
-    }
-
-    .bar-fill.red {
-      background: linear-gradient(90deg, var(--red), #ef8278);
-    }
-
-    .bar-value {
-      font-size: 13px;
-      color: var(--muted);
-      font-weight: 900;
-      text-align: right;
-      white-space: nowrap;
-    }
-
-    .empty {
-      border: 1px dashed var(--line);
-      color: var(--muted);
-      border-radius: 16px;
-      padding: 24px;
-      text-align: center;
-      font-weight: 800;
-      background: #f8fbff;
-    }
+    .bar-fill.yellow { background: var(--yellow); }
+    .bar-fill.green { background: var(--green); }
+    .bar-fill.red { background: var(--red); }
+    .bar-fill.orange { background: var(--orange); }
+    .bar-value { color: var(--muted); font-weight: 900; text-align: right; }
 
     .table-wrap {
       overflow-x: auto;
@@ -535,176 +351,103 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 980px;
+      min-width: 920px;
+      font-size: 13px;
+    }
+
+    thead { background: var(--blue); color: #fff; }
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid #e8eef8;
+      text-align: left;
+      vertical-align: top;
     }
 
     th {
-      text-align: left;
-      color: #fff;
-      background: var(--blue-2);
-      padding: 13px 14px;
-      font-size: 13px;
+      font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: .04em;
     }
 
-    td {
-      padding: 14px;
-      border-top: 1px solid #e2e9f5;
-      vertical-align: top;
-      color: var(--ink);
-    }
-
-    .lot {
-      color: var(--blue);
-      font-weight: 900;
-      font-size: 17px;
-    }
-
-    .muted { color: var(--muted); }
+    tbody tr:nth-child(even) { background: #fbfdff; }
 
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 7px 10px;
+      gap: 7px;
       border-radius: 999px;
-      font-weight: 900;
-      font-size: 12px;
+      padding: 6px 10px;
+      background: var(--blue-soft);
       color: var(--blue);
-      background: var(--blue-3);
-      white-space: nowrap;
+      font-size: 11px;
+      font-weight: 950;
+      text-transform: uppercase;
     }
 
-    .badge.good {
-      color: var(--green);
-      background: var(--green-soft);
-    }
+    .badge.good { background: var(--green-soft); color: var(--green); }
+    .badge.warn { background: var(--yellow-soft); color: #8a6900; }
+    .badge.bad { background: var(--red-soft); color: var(--red); }
 
-    .badge.warn {
-      color: #8a6200;
-      background: var(--orange-soft);
-    }
-
-    .badge.bad {
-      color: var(--red);
-      background: var(--red-soft);
-    }
-
-    .timeline {
+    .flow {
       display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
     }
 
-    .time-item {
-      display: grid;
-      grid-template-columns: 120px 1fr auto;
-      gap: 12px;
-      align-items: center;
-      padding: 12px;
+    .flow-step {
+      padding: 16px;
       border: 1px solid var(--line);
-      border-radius: 15px;
-      background: #f8fbff;
+      border-radius: 20px;
+      background: #fff;
     }
 
-    .time-node {
-      font-weight: 900;
-      color: var(--blue);
-    }
+    .flow-step.active { border-color: #ffe09a; background: linear-gradient(180deg, #fff, #fff8e2); }
+    .flow-step.done { border-color: #bfe6cf; background: linear-gradient(180deg, #fff, #ecf9f1); }
+    .flow-step strong { display: block; color: var(--blue); font-size: 18px; margin-bottom: 7px; }
+    .flow-step span { color: var(--muted); line-height: 1.35; font-size: 13px; }
 
     .report {
-      white-space: pre-wrap;
-      border: 1px solid var(--line);
-      border-radius: 18px;
       padding: 18px;
-      background: #f8fbff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #f7faff;
       color: var(--ink);
-      line-height: 1.45;
-      max-height: 420px;
-      overflow: auto;
+      line-height: 1.55;
+      white-space: pre-wrap;
     }
 
-    .improvement-hero {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 18px;
-    }
-
-    .signal {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 14px;
-      align-items: start;
-      padding: 16px;
-      border-radius: 18px;
-      border: 1px solid var(--line);
-      background: #fff;
-    }
-
-    .signal-mark {
-      width: 44px;
-      height: 44px;
-      border-radius: 15px;
-      display: grid;
-      place-items: center;
-      color: #fff;
-      background: var(--blue);
-      font-weight: 900;
-      font-size: 22px;
-    }
-
-    .signal h3 {
-      margin-bottom: 5px;
-    }
-
-    .loss-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
-
-    .loss {
-      padding: 16px;
-      border-radius: 18px;
-      border: 1px solid var(--line);
-      background: #fff;
-    }
-
-    .loss strong {
-      display: block;
-      font-size: 26px;
-      color: var(--blue);
-      margin-bottom: 5px;
-    }
-
-    .loss span {
+    .empty {
+      padding: 24px;
+      text-align: center;
       color: var(--muted);
-      line-height: 1.3;
+      font-weight: 850;
+      border: 1px dashed var(--line);
+      border-radius: 18px;
+      background: #fbfdff;
     }
 
     .footer-note {
+      margin-top: 20px;
       color: var(--muted);
+      font-size: 12px;
       text-align: right;
-      margin-top: 12px;
       font-weight: 800;
     }
 
-    @media (max-width: 1180px) {
-      .filters { grid-template-columns: repeat(3, 1fr); }
-      .kpi-grid, .flow, .area-grid { grid-template-columns: repeat(2, 1fr); }
-      .grid-2, .improvement-hero { grid-template-columns: 1fr; }
-      .grid-3, .loss-grid { grid-template-columns: repeat(2, 1fr); }
-      .hero { grid-template-columns: 1fr; }
-      .hero-actions { justify-content: flex-start; }
-      .flow-step::after { display: none; }
+    @media (max-width: 1100px) {
+      .hero, .filters { grid-template-columns: 1fr 1fr; }
+      .kpi-grid, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2, .grid-3, .flow { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 720px) {
-      .app { width: min(100vw - 18px, 1480px); padding-top: 10px; }
-      .hero, .section, .panel { padding: 16px; }
-      .filters, .kpi-grid, .flow, .area-grid, .grid-3, .loss-grid { grid-template-columns: 1fr; }
+      .app { width: min(100vw - 18px, 1500px); padding-top: 10px; }
+      .hero, .filters { grid-template-columns: 1fr; padding: 16px; }
+      .section, .panel { padding: 15px; }
+      .kpi-grid { grid-template-columns: 1fr; }
       .bar-row { grid-template-columns: 1fr; }
       .bar-value { text-align: left; }
-      .time-item { grid-template-columns: 1fr; }
+      .decision-card { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -713,25 +456,25 @@
     <section class="hero">
       <div>
         <div class="brand"><span class="brand-mark"></span><span>WESCO PINTURAS</span></div>
-        <h1>Dashboards Slurrys</h1>
+        <h1>Dashboard PLs / Slurrys</h1>
         <p class="lead">
-          Tablero operativo y gerencial para la trazabilidad completa de la produccion de Slurrys:
-          I+D, Materia Prima, Sala de Control, Calidad y Mantenimiento.
+          Tablero gerencial para responder si Wesco esta produciendo lo que puede, si Pintulac puede vender mas,
+          y donde esta el cuello de botella real: Materia Prima, Produccion, Calidad o Mantenimiento.
         </p>
         <div class="status-line">
           <span class="chip"><span class="dot"></span><span id="connectionState">Conectando Firebase...</span></span>
-          <span class="chip">Base: <strong id="sourceLabel">slurrys_ordenes</strong></span>
+          <span class="chip">Base: <strong>slurrys_ordenes</strong></span>
           <span class="chip">Actualizado: <strong id="updatedAt">-</strong></span>
         </div>
       </div>
       <div class="hero-actions">
         <button class="btn" id="refreshBtn" type="button">Actualizar</button>
         <button class="btn yellow" id="copyReportBtn" type="button">Copiar informe</button>
-        <button class="btn primary" type="button" onclick="location.href='index.html'">Dashboard I+D</button>
+        <button class="btn primary" type="button" onclick="location.href='index.html'">Inicio dashboards</button>
       </div>
     </section>
 
-    <section class="filters" aria-label="Filtros del dashboard">
+    <section class="filters" aria-label="Filtros">
       <div>
         <label for="fromDate">Desde</label>
         <input id="fromDate" type="date" />
@@ -745,37 +488,35 @@
         <select id="statusFilter">
           <option value="all">Todos</option>
           <option value="active">Activos / pendientes</option>
-          <option value="approved">Aprobados</option>
-          <option value="issue">Con mantenimiento</option>
-          <option value="quality">En calidad</option>
-        </select>
-      </div>
-      <div>
-        <label for="areaFilter">Area actual</label>
-        <select id="areaFilter">
-          <option value="all">Todas</option>
-          <option value="id">I+D</option>
-          <option value="mp">Materia Prima</option>
-          <option value="sc">Sala de Control</option>
-          <option value="quality">Calidad</option>
-          <option value="maintenance">Mantenimiento</option>
+          <option value="completed">Completados</option>
+          <option value="issues">Con problemas</option>
+          <option value="reprocess">Con correcciones</option>
         </select>
       </div>
       <div>
         <label for="searchInput">Buscar lote / producto</label>
         <input id="searchInput" type="search" placeholder="LOTE O PRODUCTO" />
       </div>
+      <div>
+        <label for="demandInput">Demanda diaria Pintulac</label>
+        <input id="demandInput" type="number" min="1" step="1" />
+      </div>
+      <div>
+        <label for="shiftHoursInput">Horas disponibles / dia</label>
+        <input id="shiftHoursInput" type="number" min="1" step="0.5" />
+      </div>
     </section>
 
-    <nav class="view-nav" aria-label="Vistas del dashboard">
+    <nav class="nav" aria-label="Vistas">
       <button class="nav-btn active" data-view="general" type="button">General</button>
-      <button class="nav-btn" data-view="id" type="button">I+D</button>
+      <button class="nav-btn" data-view="capacity" type="button">Capacidad</button>
       <button class="nav-btn" data-view="mp" type="button">Materia Prima</button>
-      <button class="nav-btn" data-view="sc" type="button">Sala de Control</button>
+      <button class="nav-btn" data-view="production" type="button">Produccion / OEE</button>
       <button class="nav-btn" data-view="quality" type="button">Calidad</button>
       <button class="nav-btn" data-view="maintenance" type="button">Mantenimiento</button>
       <button class="nav-btn" data-view="improvement" type="button">Mejora Continua</button>
       <button class="nav-btn" data-view="orders" type="button">Ordenes</button>
+      <button class="nav-btn" data-view="report" type="button">Informe</button>
     </nav>
 
     <div id="content"></div>
@@ -797,6 +538,8 @@
 
     const COLLECTION_NAME = "slurrys_ordenes";
     const RECORD_TYPES = ["pls_production_order", "pls_order"];
+    const PARAMS_KEY = "wesco_pls_dashboard_params_v1";
+
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
@@ -804,8 +547,8 @@
       orders: [],
       view: "general",
       unsubscribe: null,
-      report: "",
-      lastUpdated: null
+      lastReport: "",
+      params: loadParams()
     };
 
     const el = {
@@ -813,24 +556,29 @@
       fromDate: document.getElementById("fromDate"),
       toDate: document.getElementById("toDate"),
       statusFilter: document.getElementById("statusFilter"),
-      areaFilter: document.getElementById("areaFilter"),
       searchInput: document.getElementById("searchInput"),
+      demandInput: document.getElementById("demandInput"),
+      shiftHoursInput: document.getElementById("shiftHoursInput"),
       connectionState: document.getElementById("connectionState"),
       updatedAt: document.getElementById("updatedAt"),
       refreshBtn: document.getElementById("refreshBtn"),
       copyReportBtn: document.getElementById("copyReportBtn")
     };
 
-    const AREA_META = {
-      id: { title: "I+D", icon: "ID", text: "Revision y aprobacion de ordenes para liberar a Materia Prima." },
-      mp: { title: "Materia Prima", icon: "MP", text: "Recepcion, preparacion, pesaje y transporte de insumos." },
-      sc: { title: "Sala de Control", icon: "SC", text: "Produccion en SCADA y envio de muestra a Calidad." },
-      quality: { title: "Calidad", icon: "Q", text: "Analisis, correcciones y aprobacion final del producto." },
-      maintenance: { title: "Mantenimiento", icon: "MT", text: "Problemas reportados por Materia Prima y Sala de Control." }
-    };
-
     const fmtDate = new Intl.DateTimeFormat("es-EC", { dateStyle: "short", timeStyle: "short" });
     const fmtDay = new Intl.DateTimeFormat("es-EC", { weekday: "short", day: "2-digit", month: "2-digit" });
+
+    function loadParams() {
+      try {
+        return { demand: 8, shiftHours: 8, parallel: 1, ...JSON.parse(localStorage.getItem(PARAMS_KEY) || "{}") };
+      } catch {
+        return { demand: 8, shiftHours: 8, parallel: 1 };
+      }
+    }
+
+    function saveParams() {
+      localStorage.setItem(PARAMS_KEY, JSON.stringify(state.params));
+    }
 
     function todayISO() {
       const d = new Date();
@@ -863,9 +611,7 @@
       return db.getTime() - da.getTime();
     }
 
-    function hours(ms) {
-      return ms / 36e5;
-    }
+    function hours(ms) { return ms / 36e5; }
 
     function fmtHours(ms) {
       const h = hours(ms);
@@ -879,8 +625,8 @@
     }
 
     function fmtPct(value) {
-      const n = Number(value) || 0;
-      return `${Math.round(n)}%`;
+      const n = Math.max(0, Math.min(100, Number(value) || 0));
+      return `${n.toFixed(0)}%`;
     }
 
     function fmtTime(value) {
@@ -898,7 +644,12 @@
     }
 
     function lastOf(...values) {
-      return values.find(Boolean) || "";
+      return values.find(value => value !== undefined && value !== null && value !== "") || "";
+    }
+
+    function includesAny(text, words) {
+      const clean = String(text || "").toUpperCase();
+      return words.some(word => clean.includes(word));
     }
 
     function inferMachine(issue) {
@@ -913,7 +664,7 @@
         ["DISPERSOR", ["DISPERSOR", "DISPERSORES"]],
         ["MEZCLADOR", ["MEZCLADOR", "MEZCLADORA", "MIXER"]],
         ["TANQUE", ["TANQUE", "TANQUES"]],
-        ["SCADA", ["SCADA", "PANTALLA", "PLC"]],
+        ["SCADA", ["SCADA", "PLC", "PANTALLA"]],
         ["COMPRESOR", ["COMPRESOR", "COMPRESORA"]],
         ["ENVASADORA", ["ENVASADORA", "ENVASADO"]]
       ];
@@ -924,25 +675,44 @@
     function normalizeIssue(issue, order) {
       const reportedAt = lastOf(issue.reportedAt, issue.createdAt, issue.time);
       const closedAt = lastOf(issue.validatedAt, issue.resolvedAt, issue.closedAt);
-      const status = String(issue.status || "").toLowerCase();
-      const open = !closedAt && status !== "solucionado" && status !== "closed";
+      const status = String(issue.status || "").toUpperCase();
+      const open = !closedAt && !["SOLUCIONADO", "VALIDADO", "CLOSED", "CERRADO"].includes(status);
       const end = closedAt || (open ? new Date().toISOString() : "");
+      const area = String(issue.area || issue.sourceArea || "").toUpperCase();
       return {
-        area: issue.area || issue.sourceArea || order.currentArea || "-",
-        reason: issue.reason || issue.motivo || issue.detail || issue.description || "-",
+        area,
+        areaGroup: area.includes("MATERIA") || area === "MP" ? "MATERIA PRIMA" : "PRODUCCION",
+        reason: String(issue.reason || issue.motivo || issue.detail || issue.description || "-").toUpperCase(),
         machine: inferMachine(issue),
         reportedAt,
         closedAt,
         open,
-        deadMs: reportedAt && end ? msBetween(reportedAt, end) : 0
+        deadMs: reportedAt && end ? msBetween(reportedAt, end) : 0,
+        lot: order.lot || order.lote || "-",
+        product: order.product || order.producto || "-"
+      };
+    }
+
+    function normalizeDecision(decision) {
+      const raw = String(decision.type || decision.decision || decision.result || "").toUpperCase();
+      const decidedAt = lastOf(decision.decidedAt, decision.createdAt, decision.time);
+      return {
+        raw,
+        kind: raw.includes("REFORM") ? "REFORMULACION" : raw.includes("CORRE") ? "CORRECCION" : raw.includes("APROB") ? "APROBACION" : raw || "DECISION",
+        startedAt: decision.startedAt || "",
+        decidedAt,
+        durationMs: Number(decision.durationMs || 0),
+        responsible: String(decision.responsible || "").toUpperCase(),
+        situation: String(decision.situation || "").toUpperCase(),
+        action: String(decision.action || "").toUpperCase()
       };
     }
 
     function normalizeOrder(raw, id) {
-      const idArea = raw.idArea || raw.id || {};
       const mp = raw.rawMaterial || raw.mp || {};
       const sc = raw.controlRoom || raw.sc || {};
       const quality = raw.quality || {};
+      const decisions = Array.isArray(quality.decisions) ? quality.decisions.map(normalizeDecision) : [];
       const issuesRaw = Array.isArray(raw.maintenanceIssues)
         ? raw.maintenanceIssues
         : Array.isArray(raw.issues)
@@ -951,93 +721,96 @@
             ? raw.maintenance
             : [];
 
-      const receivedAt = lastOf(idArea.receivedAt, raw.idReceivedAt, raw.createdAt, raw.timestamp);
-      const reviewAt = lastOf(idArea.reviewedAt, idArea.decisionAt, raw.idReviewedAt);
-      const idApprovedAt = lastOf(idArea.approvedAt, raw.idApprovedAt);
-      const mpReceivedAt = lastOf(mp.receivedAt, raw.mpReceivedAt);
-      const suppliesReadyAt = lastOf(mp.suppliesReadyAt, raw.suppliesReadyAt);
-      const mpSentAt = lastOf(mp.sentToControlAt, mp.sentControlAt, mp.sentAt, raw.mpSentAt);
+      const registeredAt = lastOf(raw.createdAt, raw.timestamp);
+      const mpStartedAt = lastOf(mp.receivedAt, raw.mpReceivedAt);
+      const mpReadyAt = lastOf(mp.suppliesReadyAt, raw.suppliesReadyAt, mp.sentControlAt);
+      const mpSentAt = lastOf(mp.sentControlAt, mp.sentToControlAt, raw.mpSentAt, mpReadyAt);
       const scReceivedAt = lastOf(sc.receivedAt, raw.scReceivedAt);
-      const productionStartedAt = lastOf(sc.productionStartedAt, raw.scStartedAt, raw.scStarted);
-      const productionReadyAt = lastOf(sc.productionReadyAt, raw.productionReadyAt);
-      const sentQualityAt = lastOf(sc.sentQualityAt, sc.sampleSentAt, raw.scSampleSent, raw.sentQualityAt);
-      const qualityReceivedAt = lastOf(quality.receivedAt, raw.qualityReceivedAt, sentQualityAt);
+      const productionStartedAt = lastOf(sc.productionStartedAt, raw.scStartedAt);
+      const sentQualityAt = lastOf(sc.sentQualityAt, sc.sampleSentAt, raw.sentQualityAt);
+      const qualityReceivedAt = lastOf(quality.receivedAt, quality.lastReceivedAt, raw.qualityReceivedAt, sentQualityAt);
       const qualityApprovedAt = lastOf(quality.approvedAt, raw.qualityApprovedAt, raw.finalApprovedAt);
-      const decisions = Array.isArray(quality.decisions) ? quality.decisions : [];
-      const corrections = decisions.filter(d => String(d.type || d.decision || "").toLowerCase().includes("corre")).length;
-      const reformulations = decisions.filter(d => String(d.type || d.decision || "").toLowerCase().includes("reform")).length;
-      const issues = issuesRaw.map(issue => normalizeIssue(issue, raw));
-      const openIssues = issues.filter(issue => issue.open);
 
-      const createdAt = lastOf(raw.createdAt, receivedAt, idApprovedAt, mpReceivedAt, scReceivedAt);
-      const product = lastOf(raw.product, raw.producto, raw.productName, raw.nombreProducto);
-      const lot = lastOf(raw.lot, raw.lote, raw.orderNumber, raw.orden);
-      const type = lastOf(raw.type, raw.tipo, raw.productType, "SLURRY");
+      const lot = String(lastOf(raw.lot, raw.lote, raw.orderNumber, raw.orden, id) || "-").toUpperCase();
+      const product = String(lastOf(raw.product, raw.producto, raw.productName, raw.nombreProducto) || "-").toUpperCase();
+      const type = String(lastOf(raw.type, raw.tipo, raw.productType, "SLURRY") || "SLURRY").toUpperCase();
+      const createdAt = lastOf(registeredAt, mpStartedAt, mpSentAt, scReceivedAt, productionStartedAt, qualityReceivedAt);
+      const issues = issuesRaw.map(issue => normalizeIssue(issue, { lot, product }));
 
-      const idMs = msBetween(receivedAt, idApprovedAt);
-      const mpPrepMs = msBetween(mpReceivedAt, suppliesReadyAt);
-      const mpTotalMs = msBetween(mpReceivedAt, mpSentAt);
-      const scRunMs = msBetween(productionStartedAt || scReceivedAt, productionReadyAt || sentQualityAt);
-      const scTotalMs = msBetween(scReceivedAt, sentQualityAt);
+      const correctionDecisions = decisions.filter(item => item.kind === "CORRECCION");
+      const reformulationDecisions = decisions.filter(item => item.kind === "REFORMULACION");
+      const reprocessMs = decisions
+        .filter(item => item.kind === "CORRECCION" || item.kind === "REFORMULACION")
+        .reduce((sum, item) => sum + Number(item.durationMs || 0), 0);
+
+      const mpMs = msBetween(mpStartedAt, mpSentAt);
+      const transferMs = msBetween(mpSentAt, scReceivedAt);
+      const productionEnd = lastOf(sentQualityAt, qualityReceivedAt);
+      const productionMs = msBetween(productionStartedAt, productionEnd);
       const qualityMs = msBetween(qualityReceivedAt, qualityApprovedAt);
-      const totalMs = msBetween(receivedAt, qualityApprovedAt);
-      const maintenanceMs = issues.reduce((total, issue) => total + issue.deadMs, 0);
-      const idAdjustments = Array.isArray(idArea.adjustments)
-        ? idArea.adjustments.length
-        : (Number(idArea.adjustments ?? raw.adjustments ?? raw.reformulations ?? 0) || 0);
+      const totalMs = msBetween(lastOf(registeredAt, mpStartedAt), qualityApprovedAt);
+      const deadMs = issues.reduce((sum, issue) => sum + issue.deadMs, 0);
+      const productiveMs = Math.max(0, productionMs - deadMs);
 
       return {
         docId: id,
         recordType: raw.recordType || "",
+        lot,
+        product,
+        type,
         createdAt,
-        date: isoDate(createdAt || receivedAt),
-        lot: String(lot || "-").toUpperCase(),
-        product: String(product || "-").toUpperCase(),
-        type: String(type || "SLURRY").toUpperCase(),
-        receivedAt,
-        reviewAt,
-        idApprovedAt,
-        mpReceivedAt,
-        suppliesReadyAt,
+        date: isoDate(createdAt),
+        registeredAt,
+        mpStartedAt,
+        mpReadyAt,
         mpSentAt,
         scReceivedAt,
         productionStartedAt,
-        productionReadyAt,
         sentQualityAt,
         qualityReceivedAt,
         qualityApprovedAt,
-        qualityDecisions: decisions,
-        corrections,
-        qualityReformulations: reformulations,
+        decisions,
+        corrections: correctionDecisions.length,
+        reformulations: reformulationDecisions.length,
+        reprocessMs,
         issues,
-        openIssues,
-        idAdjustments,
-        idMs,
-        mpPrepMs,
-        mpTotalMs,
-        scRunMs,
-        scTotalMs,
+        openIssues: issues.filter(issue => issue.open),
+        mpMs,
+        transferMs,
+        productionMs,
+        productiveMs,
         qualityMs,
         totalMs,
-        maintenanceMs,
+        deadMs,
         raw
       };
     }
 
     function stage(order) {
-      if (order.qualityApprovedAt) return { key: "approved", area: "quality", label: "APROBADO", badge: "good" };
-      if (order.qualityReceivedAt || order.sentQualityAt) return { key: "quality", area: "quality", label: "CALIDAD", badge: "warn" };
-      if (order.productionReadyAt) return { key: "sc-ready", area: "sc", label: "PRODUCCION LISTA", badge: "good" };
-      if (order.productionStartedAt || order.scReceivedAt) return { key: "sc", area: "sc", label: "PRODUCCION", badge: "warn" };
-      if (order.mpSentAt) return { key: "wait-sc", area: "sc", label: "ESPERA SALA", badge: "warn" };
-      if (order.mpReceivedAt || order.suppliesReadyAt) return { key: "mp", area: "mp", label: "MATERIA PRIMA", badge: "warn" };
-      if (order.idApprovedAt) return { key: "wait-mp", area: "mp", label: "ESPERA MP", badge: "warn" };
-      return { key: "id", area: "id", label: "I+D", badge: "warn" };
+      if (order.qualityApprovedAt) return { area: "COMPLETADO", label: "APROBADO", badge: "good" };
+      if (order.qualityReceivedAt || order.sentQualityAt) return { area: "CALIDAD", label: "CALIDAD", badge: "warn" };
+      if (order.productionStartedAt || order.scReceivedAt) return { area: "PRODUCCION", label: "PRODUCCION", badge: "warn" };
+      if (order.mpSentAt) return { area: "TRASPASO", label: "ESPERA SALA", badge: "warn" };
+      if (order.mpStartedAt) return { area: "MATERIA PRIMA", label: "MATERIA PRIMA", badge: "warn" };
+      return { area: "MATERIA PRIMA", label: "REGISTRADO", badge: "warn" };
+    }
+
+    function avgMs(values) {
+      const clean = values.filter(value => Number(value) > 0);
+      if (!clean.length) return 0;
+      return clean.reduce((a, b) => a + b, 0) / clean.length;
+    }
+
+    function percentile(values, p) {
+      const clean = values.filter(value => Number(value) > 0).sort((a, b) => a - b);
+      if (!clean.length) return 0;
+      const idx = Math.min(clean.length - 1, Math.floor(clean.length * p));
+      return clean[idx];
     }
 
     function withinDate(order, from, to) {
       if (!from && !to) return true;
-      const date = order.date || isoDate(order.receivedAt);
+      const date = order.date;
       if (!date) return true;
       if (from && date < from) return false;
       if (to && date > to) return false;
@@ -1048,159 +821,134 @@
       const from = el.fromDate.value;
       const to = el.toDate.value;
       const status = el.statusFilter.value;
-      const area = el.areaFilter.value;
-      const q = el.searchInput.value.trim().toUpperCase();
-
+      const search = el.searchInput.value.trim().toUpperCase();
       return state.orders.filter(order => {
         if (!withinDate(order, from, to)) return false;
-        const st = stage(order);
-        if (area !== "all" && st.area !== area) return false;
         if (status === "active" && order.qualityApprovedAt) return false;
-        if (status === "approved" && !order.qualityApprovedAt) return false;
-        if (status === "issue" && order.issues.length === 0) return false;
-        if (status === "quality" && st.area !== "quality") return false;
-        if (q && !`${order.lot} ${order.product} ${order.type}`.includes(q)) return false;
+        if (status === "completed" && !order.qualityApprovedAt) return false;
+        if (status === "issues" && !order.issues.length) return false;
+        if (status === "reprocess" && !order.corrections && !order.reformulations) return false;
+        if (search && !`${order.lot} ${order.product} ${order.type}`.includes(search)) return false;
         return true;
       }).sort((a, b) => (asDate(b.createdAt)?.getTime() || 0) - (asDate(a.createdAt)?.getTime() || 0));
     }
 
-    function avgMs(values) {
-      const clean = values.filter(v => Number(v) > 0);
-      if (!clean.length) return 0;
-      return clean.reduce((a, b) => a + b, 0) / clean.length;
-    }
-
-    function uniqueCount(rows, predicate) {
-      return rows.filter(predicate).length;
-    }
-
     function buildMetrics(rows) {
-      const approved = rows.filter(o => o.qualityApprovedAt);
-      const active = rows.filter(o => !o.qualityApprovedAt);
-      const issueRows = rows.filter(o => o.issues.length);
-      const openIssues = rows.flatMap(o => o.openIssues);
-      const allIssues = rows.flatMap(o => o.issues);
-      const stageCounts = rows.reduce((acc, order) => {
-        const s = stage(order);
-        acc[s.area] = (acc[s.area] || 0) + 1;
-        acc[s.key] = (acc[s.key] || 0) + 1;
-        return acc;
-      }, {});
-      const totalProductionMs = approved.reduce((total, order) => total + order.totalMs, 0);
-      const maintenanceMs = allIssues.reduce((total, issue) => total + issue.deadMs, 0);
-      const firstPassId = rows.filter(o => o.idApprovedAt && o.idAdjustments === 0).length;
-      const totalQualityDecisions = rows.reduce((total, o) => total + o.qualityDecisions.length, 0);
-      const corrections = rows.reduce((total, o) => total + o.corrections, 0);
-      const qualityReformulations = rows.reduce((total, o) => total + o.qualityReformulations, 0);
-
+      const completed = rows.filter(order => order.qualityApprovedAt);
+      const active = rows.filter(order => !order.qualityApprovedAt);
+      const allIssues = rows.flatMap(order => order.issues);
+      const openIssues = rows.flatMap(order => order.openIssues);
+      const demand = Math.max(1, Number(state.params.demand) || 1);
+      const shiftHours = Math.max(1, Number(state.params.shiftHours) || 8);
+      const availableMs = shiftHours * 36e5;
+      const days = Math.max(1, new Set(rows.map(order => order.date).filter(Boolean)).size || 1);
+      const completedPerDay = completed.length / days;
+      const avgTotalMs = avgMs(completed.map(order => order.totalMs));
+      const avgMpMs = avgMs(rows.map(order => order.mpMs));
+      const avgTransferMs = avgMs(rows.map(order => order.transferMs));
+      const avgProductionMs = avgMs(rows.map(order => order.productionMs));
+      const avgQualityMs = avgMs(rows.map(order => order.qualityMs));
+      const idealCycleMs = percentile(completed.map(order => order.totalMs), .25) || avgTotalMs;
+      const idealProductionMs = percentile(rows.map(order => order.productionMs), .25) || avgProductionMs;
+      const realCapacity = avgTotalMs ? availableMs / avgTotalMs : 0;
+      const idealCapacity = idealCycleMs ? availableMs / idealCycleMs : 0;
+      const taktMs = demand ? availableMs / demand : 0;
+      const actualTaktMs = completed.length ? (availableMs * days) / completed.length : 0;
+      const deadMs = allIssues.reduce((sum, issue) => sum + issue.deadMs, 0);
+      const availability = avgProductionMs ? Math.max(0, Math.min(100, ((avgProductionMs - (deadMs / Math.max(1, rows.length))) / avgProductionMs) * 100)) : 0;
+      const performance = avgProductionMs && idealProductionMs ? Math.min(100, (idealProductionMs / avgProductionMs) * 100) : 0;
+      const qualityRate = completed.length ? ((completed.length - rows.reduce((sum, order) => sum + order.corrections + order.reformulations, 0)) / completed.length) * 100 : 0;
+      const oee = (availability * performance * Math.max(0, qualityRate)) / 10000;
       const areaTimes = [
-        { label: "I+D", value: avgMs(rows.map(o => o.idMs)), color: "blue" },
-        { label: "Materia Prima", value: avgMs(rows.map(o => o.mpTotalMs)), color: "yellow" },
-        { label: "Sala de Control", value: avgMs(rows.map(o => o.scTotalMs)), color: "green" },
-        { label: "Calidad", value: avgMs(rows.map(o => o.qualityMs)), color: "red" }
+        { label: "Materia Prima", value: avgMpMs, display: fmtHours(avgMpMs), color: "yellow" },
+        { label: "Traspaso MP-Sala", value: avgTransferMs, display: fmtHours(avgTransferMs), color: "orange" },
+        { label: "Produccion", value: avgProductionMs, display: fmtHours(avgProductionMs), color: "blue" },
+        { label: "Calidad", value: avgQualityMs, display: fmtHours(avgQualityMs), color: "red" }
       ];
-      const bottleneck = [...areaTimes].sort((a, b) => b.value - a.value)[0] || { label: "-", value: 0 };
-
-      const daily = rows.reduce((acc, order) => {
-        const day = order.date || "SIN FECHA";
-        if (!acc[day]) acc[day] = { orders: 0, approved: 0, totalMs: 0 };
-        acc[day].orders += 1;
-        if (order.qualityApprovedAt) acc[day].approved += 1;
-        acc[day].totalMs += order.totalMs;
-        return acc;
-      }, {});
-
-      const productIssues = rows.reduce((acc, order) => {
-        const key = order.product || "-";
-        if (!acc[key]) acc[key] = { count: 0, corrections: 0, idAdjustments: 0, maintenance: 0 };
-        acc[key].count += 1;
-        acc[key].corrections += order.corrections;
-        acc[key].idAdjustments += order.idAdjustments;
-        acc[key].maintenance += order.issues.length;
-        return acc;
-      }, {});
+      const bottleneck = [...areaTimes].sort((a, b) => b.value - a.value)[0] || areaTimes[0];
+      const decision = executiveDecision({ realCapacity, idealCapacity, completedPerDay, demand, bottleneck, openIssues });
 
       return {
         total: rows.length,
-        approved: approved.length,
+        completed: completed.length,
         active: active.length,
-        issueRows: issueRows.length,
+        completedPerDay,
+        demand,
+        shiftHours,
+        availableMs,
+        avgTotalMs,
+        avgMpMs,
+        avgTransferMs,
+        avgProductionMs,
+        avgQualityMs,
+        realCapacity,
+        idealCapacity,
+        taktMs,
+        actualTaktMs,
+        idealCycleMs,
+        idealProductionMs,
         allIssues,
         openIssues,
-        stageCounts,
-        totalProductionMs,
-        avgTotalMs: avgMs(approved.map(o => o.totalMs)),
-        maintenanceMs,
-        bottleneck,
+        deadMs,
+        availability,
+        performance,
+        qualityRate,
+        oee,
         areaTimes,
-        firstPassIdPct: rows.length ? (firstPassId / rows.length) * 100 : 0,
-        corrections,
-        qualityReformulations,
-        totalQualityDecisions,
-        daily,
-        productIssues,
-        areas: {
-          id: {
-            received: rows.filter(o => o.receivedAt).length,
-            reviewed: rows.filter(o => o.reviewAt).length,
-            approved: rows.filter(o => o.idApprovedAt).length,
-            pending: rows.filter(o => !o.idApprovedAt).length,
-            adjustments: rows.reduce((t, o) => t + o.idAdjustments, 0),
-            avg: avgMs(rows.map(o => o.idMs)),
-            firstPassPct: rows.length ? (firstPassId / rows.length) * 100 : 0
-          },
-          mp: {
-            available: rows.filter(o => o.idApprovedAt && !o.mpReceivedAt).length,
-            received: rows.filter(o => o.mpReceivedAt).length,
-            ready: rows.filter(o => o.suppliesReadyAt).length,
-            sent: rows.filter(o => o.mpSentAt).length,
-            inPrep: rows.filter(o => o.mpReceivedAt && !o.mpSentAt).length,
-            avgPrep: avgMs(rows.map(o => o.mpPrepMs)),
-            avgTotal: avgMs(rows.map(o => o.mpTotalMs)),
-            maintenanceOpen: openIssues.filter(i => String(i.area).toLowerCase().includes("materia") || String(i.area).toLowerCase().includes("mp")).length
-          },
-          sc: {
-            available: rows.filter(o => o.mpSentAt && !o.scReceivedAt).length,
-            received: rows.filter(o => o.scReceivedAt).length,
-            inProduction: rows.filter(o => (o.scReceivedAt || o.productionStartedAt) && !o.sentQualityAt).length,
-            ready: rows.filter(o => o.productionReadyAt).length,
-            sentQuality: rows.filter(o => o.sentQualityAt).length,
-            avgRun: avgMs(rows.map(o => o.scRunMs)),
-            avgTotal: avgMs(rows.map(o => o.scTotalMs)),
-            maintenanceOpen: openIssues.filter(i => String(i.area).toLowerCase().includes("sala") || String(i.area).toLowerCase().includes("control") || String(i.area).toLowerCase().includes("produccion")).length
-          },
-          quality: {
-            available: rows.filter(o => o.sentQualityAt && !o.qualityReceivedAt).length,
-            received: rows.filter(o => o.qualityReceivedAt).length,
-            inAnalysis: rows.filter(o => o.qualityReceivedAt && !o.qualityApprovedAt).length,
-            approved: rows.filter(o => o.qualityApprovedAt).length,
-            corrections,
-            correctionOrders: rows.filter(o => o.corrections > 0).length,
-            reformulations: qualityReformulations,
-            firstPassPct: rows.length ? (rows.filter(o => o.qualityApprovedAt && o.corrections === 0 && o.qualityReformulations === 0).length / rows.length) * 100 : 0,
-            avg: avgMs(rows.map(o => o.qualityMs))
-          },
-          maintenance: {
-            total: allIssues.length,
-            open: openIssues.length,
-            closed: allIssues.filter(i => !i.open).length,
-            deadMs: maintenanceMs,
-            mp: allIssues.filter(i => String(i.area).toLowerCase().includes("materia") || String(i.area).toLowerCase().includes("mp")).length,
-            production: allIssues.filter(i => String(i.area).toLowerCase().includes("sala") || String(i.area).toLowerCase().includes("control") || String(i.area).toLowerCase().includes("produccion")).length
-          }
-        }
+        bottleneck,
+        decision,
+        corrections: rows.reduce((sum, order) => sum + order.corrections, 0),
+        reformulations: rows.reduce((sum, order) => sum + order.reformulations, 0),
+        reprocessMs: rows.reduce((sum, order) => sum + order.reprocessMs, 0),
+        days
       };
     }
 
-    function section(title, subtitle, body, action = "") {
+    function executiveDecision(data) {
+      if (!data.realCapacity || !data.demand) {
+        return {
+          label: "MEDIR PRIMERO",
+          kind: "warn",
+          text: "Aun faltan ciclos cerrados para comparar capacidad real contra demanda. La prioridad es alimentar datos completos."
+        };
+      }
+      if (data.demand > data.realCapacity * 1.05) {
+        return {
+          label: "CAPACIDAD",
+          kind: "bad",
+          text: `La demanda diaria supera la capacidad real estimada. El cuello de botella principal es ${data.bottleneck.label}.`
+        };
+      }
+      if (data.realCapacity > data.demand * 1.15 && data.completedPerDay < data.demand * .9) {
+        return {
+          label: "PUSH / DEMANDA",
+          kind: "warn",
+          text: "La capacidad real parece mayor que la salida actual. Hay que validar si Pintulac puede vender mas o si se necesita empujar plan comercial."
+        };
+      }
+      if (data.openIssues.length) {
+        return {
+          label: "ESTABILIDAD",
+          kind: "warn",
+          text: "La capacidad existe, pero hay problemas abiertos que pueden distorsionar el flujo y generar tiempo muerto."
+        };
+      }
+      return {
+        label: "BALANCEADO",
+        kind: "good",
+        text: "La capacidad real, la demanda y la salida se encuentran relativamente alineadas. La mejora debe enfocarse en reducir variabilidad."
+      };
+    }
+
+    function section(title, subtitle, body, actions = "") {
       return `
         <section class="section">
           <div class="section-head">
             <div>
               <h2>${esc(title)}</h2>
-              ${subtitle ? `<p class="subtitle">${esc(subtitle)}</p>` : ""}
+              <p class="subtitle">${esc(subtitle)}</p>
             </div>
-            ${action}
+            ${actions}
           </div>
           ${body}
         </section>
@@ -1208,915 +956,572 @@
     }
 
     function kpis(items) {
-      return `
-        <div class="kpi-grid">
-          ${items.map(item => `
-            <div class="kpi ${item.kind || ""}">
-              <strong>${item.value}</strong>
-              <span>${esc(item.label)}</span>
-            </div>
-          `).join("")}
-        </div>
-      `;
+      return `<div class="kpi-grid">${items.map(item => `
+        <article class="kpi ${item.kind || ""}">
+          <strong>${item.value}</strong>
+          <span>${esc(item.label)}</span>
+        </article>
+      `).join("")}</div>`;
     }
 
     function bars(items, options = {}) {
       const clean = items.filter(item => options.showZero || Number(item.value) > 0);
-      if (!clean.length) return `<div class="empty">Aun no hay datos suficientes para graficar esta vista.</div>`;
-      const max = Math.max(1, ...clean.map(item => Math.abs(Number(item.value) || 0)));
-      return `
-        <div class="bars">
-          ${clean.map(item => {
-            const width = Math.max(2, Math.round(((Number(item.value) || 0) / max) * 100));
-            return `
-              <div class="bar-row">
-                <div class="bar-label" title="${esc(item.label)}">${esc(item.label)}</div>
-                <div class="bar-track"><div class="bar-fill ${item.color || ""}" style="width:${width}%"></div></div>
-                <div class="bar-value">${esc(item.display ?? item.value)}</div>
-              </div>
-            `;
-          }).join("")}
-        </div>
-      `;
+      if (!clean.length) return `<div class="empty">Sin datos suficientes para esta lectura.</div>`;
+      const max = Math.max(...clean.map(item => Number(item.value) || 0), 1);
+      return `<div class="bar-list">${clean.map(item => {
+        const width = Math.max(3, ((Number(item.value) || 0) / max) * 100);
+        return `
+          <div class="bar-row">
+            <div class="bar-label" title="${esc(item.label)}">${esc(item.label)}</div>
+            <div class="bar-track"><div class="bar-fill ${item.color || ""}" style="width:${width}%"></div></div>
+            <div class="bar-value">${item.display ?? fmtNum(item.value)}</div>
+          </div>
+        `;
+      }).join("")}</div>`;
     }
 
-    function orderCell(order) {
-      return `<div class="lot">${esc(order.lot)}</div><div>${esc(order.product)}</div><div class="muted">${esc(order.type)}</div>`;
-    }
-
-    function riskScore(order) {
-      return order.idAdjustments + order.corrections + order.qualityReformulations + order.issues.length;
-    }
-
-    function groupAggregate(rows, keyFn, seedFn, reducer) {
+    function groupByProduct(rows, valueFn, options = {}) {
       const map = new Map();
-      rows.forEach(row => {
-        const key = keyFn(row) || "-";
-        if (!map.has(key)) map.set(key, seedFn(key));
-        reducer(map.get(key), row);
+      rows.forEach(order => {
+        const key = order.product || "-";
+        if (!map.has(key)) map.set(key, { label: key, value: 0, count: 0, lots: new Set() });
+        const item = map.get(key);
+        const value = Number(valueFn(order)) || 0;
+        item.value += value;
+        if (value > 0) item.count += 1;
+        item.lots.add(order.lot);
       });
-      return [...map.values()];
+      return [...map.values()]
+        .map(item => ({ ...item, value: options.average && item.count ? item.value / item.count : item.value }))
+        .sort((a, b) => b.value - a.value);
     }
 
-    function topByProduct(rows, config) {
-      return groupAggregate(
-        rows,
-        order => order.product,
-        product => ({ label: product, value: 0, count: 0, totalMs: 0, lots: new Set(), color: config.color || "blue" }),
-        (item, order) => {
-          item.count += 1;
-          item.lots.add(order.lot);
-          item.value += Number(config.value(order) || 0);
-          item.totalMs += Number(config.ms ? config.ms(order) : 0);
-        }
-      )
-        .map(item => ({
-          label: item.label,
-          value: config.average ? (item.count ? item.value / item.count : 0) : item.value,
-          display: config.display
-            ? config.display(item)
-            : config.isTime
-              ? fmtHours(config.average ? (item.count ? item.value / item.count : 0) : item.value)
-              : `${fmtNum(config.average ? (item.count ? item.value / item.count : 0) : item.value)} | ${item.lots.size} lote(s)`,
-          color: item.color
-        }))
-        .sort((a, b) => b.value - a.value)
-        .slice(0, config.limit || 8);
+    function topLots(rows, valueFn, displayFn, color = "red", limit = 8) {
+      return rows.map(order => ({
+        label: `${order.lot} | ${order.product}`,
+        value: Number(valueFn(order)) || 0,
+        display: displayFn(order),
+        color
+      })).filter(item => item.value > 0).sort((a, b) => b.value - a.value).slice(0, limit);
     }
 
-    function topLots(rows, valueFn, displayFn, limit = 10, color = "red") {
-      return rows
-        .map(order => ({
-          label: `${order.lot} | ${order.product}`,
-          value: Number(valueFn(order) || 0),
-          display: displayFn(order),
-          color
-        }))
-        .filter(item => item.value > 0)
-        .sort((a, b) => b.value - a.value)
-        .slice(0, limit);
-    }
-
-    function issueItems(rows) {
-      return rows.flatMap(order => order.issues.map(issue => ({ ...issue, order })));
-    }
-
-    function machineBars(rows, areaMatcher = null) {
-      const issues = issueItems(rows).filter(item => !areaMatcher || areaMatcher(item));
-      const grouped = groupAggregate(
-        issues,
-        item => item.machine || "NO ESPECIFICADO",
-        machine => ({ label: machine, value: 0, deadMs: 0, open: 0, lots: new Set(), color: "red" }),
-        (item, issue) => {
-          item.value += 1;
-          item.deadMs += issue.deadMs;
-          if (issue.open) item.open += 1;
-          item.lots.add(issue.order.lot);
-        }
-      );
-      return grouped
-        .map(item => ({
-          label: item.label,
-          value: item.value,
-          display: `${item.value} rep. | ${fmtHours(item.deadMs)} | ${item.open} pend.`,
-          color: item.open ? "red" : "yellow"
-        }))
-        .sort((a, b) => b.value - a.value)
-        .slice(0, 8);
-    }
-
-    function detailTable(columns, rows, emptyText = "No hay datos para este detalle.") {
-      if (!rows.length) return `<div class="empty">${esc(emptyText)}</div>`;
-      return `
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>${columns.map(col => `<th>${esc(col.head)}</th>`).join("")}</tr>
-            </thead>
-            <tbody>
-              ${rows.map(row => `
-                <tr>${columns.map(col => `<td>${col.html ? col.cell(row) : esc(col.cell(row))}</td>`).join("")}</tr>
-              `).join("")}
-            </tbody>
-          </table>
-        </div>
-      `;
-    }
-
-    function areaOrderDetail(rows, area) {
-      const areaRows = {
-        id: rows.filter(o => o.receivedAt || o.idApprovedAt),
-        mp: rows.filter(o => o.idApprovedAt || o.mpReceivedAt || o.mpSentAt),
-        sc: rows.filter(o => o.mpSentAt || o.scReceivedAt || o.sentQualityAt),
-        quality: rows.filter(o => o.sentQualityAt || o.qualityReceivedAt || o.qualityApprovedAt)
-      }[area] || rows;
-
-      const columns = {
-        id: [
-          { head: "Lote / Producto", html: true, cell: orderCell },
-          { head: "Recibio", cell: o => fmtTime(o.receivedAt) },
-          { head: "Reviso", cell: o => fmtTime(o.reviewAt) },
-          { head: "Aprobo", cell: o => fmtTime(o.idApprovedAt) },
-          { head: "Reajustes", cell: o => fmtNum(o.idAdjustments) },
-          { head: "Tiempo I+D", cell: o => fmtHours(o.idMs) },
-          { head: "Estado", html: true, cell: o => `<span class="badge ${stage(o).badge}">${esc(stage(o).label)}</span>` }
-        ],
-        mp: [
-          { head: "Lote / Producto", html: true, cell: orderCell },
-          { head: "Recibio", cell: o => fmtTime(o.mpReceivedAt) },
-          { head: "Insumos listos", cell: o => fmtTime(o.suppliesReadyAt) },
-          { head: "Envio a Sala", cell: o => fmtTime(o.mpSentAt) },
-          { head: "Preparacion", cell: o => fmtHours(o.mpPrepMs) },
-          { head: "Total MP", cell: o => fmtHours(o.mpTotalMs) },
-          { head: "Problemas", cell: o => fmtNum(o.issues.filter(i => String(i.area).toLowerCase().includes("materia") || String(i.area).toLowerCase().includes("mp")).length) }
-        ],
-        sc: [
-          { head: "Lote / Producto", html: true, cell: orderCell },
-          { head: "Recibio", cell: o => fmtTime(o.scReceivedAt) },
-          { head: "Inicio", cell: o => fmtTime(o.productionStartedAt) },
-          { head: "Produccion lista", cell: o => fmtTime(o.productionReadyAt) },
-          { head: "A Calidad", cell: o => fmtTime(o.sentQualityAt) },
-          { head: "Produccion", cell: o => fmtHours(o.scRunMs) },
-          { head: "Problemas", cell: o => fmtNum(o.issues.filter(i => String(i.area).toLowerCase().includes("sala") || String(i.area).toLowerCase().includes("control") || String(i.area).toLowerCase().includes("produccion")).length) }
-        ],
-        quality: [
-          { head: "Lote / Producto", html: true, cell: orderCell },
-          { head: "Recibio muestra", cell: o => fmtTime(o.qualityReceivedAt) },
-          { head: "Aprobo", cell: o => fmtTime(o.qualityApprovedAt) },
-          { head: "Correcciones", cell: o => fmtNum(o.corrections) },
-          { head: "Reformulaciones", cell: o => fmtNum(o.qualityReformulations) },
-          { head: "Decisiones", cell: o => fmtNum(o.qualityDecisions.length) },
-          { head: "Tiempo Calidad", cell: o => fmtHours(o.qualityMs) }
-        ]
-      }[area];
-
-      return detailTable(columns, areaRows.slice(0, 20), "No hay lotes vinculados a esta area con los filtros actuales.");
-    }
-
-    function maintenanceDetail(rows) {
-      const items = issueItems(rows).sort((a, b) => (asDate(b.reportedAt)?.getTime() || 0) - (asDate(a.reportedAt)?.getTime() || 0));
-      return detailTable([
-        { head: "Hora reporte", cell: item => fmtTime(item.reportedAt) },
-        { head: "Lote / Producto", html: true, cell: item => orderCell(item.order) },
-        { head: "Area", cell: item => item.area },
-        { head: "Maquina / equipo", cell: item => item.machine },
-        { head: "Motivo", cell: item => item.reason },
-        { head: "Tiempo muerto", cell: item => fmtHours(item.deadMs) },
-        { head: "Estado", html: true, cell: item => `<span class="badge ${item.open ? "bad" : "good"}">${item.open ? "PENDIENTE" : "SOLUCIONADO"}</span>` }
-      ], items.slice(0, 25), "No hay reportes de mantenimiento con los filtros actuales.");
-    }
-
-    function areaCard(key, data, metrics) {
-      const meta = AREA_META[key];
-      const current = metrics.stageCounts[key] || 0;
-      let mini = [];
-      if (key === "id") {
-        mini = [
-          ["Recibidas", data.received],
-          ["Aprobadas", data.approved],
-          ["Pendientes", data.pending],
-          ["Tiempo prom.", fmtHours(data.avg)]
-        ];
-      } else if (key === "mp") {
-        mini = [
-          ["Disponibles", data.available],
-          ["En preparacion", data.inPrep],
-          ["Emitidas", data.sent],
-          ["Tiempo prom.", fmtHours(data.avgTotal)]
-        ];
-      } else if (key === "sc") {
-        mini = [
-          ["Disponibles", data.available],
-          ["En produccion", data.inProduction],
-          ["A calidad", data.sentQuality],
-          ["Tiempo prom.", fmtHours(data.avgTotal)]
-        ];
-      } else if (key === "quality") {
-        mini = [
-          ["En analisis", data.inAnalysis],
-          ["Aprobadas", data.approved],
-          ["Correcciones", data.corrections],
-          ["Tiempo prom.", fmtHours(data.avg)]
-        ];
-      } else {
-        mini = [
-          ["Reportes", data.total],
-          ["Pendientes", data.open],
-          ["Solucionados", data.closed],
-          ["Tiempo muerto", fmtHours(data.deadMs)]
-        ];
-      }
-
-      return `
-        <article class="area-card">
-          <div class="area-title"><span class="area-icon">${esc(meta.icon)}</span><span>${esc(meta.title)}</span></div>
-          <p class="subtitle">${esc(meta.text)}</p>
-          <span class="badge ${current ? "warn" : "good"}">${current} orden(es) en esta etapa</span>
-          <div class="mini-kpis">
-            ${mini.map(([label, value]) => `
-              <div class="mini"><strong>${value}</strong><span>${esc(label)}</span></div>
-            `).join("")}
-          </div>
-        </article>
-      `;
-    }
-
-    function flow(metrics) {
-      const steps = [
-        { key: "id", title: "I+D", icon: "1", value: metrics.stageCounts.id || 0, text: "Ordenes recibidas, revisadas o pendientes de aprobacion." },
-        { key: "mp", title: "Materia Prima", icon: "2", value: metrics.stageCounts.mp || 0, text: "Separacion, pesaje y transporte de insumos." },
-        { key: "sc", title: "Sala de Control", icon: "3", value: metrics.stageCounts.sc || 0, text: "Produccion activa o pendiente de enviar muestra." },
-        { key: "quality", title: "Calidad", icon: "4", value: metrics.stageCounts.quality || 0, text: "Muestras en analisis, correccion o aprobacion." },
-        { key: "approved", title: "Liberado", icon: "5", value: metrics.approved || 0, text: "Ordenes aprobadas con trazabilidad completa." }
-      ];
-
-      return `
-        <div class="flow">
-          ${steps.map(step => `
-            <div class="flow-step ${step.value ? "active" : ""}">
-              <div class="icon">${esc(step.icon)}</div>
-              <strong>${esc(step.title)}</strong>
-              <span>${esc(step.text)}</span>
-              <div style="margin-top:14px"><span class="badge ${step.value ? "good" : ""}">${step.value} orden(es)</span></div>
-            </div>
-          `).join("")}
-        </div>
-      `;
-    }
-
-    function renderGeneral(rows, metrics) {
-      return [
-        section("Vista general", "Resumen ejecutivo del flujo completo de Slurrys.", kpis([
-          { value: fmtNum(metrics.total), label: "Ordenes en el periodo", kind: "warn" },
-          { value: fmtNum(metrics.active), label: "Activas o pendientes", kind: metrics.active ? "warn" : "good" },
-          { value: fmtNum(metrics.approved), label: "Aprobadas por Calidad", kind: "good" },
-          { value: fmtHours(metrics.avgTotalMs), label: "Tiempo total promedio", kind: "warn" },
-          { value: fmtNum(metrics.openIssues.length), label: "Problemas abiertos", kind: metrics.openIssues.length ? "bad" : "good" }
-        ])),
-        section("Flujo de produccion", "Estado actual por etapa, desde I+D hasta liberacion final.", flow(metrics)),
-        section("Areas", "Cada area tiene sus propios indicadores operativos.", `
-          <div class="area-grid">
-            ${areaCard("id", metrics.areas.id, metrics)}
-            ${areaCard("mp", metrics.areas.mp, metrics)}
-            ${areaCard("sc", metrics.areas.sc, metrics)}
-            ${areaCard("quality", metrics.areas.quality, metrics)}
-            ${areaCard("maintenance", metrics.areas.maintenance, metrics)}
-          </div>
-        `),
-        section("Lectura rapida", "Tiempos, cargas y principales puntos de atencion.", `
-          <div class="grid-2">
-            <div class="panel">
-              <h3>Tiempo promedio por area</h3>
-              ${bars(metrics.areaTimes.map(item => ({ label: item.label, value: item.value, display: fmtHours(item.value), color: item.color })), { showZero: true })}
-            </div>
-            <div class="panel">
-              <h3>Carga diaria</h3>
-              ${bars(dailyBars(metrics), { showZero: true })}
-            </div>
-          </div>
-        `),
-        section("De macro a micro", "Principales lotes y productos que explican la carga, los reprocesos y los problemas.", `
-          <div class="grid-3">
-            <div class="panel">
-              <h3>Lotes con mayor variabilidad</h3>
-              ${bars(topLots(rows, riskScore, order => `${riskScore(order)} eventos`, 8, "red"))}
-            </div>
-            <div class="panel">
-              <h3>Productos con mas eventos</h3>
-              ${bars(topByProduct(rows, {
-                value: order => riskScore(order),
-                display: item => `${fmtNum(item.value)} eventos | ${item.lots.size} lote(s)`,
-                color: "yellow"
-              }))}
-            </div>
-            <div class="panel">
-              <h3>Maquinas / equipos criticos</h3>
-              ${bars(machineBars(rows))}
-            </div>
-          </div>
-        `),
-        section("Informe ejecutivo", "Texto listo para copiar y usar en una presentacion o correo gerencial.", `
-          <div class="report" id="reportText">${esc(buildExecutiveReport(rows, metrics))}</div>
-        `)
-      ].join("");
-    }
-
-    function renderArea(key, rows, metrics) {
-      const meta = AREA_META[key];
-      const data = metrics.areas[key];
-      const body = {
-        id: renderIdArea(rows, data),
-        mp: renderMpArea(rows, data),
-        sc: renderScArea(rows, data),
-        quality: renderQualityArea(rows, data),
-        maintenance: renderMaintenanceArea(rows, data)
-      }[key];
-
-      return section(meta.title, meta.text, body);
-    }
-
-    function renderIdArea(rows, data) {
-      const productAdjustments = Object.entries(rows.reduce((acc, o) => {
-        acc[o.product] = (acc[o.product] || 0) + o.idAdjustments;
-        return acc;
-      }, {})).map(([label, value]) => ({ label, value, display: fmtNum(value), color: "yellow" }));
-
-      return `
-        ${kpis([
-          { value: fmtNum(data.received), label: "Ordenes recibidas", kind: "warn" },
-          { value: fmtNum(data.approved), label: "Liberadas a MP", kind: "good" },
-          { value: fmtNum(data.adjustments), label: "Reajustes totales", kind: data.adjustments ? "bad" : "good" },
-          { value: fmtPct(data.firstPassPct), label: "Aprobacion a la primera", kind: "good" },
-          { value: fmtHours(data.avg), label: "Tiempo promedio I+D", kind: "warn" }
-        ])}
-        <div class="grid-2" style="margin-top:18px">
-          <div class="panel">
-            <h3>Productos con mas reajustes</h3>
-            ${bars(productAdjustments.sort((a, b) => b.value - a.value).slice(0, 8), { showZero: false })}
-          </div>
-          <div class="panel">
-            <h3>Secuencia I+D</h3>
-            ${bars([
-              { label: "Recibidas", value: data.received, display: fmtNum(data.received), color: "blue" },
-              { label: "Revisadas", value: data.reviewed, display: fmtNum(data.reviewed), color: "yellow" },
-              { label: "Aprobadas", value: data.approved, display: fmtNum(data.approved), color: "green" },
-              { label: "Pendientes", value: data.pending, display: fmtNum(data.pending), color: "red" }
-            ], { showZero: true })}
-          </div>
-        </div>
-        <div class="grid-2" style="margin-top:18px">
-          <div class="panel">
-            <h3>Lotes con mayor tiempo en I+D</h3>
-            ${bars(topLots(rows, order => order.idMs, order => fmtHours(order.idMs), 8, "red"))}
-          </div>
-          <div class="panel">
-            <h3>Productos con mayor tiempo I+D</h3>
-            ${bars(topByProduct(rows, {
-              value: order => order.idMs,
-              average: true,
-              isTime: true,
-              color: "yellow"
-            }))}
-          </div>
-        </div>
-        <div style="height:18px"></div>
-        <div class="panel">
-          <h3>Detalle por lote - I+D</h3>
-          <p class="subtitle">Permite saber que lote se recibio, cuando se reviso, si tuvo reajustes y cuando paso a Materia Prima.</p>
-          <div style="height:12px"></div>
-          ${areaOrderDetail(rows, "id")}
-        </div>
-      `;
-    }
-
-    function renderMpArea(rows, data) {
-      return `
-        ${kpis([
-          { value: fmtNum(data.available), label: "Disponibles desde I+D", kind: "warn" },
-          { value: fmtNum(data.inPrep), label: "En preparacion", kind: data.inPrep ? "warn" : "good" },
-          { value: fmtNum(data.ready), label: "Insumos listos", kind: "good" },
-          { value: fmtHours(data.avgPrep), label: "Preparacion promedio", kind: "warn" },
-          { value: fmtNum(data.maintenanceOpen), label: "Mantenimiento abierto", kind: data.maintenanceOpen ? "bad" : "good" }
-        ])}
-        <div class="grid-2" style="margin-top:18px">
-          <div class="panel">
-            <h3>Flujo Materia Prima</h3>
-            ${bars([
-              { label: "Recibidas", value: data.received, display: fmtNum(data.received), color: "blue" },
-              { label: "Insumos listos", value: data.ready, display: fmtNum(data.ready), color: "yellow" },
-              { label: "Emitidas a Sala", value: data.sent, display: fmtNum(data.sent), color: "green" },
-              { label: "En preparacion", value: data.inPrep, display: fmtNum(data.inPrep), color: "red" }
-            ], { showZero: true })}
-          </div>
-          <div class="panel">
-            <h3>Ordenes en Materia Prima</h3>
-            ${miniTable(rows.filter(o => stage(o).area === "mp").slice(0, 8))}
-          </div>
-        </div>
-        <div class="grid-2" style="margin-top:18px">
-          <div class="panel">
-            <h3>Lotes con mayor tiempo de preparacion</h3>
-            ${bars(topLots(rows, order => order.mpPrepMs, order => fmtHours(order.mpPrepMs), 8, "red"))}
-          </div>
-          <div class="panel">
-            <h3>Productos con mayor tiempo MP</h3>
-            ${bars(topByProduct(rows, {
-              value: order => order.mpTotalMs,
-              average: true,
-              isTime: true,
-              color: "yellow"
-            }))}
-          </div>
-        </div>
-        <div style="height:18px"></div>
-        <div class="panel">
-          <h3>Detalle por lote - Materia Prima</h3>
-          <p class="subtitle">Identifica en que lote se recibieron, prepararon y enviaron los insumos a Sala de Control.</p>
-          <div style="height:12px"></div>
-          ${areaOrderDetail(rows, "mp")}
-        </div>
-      `;
-    }
-
-    function renderScArea(rows, data) {
-      return `
-        ${kpis([
-          { value: fmtNum(data.available), label: "Disponibles desde MP", kind: "warn" },
-          { value: fmtNum(data.inProduction), label: "En produccion", kind: data.inProduction ? "warn" : "good" },
-          { value: fmtNum(data.sentQuality), label: "Muestras a Calidad", kind: "good" },
-          { value: fmtHours(data.avgRun), label: "Produccion promedio", kind: "warn" },
-          { value: fmtNum(data.maintenanceOpen), label: "Mantenimiento abierto", kind: data.maintenanceOpen ? "bad" : "good" }
-        ])}
-        <div class="grid-2" style="margin-top:18px">
-          <div class="panel">
-            <h3>Flujo Sala de Control</h3>
-            ${bars([
-              { label: "Recibidas", value: data.received, display: fmtNum(data.received), color: "blue" },
-              { label: "En produccion", value: data.inProduction, display: fmtNum(data.inProduction), color: "yellow" },
-              { label: "Produccion lista", value: data.ready, display: fmtNum(data.ready), color: "green" },
-              { label: "A calidad", value: data.sentQuality, display: fmtNum(data.sentQuality), color: "green" }
-            ], { showZero: true })}
-          </div>
-          <div class="panel">
-            <h3>Ordenes en Sala de Control</h3>
-            ${miniTable(rows.filter(o => stage(o).area === "sc").slice(0, 8))}
-          </div>
-        </div>
-        <div class="grid-2" style="margin-top:18px">
-          <div class="panel">
-            <h3>Lotes con mayor tiempo de produccion</h3>
-            ${bars(topLots(rows, order => order.scRunMs, order => fmtHours(order.scRunMs), 8, "red"))}
-          </div>
-          <div class="panel">
-            <h3>Productos con mayor tiempo en Sala</h3>
-            ${bars(topByProduct(rows, {
-              value: order => order.scTotalMs,
-              average: true,
-              isTime: true,
-              color: "yellow"
-            }))}
-          </div>
-        </div>
-        <div style="height:18px"></div>
-        <div class="panel">
-          <h3>Detalle por lote - Sala de Control</h3>
-          <p class="subtitle">Muestra que lote entro a produccion, cuando inicio, cuando estuvo listo y cuando se envio a Calidad.</p>
-          <div style="height:12px"></div>
-          ${areaOrderDetail(rows, "sc")}
-        </div>
-      `;
-    }
-
-    function renderQualityArea(rows, data) {
-      return `
-        ${kpis([
-          { value: fmtNum(data.inAnalysis), label: "En analisis", kind: data.inAnalysis ? "warn" : "good" },
-          { value: fmtNum(data.approved), label: "Aprobadas", kind: "good" },
-          { value: fmtNum(data.corrections), label: "Correcciones", kind: data.corrections ? "warn" : "good" },
-          { value: fmtNum(data.reformulations), label: "Reformulaciones", kind: data.reformulations ? "bad" : "good" },
-          { value: fmtHours(data.avg), label: "Tiempo promedio Calidad", kind: "warn" }
-        ])}
-        <div class="grid-2" style="margin-top:18px">
-          <div class="panel">
-            <h3>Decisiones de Calidad</h3>
-            ${bars([
-              { label: "Aprobaciones", value: data.approved, display: fmtNum(data.approved), color: "green" },
-              { label: "Correcciones", value: data.corrections, display: fmtNum(data.corrections), color: "yellow" },
-              { label: "Reformulaciones", value: data.reformulations, display: fmtNum(data.reformulations), color: "red" },
-              { label: "Aprobacion directa", value: Math.round(data.firstPassPct), display: fmtPct(data.firstPassPct), color: "blue" }
-            ], { showZero: true })}
-          </div>
-          <div class="panel">
-            <h3>Ordenes en Calidad</h3>
-            ${miniTable(rows.filter(o => stage(o).area === "quality").slice(0, 8))}
-          </div>
-        </div>
-        <div class="grid-2" style="margin-top:18px">
-          <div class="panel">
-            <h3>Productos con mas correcciones</h3>
-            ${bars(topByProduct(rows, {
-              value: order => order.corrections,
-              display: item => `${fmtNum(item.value)} corr. | ${item.lots.size} lote(s)`,
-              color: "red"
-            }))}
-          </div>
-          <div class="panel">
-            <h3>Lotes con mas decisiones de Calidad</h3>
-            ${bars(topLots(rows, order => order.qualityDecisions.length, order => `${order.qualityDecisions.length} decision(es)`, 8, "yellow"))}
-          </div>
-        </div>
-        <div style="height:18px"></div>
-        <div class="panel">
-          <h3>Detalle por lote - Calidad</h3>
-          <p class="subtitle">Permite ver que producto se aprobo, corrigio o reformulo, y cuantas decisiones tuvo cada lote.</p>
-          <div style="height:12px"></div>
-          ${areaOrderDetail(rows, "quality")}
-        </div>
-      `;
-    }
-
-    function renderMaintenanceArea(rows, data) {
-      const issues = rows.flatMap(order => order.issues.map(issue => ({ ...issue, order })));
-      return `
-        ${kpis([
-          { value: fmtNum(data.total), label: "Reportes totales", kind: data.total ? "warn" : "good" },
-          { value: fmtNum(data.open), label: "Pendientes", kind: data.open ? "bad" : "good" },
-          { value: fmtNum(data.closed), label: "Solucionados", kind: "good" },
-          { value: fmtHours(data.deadMs), label: "Tiempo muerto registrado", kind: data.deadMs ? "bad" : "good" },
-          { value: fmtNum(data.production), label: "Reportes en produccion", kind: "warn" }
-        ])}
-        <div class="grid-2" style="margin-top:18px">
-          <div class="panel">
-            <h3>Origen de reportes</h3>
-            ${bars([
-              { label: "Materia Prima", value: data.mp, display: fmtNum(data.mp), color: "yellow" },
-              { label: "Sala de Control", value: data.production, display: fmtNum(data.production), color: "red" }
-            ], { showZero: true })}
-          </div>
-          <div class="panel">
-            <h3>Ultimos reportes</h3>
-            ${maintenanceList(issues)}
-          </div>
-        </div>
-        <div class="grid-2" style="margin-top:18px">
-          <div class="panel">
-            <h3>Maquina / equipo que mas se reporta</h3>
-            ${bars(machineBars(rows))}
-          </div>
-          <div class="panel">
-            <h3>Lotes con mas tiempo muerto</h3>
-            ${bars(topLots(rows, order => order.maintenanceMs, order => fmtHours(order.maintenanceMs), 8, "red"))}
-          </div>
-        </div>
-        <div style="height:18px"></div>
-        <div class="panel">
-          <h3>Detalle de reportes - Mantenimiento</h3>
-          <p class="subtitle">Cada problema queda conectado al lote, producto, area, maquina/equipo inferido y tiempo muerto.</p>
-          <div style="height:12px"></div>
-          ${maintenanceDetail(rows)}
-        </div>
-      `;
-    }
-
-    function dailyBars(metrics) {
-      return Object.entries(metrics.daily)
-        .sort(([a], [b]) => a.localeCompare(b))
-        .slice(-10)
-        .map(([date, item]) => ({
-          label: date === "SIN FECHA" ? date : fmtDay.format(new Date(`${date}T12:00:00`)),
-          value: item.orders,
-          display: `${item.orders} ord.`,
-          color: item.approved === item.orders ? "green" : "blue"
-        }));
-    }
-
-    function renderImprovement(rows, metrics) {
-      const productRisk = Object.entries(metrics.productIssues)
-        .map(([label, v]) => ({
-          label,
-          value: v.corrections + v.idAdjustments + v.maintenance,
-          display: `${v.corrections + v.idAdjustments + v.maintenance} eventos`,
-          color: "red"
-        }))
-        .sort((a, b) => b.value - a.value)
-        .slice(0, 8);
-
-      const lossItems = [
-        { title: "Cuello de botella", value: metrics.bottleneck.label, text: `Promedio actual: ${fmtHours(metrics.bottleneck.value)}` },
-        { title: "Tiempo muerto", value: fmtHours(metrics.maintenanceMs), text: `${metrics.areas.maintenance.total} reporte(s) de mantenimiento` },
-        { title: "Calidad", value: fmtNum(metrics.corrections), text: "Correcciones acumuladas en el periodo" },
-        { title: "Reformulacion", value: fmtNum(metrics.qualityReformulations), text: "Casos criticos enviados a decision superior" }
-      ];
-
-      return [
-        section("Mejora continua", "Lectura completa de la produccion, enfocada en flujo, perdidas, carga y oportunidades.", `
-          <div class="improvement-hero">
-            <div class="panel">
-              <h3>Mapa de tiempo promedio por etapa</h3>
-              ${bars(metrics.areaTimes.map(item => ({ label: item.label, value: item.value, display: fmtHours(item.value), color: item.color })), { showZero: true })}
-            </div>
-            <div class="panel">
-              <h3>Senales ejecutivas</h3>
-              <div class="loss-grid" style="grid-template-columns:1fr 1fr;margin-top:14px">
-                ${lossItems.map(item => `
-                  <div class="loss">
-                    <strong>${esc(item.value)}</strong>
-                    <span><b>${esc(item.title)}</b><br>${esc(item.text)}</span>
-                  </div>
-                `).join("")}
-              </div>
-            </div>
-          </div>
-        `),
-        section("Perdidas y variabilidad", "Eventos que aumentan el tiempo total de produccion.", `
-          <div class="grid-2">
-            <div class="panel">
-              <h3>Productos con mayor carga de eventos</h3>
-              ${bars(productRisk)}
-            </div>
-            <div class="panel">
-              <h3>Carga por dia</h3>
-              ${bars(dailyBars(metrics), { showZero: true })}
-            </div>
-          </div>
-        `),
-        section("Acciones sugeridas", "Prioridades generadas con los datos disponibles.", `
-          <div class="grid-3">
-            ${recommendations(metrics).map(item => `
-              <div class="signal">
-                <div class="signal-mark">${esc(item.mark)}</div>
-                <div>
-                  <h3>${esc(item.title)}</h3>
-                  <p class="subtitle">${esc(item.text)}</p>
-                </div>
-              </div>
-            `).join("")}
-          </div>
-        `),
-        section("Informe Slurrys", "Resumen ejecutivo de mejora continua para gerencia.", `
-          <div class="report" id="reportText">${esc(buildExecutiveReport(rows, metrics, true))}</div>
-        `)
-      ].join("");
-    }
-
-    function recommendations(metrics) {
-      const recs = [];
-      recs.push({
-        mark: "1",
-        title: `Atacar ${metrics.bottleneck.label}`,
-        text: metrics.bottleneck.value
-          ? `Es la etapa con mayor tiempo promedio. Conviene revisar causas operativas y carga del area.`
-          : "Aun no hay tiempos completos para definir un cuello de botella real."
+    function machineBars(rows) {
+      const map = new Map();
+      rows.flatMap(order => order.issues).forEach(issue => {
+        if (!map.has(issue.machine)) map.set(issue.machine, { label: issue.machine, value: 0, time: 0 });
+        const item = map.get(issue.machine);
+        item.value += 1;
+        item.time += issue.deadMs;
       });
-      recs.push({
-        mark: "2",
-        title: "Controlar tiempo muerto",
-        text: metrics.maintenanceMs
-          ? `Mantenimiento esta generando ${fmtHours(metrics.maintenanceMs)} de tiempo muerto visible. Cada reporte debe cerrarse desde el area que lo valido.`
-          : "No existen tiempos muertos registrados en el periodo filtrado."
+      return [...map.values()]
+        .sort((a, b) => b.time - a.time || b.value - a.value)
+        .slice(0, 8)
+        .map(item => ({ label: item.label, value: item.time || item.value, display: `${fmtHours(item.time)} | ${item.value} rep.`, color: "red" }));
+    }
+
+    function dailyBars(rows) {
+      const map = new Map();
+      rows.forEach(order => {
+        const day = order.date || "SIN FECHA";
+        if (!map.has(day)) map.set(day, { label: day, value: 0, completed: 0 });
+        const item = map.get(day);
+        item.value += 1;
+        if (order.qualityApprovedAt) item.completed += 1;
       });
-      recs.push({
-        mark: "3",
-        title: "Reducir reprocesos",
-        text: metrics.corrections || metrics.qualityReformulations
-          ? `Calidad registra ${metrics.corrections} correccion(es) y ${metrics.qualityReformulations} reformulacion(es). Este es el punto para estandarizar criterios.`
-          : "No hay reprocesos visibles en calidad para este periodo."
-      });
-      return recs;
+      return [...map.values()]
+        .sort((a, b) => String(a.label).localeCompare(String(b.label)))
+        .slice(-12)
+        .map(item => ({ label: item.label, value: item.value, display: `${item.value} ordenes | ${item.completed} aprob.`, color: "blue" }));
     }
 
-    function renderOrders(rows, metrics) {
-      return section("Ordenes de produccion", "Detalle trazable de los lotes filtrados.", `
-        ${kpis([
-          { value: fmtNum(metrics.total), label: "Ordenes visibles", kind: "warn" },
-          { value: fmtNum(metrics.active), label: "Pendientes", kind: metrics.active ? "warn" : "good" },
-          { value: fmtNum(metrics.approved), label: "Aprobadas", kind: "good" },
-          { value: fmtNum(metrics.issueRows), label: "Con mantenimiento", kind: metrics.issueRows ? "bad" : "good" },
-          { value: fmtHours(metrics.avgTotalMs), label: "Tiempo total promedio", kind: "warn" }
-        ])}
-        <div style="height:16px"></div>
-        ${ordersTable(rows)}
-      `);
-    }
-
-    function miniTable(rows) {
-      if (!rows.length) return `<div class="empty">No hay ordenes activas en esta area.</div>`;
-      return `
-        <div class="table-wrap">
-          <table style="min-width:680px">
-            <thead><tr><th>Lote / Producto</th><th>Estado</th><th>Ultimo hito</th></tr></thead>
-            <tbody>
-              ${rows.map(order => {
-                const st = stage(order);
-                return `
-                  <tr>
-                    <td><div class="lot">${esc(order.lot)}</div><div>${esc(order.product)}</div><div class="muted">${esc(order.type)}</div></td>
-                    <td><span class="badge ${st.badge}">${esc(st.label)}</span></td>
-                    <td>${esc(lastMilestone(order))}</td>
-                  </tr>
-                `;
-              }).join("")}
-            </tbody>
-          </table>
-        </div>
-      `;
-    }
-
-    function maintenanceList(items) {
-      const sorted = items.sort((a, b) => (asDate(b.reportedAt)?.getTime() || 0) - (asDate(a.reportedAt)?.getTime() || 0)).slice(0, 8);
-      if (!sorted.length) return `<div class="empty">No hay reportes de mantenimiento en el periodo.</div>`;
-      return `
-        <div class="timeline">
-          ${sorted.map(item => `
-            <div class="time-item">
-              <div class="time-node">${esc(item.order.lot)}</div>
-              <div>
-                <strong>${esc(item.area)}</strong><br>
-                <span class="muted">${esc(item.reason)}</span>
-              </div>
-              <span class="badge ${item.open ? "bad" : "good"}">${item.open ? "PENDIENTE" : "SOLUCIONADO"}</span>
-            </div>
-          `).join("")}
-        </div>
-      `;
-    }
-
-    function lastMilestone(order) {
-      const items = [
-        ["Calidad aprobo", order.qualityApprovedAt],
-        ["Calidad recibio", order.qualityReceivedAt],
-        ["Muestra enviada", order.sentQualityAt],
-        ["Produccion lista", order.productionReadyAt],
-        ["Produccion inicio", order.productionStartedAt],
-        ["Sala recibio", order.scReceivedAt],
-        ["MP envio a Sala", order.mpSentAt],
-        ["Insumos listos", order.suppliesReadyAt],
-        ["MP recibio", order.mpReceivedAt],
-        ["I+D aprobo", order.idApprovedAt],
-        ["I+D recibio", order.receivedAt]
-      ];
-      const found = items.find(([, value]) => value);
-      return found ? `${found[0]}: ${fmtTime(found[1])}` : "-";
-    }
-
-    function ordersTable(rows) {
-      if (!rows.length) return `<div class="empty">No hay ordenes con los filtros seleccionados.</div>`;
-      return `
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Lote / Producto</th>
-                <th>Estado actual</th>
-                <th>I+D</th>
-                <th>Materia Prima</th>
-                <th>Sala de Control</th>
-                <th>Calidad</th>
-                <th>Mantenimiento</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${rows.map(order => {
-                const st = stage(order);
-                return `
-                  <tr>
-                    <td>
-                      <div class="lot">${esc(order.lot)}</div>
-                      <div>${esc(order.product)}</div>
-                      <div class="muted">${esc(order.type)}</div>
-                    </td>
-                    <td><span class="badge ${st.badge}">${esc(st.label)}</span></td>
-                    <td>
-                      Recibe: ${fmtTime(order.receivedAt)}<br>
-                      Aprueba: ${fmtTime(order.idApprovedAt)}<br>
-                      Reajustes: ${fmtNum(order.idAdjustments)}
-                    </td>
-                    <td>
-                      Recibe: ${fmtTime(order.mpReceivedAt)}<br>
-                      Listos: ${fmtTime(order.suppliesReadyAt)}<br>
-                      Emite: ${fmtTime(order.mpSentAt)}
-                    </td>
-                    <td>
-                      Recibe: ${fmtTime(order.scReceivedAt)}<br>
-                      Inicio: ${fmtTime(order.productionStartedAt)}<br>
-                      A calidad: ${fmtTime(order.sentQualityAt)}
-                    </td>
-                    <td>
-                      Recibe: ${fmtTime(order.qualityReceivedAt)}<br>
-                      Aprueba: ${fmtTime(order.qualityApprovedAt)}<br>
-                      Correcciones: ${fmtNum(order.corrections)}
-                    </td>
-                    <td>
-                      <span class="badge ${order.openIssues.length ? "bad" : "good"}">
-                        ${order.openIssues.length ? `${order.openIssues.length} pendiente(s)` : `${order.issues.length} reporte(s)`}
-                      </span><br>
-                      Tiempo muerto: ${fmtHours(order.maintenanceMs)}
-                    </td>
-                  </tr>
-                `;
-              }).join("")}
-            </tbody>
-          </table>
-        </div>
-      `;
-    }
-
-    function buildExecutiveReport(rows, metrics, improvement = false) {
-      const from = el.fromDate.value || "inicio";
-      const to = el.toDate.value || "hoy";
-      const bottleneck = metrics.bottleneck.value ? `${metrics.bottleneck.label} (${fmtHours(metrics.bottleneck.value)})` : "sin datos suficientes";
-      const activeText = metrics.active
-        ? `${metrics.active} orden(es) siguen activas o pendientes dentro del flujo.`
-        : "No quedan ordenes pendientes dentro del periodo filtrado.";
-      const issueText = metrics.areas.maintenance.total
-        ? `Mantenimiento registra ${metrics.areas.maintenance.total} reporte(s), con ${metrics.areas.maintenance.open} pendiente(s) y ${fmtHours(metrics.areas.maintenance.deadMs)} de tiempo muerto visible.`
-        : "No hay reportes de mantenimiento asociados al periodo filtrado.";
-
-      const lines = [
-        `Informe ejecutivo Slurrys | ${from} a ${to}`,
-        "",
-        `Se registran ${metrics.total} orden(es) de produccion de Slurrys. ${metrics.approved} ya fueron aprobadas por Calidad y ${activeText}`,
-        `El tiempo total promedio desde recepcion en I+D hasta aprobacion final de Calidad es ${fmtHours(metrics.avgTotalMs)}.`,
-        `El cuello de botella operativo actual se ubica en ${bottleneck}.`,
-        `Calidad registra ${metrics.corrections} correccion(es) y ${metrics.qualityReformulations} reformulacion(es).`,
-        issueText
-      ];
-
-      if (improvement) {
-        lines.push("");
-        lines.push("Lectura de mejora continua:");
-        lines.push(`1. Priorizar la reduccion del tiempo promedio en ${metrics.bottleneck.label}.`);
-        lines.push("2. Mantener el cierre de problemas desde el area que reporta para que el tiempo muerto sea confiable.");
-        lines.push("3. Revisar productos con mayor cantidad de correcciones, reajustes o fallas para atacar variabilidad antes de producir.");
-      }
-
-      state.report = lines.join("\n");
-      return state.report;
+    function badge(text, kind = "") {
+      return `<span class="badge ${kind}">${esc(text)}</span>`;
     }
 
     function render() {
       const rows = filteredOrders();
       const metrics = buildMetrics(rows);
-      state.report = buildExecutiveReport(rows, metrics, state.view === "improvement");
+      state.lastReport = buildReport(rows, metrics);
+
       const views = {
-        general: () => renderGeneral(rows, metrics),
-        id: () => renderArea("id", rows, metrics),
-        mp: () => renderArea("mp", rows, metrics),
-        sc: () => renderArea("sc", rows, metrics),
-        quality: () => renderArea("quality", rows, metrics),
-        maintenance: () => renderArea("maintenance", rows, metrics),
-        improvement: () => renderImprovement(rows, metrics),
-        orders: () => renderOrders(rows, metrics)
+        general: renderGeneral,
+        capacity: renderCapacity,
+        mp: renderMp,
+        production: renderProduction,
+        quality: renderQuality,
+        maintenance: renderMaintenance,
+        improvement: renderImprovement,
+        orders: renderOrders,
+        report: renderReport
       };
-      el.content.innerHTML = (views[state.view] || views.general)();
-      el.updatedAt.textContent = state.lastUpdated ? fmtDate.format(state.lastUpdated) : "-";
+
+      el.content.innerHTML = rows.length || state.orders.length
+        ? views[state.view](rows, metrics)
+        : section("Sin datos de Slurrys / PLs", "La base esta conectada, pero aun no hay registros para analizar.", `<div class="empty">Cuando Materia Prima empiece a registrar lotes, este tablero se alimentara automaticamente.</div>`);
+    }
+
+    function renderGeneral(rows, metrics) {
+      return [
+        section("Lectura ejecutiva", "Respuesta directa a las preguntas gerenciales del sistema.", `
+          <div class="decision-card">
+            <div class="decision-badge">${esc(metrics.decision.label)}</div>
+            <div>
+              <h3>${esc(metrics.decision.label === "CAPACIDAD" ? "Wesco no esta produciendo todo lo que podria demandarse." : metrics.decision.label === "PUSH / DEMANDA" ? "La discusion pasa a Pintulac: demanda, venta o push." : "Lectura actual del flujo PLs.")}</h3>
+              <p>${esc(metrics.decision.text)}</p>
+            </div>
+          </div>
+        `),
+        section("Indicadores macro", "Capacidad, demanda, salida real y principal cuello de botella.", kpis([
+          { value: fmtNum(metrics.total), label: "PLs en el periodo", kind: "warn" },
+          { value: fmtNum(metrics.completed), label: "PLs aprobados por Calidad", kind: "good" },
+          { value: fmtNum(metrics.realCapacity, 1), label: "Capacidad real estimada / dia", kind: metrics.realCapacity >= metrics.demand ? "good" : "bad" },
+          { value: fmtNum(metrics.demand), label: "Demanda diaria objetivo", kind: "warn" },
+          { value: metrics.bottleneck.label, label: "Cuello de botella", kind: "bad" }
+        ])),
+        section("Flujo completo", "Estado de las ordenes desde Materia Prima hasta Calidad.", renderFlow(rows)),
+        section("Tiempos promedio por area", "Permite ver que parte del proceso consume mas tiempo del ciclo total.", `
+          <div class="grid-2">
+            <div class="panel">
+              <h3>Promedios por etapa</h3>
+              ${bars(metrics.areaTimes, { showZero: true })}
+            </div>
+            <div class="panel">
+              <h3>Carga diaria</h3>
+              ${bars(dailyBars(rows), { showZero: true })}
+            </div>
+          </div>
+        `),
+        section("Macro a micro", "Los productos, lotes y equipos que explican mas consumo de tiempo o problemas.", `
+          <div class="grid-3">
+            <div class="panel">
+              <h3>Productos mas lentos</h3>
+              ${bars(groupByProduct(rows, order => order.totalMs, { average: true }).slice(0, 8).map(item => ({ label: item.label, value: item.value, display: fmtHours(item.value), color: "red" })))}
+            </div>
+            <div class="panel">
+              <h3>Productos con mas correcciones</h3>
+              ${bars(groupByProduct(rows, order => order.corrections + order.reformulations).slice(0, 8).map(item => ({ label: item.label, value: item.value, display: `${fmtNum(item.value)} eventos`, color: "yellow" })))}
+            </div>
+            <div class="panel">
+              <h3>Equipos criticos</h3>
+              ${bars(machineBars(rows))}
+            </div>
+          </div>
+        `)
+      ].join("");
+    }
+
+    function renderFlow(rows) {
+      const counts = {
+        mp: rows.filter(order => stage(order).area === "MATERIA PRIMA").length,
+        transfer: rows.filter(order => stage(order).area === "TRASPASO").length,
+        production: rows.filter(order => stage(order).area === "PRODUCCION").length,
+        quality: rows.filter(order => stage(order).area === "CALIDAD").length,
+        completed: rows.filter(order => stage(order).area === "COMPLETADO").length
+      };
+      const steps = [
+        ["Materia Prima", "Registro, seleccion, pesaje y traslado de insumos.", counts.mp],
+        ["Traspaso", "Tiempo entre MP lista y recepcion en Sala de Control.", counts.transfer],
+        ["Produccion", "Inicio de produccion, problemas y tiempo de maquina.", counts.production],
+        ["Calidad", "Recepcion de muestra, analisis, correcciones y aprobacion.", counts.quality],
+        ["Aprobado", "PL liberado con trazabilidad completa.", counts.completed]
+      ];
+      return `<div class="flow">${steps.map(([title, text, value], index) => `
+        <div class="flow-step ${value ? "active" : ""} ${index === 4 && value ? "done" : ""}">
+          <strong>${esc(title)}</strong>
+          <span>${esc(text)}</span>
+          <div style="margin-top:14px">${badge(`${value} orden(es)`, value ? "warn" : "")}</div>
+        </div>
+      `).join("")}</div>`;
+    }
+
+    function renderCapacity(rows, metrics) {
+      const capacityGap = metrics.idealCapacity - metrics.realCapacity;
+      return [
+        section("Capacidad: Meta, demanda o push", "Compara demanda estimada, capacidad real y capacidad ideal del flujo PLs.", kpis([
+          { value: fmtNum(metrics.idealCapacity, 1), label: "Capacidad ideal / dia", kind: "good" },
+          { value: fmtNum(metrics.realCapacity, 1), label: "Capacidad real / dia", kind: metrics.realCapacity >= metrics.demand ? "good" : "bad" },
+          { value: fmtNum(capacityGap, 1), label: "Brecha ideal vs real", kind: capacityGap > 0 ? "warn" : "good" },
+          { value: fmtHours(metrics.taktMs), label: "Takt time demanda", kind: "warn" },
+          { value: fmtHours(metrics.actualTaktMs), label: "Actual takt time", kind: metrics.actualTaktMs <= metrics.taktMs ? "good" : "bad" }
+        ])),
+        section("Lectura gerencial", "Respuesta a las preguntas clave de capacidad.", `
+          <div class="grid-2">
+            <div class="decision-card">
+              <div class="decision-badge">${esc(metrics.decision.label)}</div>
+              <div>
+                <h3>${esc(metrics.decision.text)}</h3>
+                <p>Si la demanda diaria de Pintulac cambia, modifica el campo superior para recalcular takt time, capacidad real e ideal.</p>
+              </div>
+            </div>
+            <div class="panel">
+              <h3>Capacidad vs demanda</h3>
+              ${bars([
+                { label: "Demanda Pintulac", value: metrics.demand, display: `${fmtNum(metrics.demand)} PL/dia`, color: "red" },
+                { label: "Capacidad real", value: metrics.realCapacity, display: `${fmtNum(metrics.realCapacity, 1)} PL/dia`, color: "blue" },
+                { label: "Capacidad ideal", value: metrics.idealCapacity, display: `${fmtNum(metrics.idealCapacity, 1)} PL/dia`, color: "green" },
+                { label: "Salida real promedio", value: metrics.completedPerDay, display: `${fmtNum(metrics.completedPerDay, 1)} PL/dia`, color: "yellow" }
+              ], { showZero: true })}
+            </div>
+          </div>
+        `),
+        section("Takt y ciclo", "Relacion entre demanda, ciclo real y ciclo ideal.", `
+          <div class="grid-3">
+            <div class="panel">
+              <h3>Ciclo por etapa</h3>
+              ${bars(metrics.areaTimes, { showZero: true })}
+            </div>
+            <div class="panel">
+              <h3>Productos que limitan capacidad</h3>
+              ${bars(groupByProduct(rows, order => order.totalMs, { average: true }).slice(0, 8).map(item => ({ label: item.label, value: item.value, display: fmtHours(item.value), color: "red" })))}
+            </div>
+            <div class="panel">
+              <h3>Preguntas respondidas</h3>
+              <p class="subtitle"><b>Wesco produce lo que puede?</b><br>${metrics.realCapacity >= metrics.demand ? "Si, para la demanda configurada la capacidad real alcanza." : "No completamente, la demanda configurada supera la capacidad real estimada."}</p>
+              <p class="subtitle"><b>Pintulac puede vender mas?</b><br>${metrics.realCapacity > metrics.demand ? "Operativamente existe margen; debe validarse mercado y venta." : "Si vende mas, primero debe aumentarse capacidad o reducir ciclo."}</p>
+              <p class="subtitle"><b>Meta, demanda o push?</b><br>${esc(metrics.decision.label)}</p>
+            </div>
+          </div>
+        `)
+      ].join("");
+    }
+
+    function renderMp(rows, metrics) {
+      const received = rows.filter(order => order.mpStartedAt).length;
+      const ready = rows.filter(order => order.mpSentAt).length;
+      const inProcess = rows.filter(order => order.mpStartedAt && !order.mpSentAt).length;
+      return section("Materia Prima", "Objetivo: conocer tiempos por producto, traslado de materia y promedio para estimar produccion ideal.", `
+        ${kpis([
+          { value: fmtNum(received), label: "PLs iniciados en MP", kind: "warn" },
+          { value: fmtNum(inProcess), label: "En preparacion", kind: inProcess ? "warn" : "good" },
+          { value: fmtNum(ready), label: "Listos para Sala", kind: "good" },
+          { value: fmtHours(metrics.avgMpMs), label: "Tiempo promedio MP", kind: "warn" },
+          { value: fmtHours(metrics.avgTransferMs), label: "Tiempo promedio traspaso", kind: "warn" }
+        ])}
+        <div class="grid-2" style="margin-top:18px">
+          <div class="panel">
+            <h3>Tiempo MP por producto</h3>
+            ${bars(groupByProduct(rows, order => order.mpMs, { average: true }).slice(0, 10).map(item => ({ label: item.label, value: item.value, display: fmtHours(item.value), color: "yellow" })))}
+          </div>
+          <div class="panel">
+            <h3>Lotes mas lentos en MP</h3>
+            ${bars(topLots(rows, order => order.mpMs, order => fmtHours(order.mpMs), "red"))}
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:18px">
+          <div class="panel">
+            <h3>Traslado MP -> Sala</h3>
+            ${bars(groupByProduct(rows, order => order.transferMs, { average: true }).slice(0, 10).map(item => ({ label: item.label, value: item.value, display: fmtHours(item.value), color: "orange" })))}
+          </div>
+          <div class="panel">
+            <h3>Problemas en Materia Prima</h3>
+            ${bars(machineBars(rows.map(order => ({ ...order, issues: order.issues.filter(issue => issue.areaGroup === "MATERIA PRIMA") }))))}
+          </div>
+        </div>
+        <div style="height:18px"></div>
+        ${orderTable(rows, "mp")}
+      `);
+    }
+
+    function renderProduction(rows, metrics) {
+      const inProduction = rows.filter(order => order.productionStartedAt && !order.sentQualityAt && !order.qualityReceivedAt).length;
+      const produced = rows.filter(order => order.sentQualityAt || order.qualityReceivedAt).length;
+      return section("Produccion / OEE", "Objetivo: conocer tiempo por producto, eficiencia de maquinaria, tiempo perdido y takt time real.", `
+        ${kpis([
+          { value: fmtNum(inProduction), label: "PLs en produccion", kind: inProduction ? "warn" : "good" },
+          { value: fmtNum(produced), label: "Muestras enviadas a Calidad", kind: "good" },
+          { value: fmtHours(metrics.avgProductionMs), label: "Produccion promedio", kind: "warn" },
+          { value: fmtPct(metrics.oee), label: "OEE inicial estimado", kind: metrics.oee >= 70 ? "good" : "warn" },
+          { value: fmtHours(metrics.deadMs), label: "Tiempo perdido mantenimiento", kind: metrics.deadMs ? "bad" : "good" }
+        ])}
+        <div class="grid-3" style="margin-top:18px">
+          <div class="panel">
+            <h3>OEE inicial</h3>
+            ${bars([
+              { label: "Disponibilidad", value: metrics.availability, display: fmtPct(metrics.availability), color: "blue" },
+              { label: "Rendimiento", value: metrics.performance, display: fmtPct(metrics.performance), color: "yellow" },
+              { label: "Calidad", value: metrics.qualityRate, display: fmtPct(metrics.qualityRate), color: "green" },
+              { label: "OEE", value: metrics.oee, display: fmtPct(metrics.oee), color: metrics.oee >= 70 ? "green" : "red" }
+            ], { showZero: true })}
+          </div>
+          <div class="panel">
+            <h3>Tiempo produccion por producto</h3>
+            ${bars(groupByProduct(rows, order => order.productionMs, { average: true }).slice(0, 10).map(item => ({ label: item.label, value: item.value, display: fmtHours(item.value), color: "blue" })))}
+          </div>
+          <div class="panel">
+            <h3>Maquinas que mas afectan</h3>
+            ${bars(machineBars(rows))}
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:18px">
+          <div class="panel">
+            <h3>Lotes mas lentos en produccion</h3>
+            ${bars(topLots(rows, order => order.productionMs, order => fmtHours(order.productionMs), "red"))}
+          </div>
+          <div class="panel">
+            <h3>Takt time</h3>
+            ${bars([
+              { label: "Takt demanda", value: metrics.taktMs, display: fmtHours(metrics.taktMs), color: "green" },
+              { label: "Actual takt", value: metrics.actualTaktMs, display: fmtHours(metrics.actualTaktMs), color: "yellow" },
+              { label: "Ciclo produccion", value: metrics.avgProductionMs, display: fmtHours(metrics.avgProductionMs), color: "blue" },
+              { label: "Ciclo total", value: metrics.avgTotalMs, display: fmtHours(metrics.avgTotalMs), color: "red" }
+            ], { showZero: true })}
+          </div>
+        </div>
+        <div style="height:18px"></div>
+        ${orderTable(rows, "production")}
+      `);
+    }
+
+    function renderQuality(rows, metrics) {
+      const inQuality = rows.filter(order => (order.qualityReceivedAt || order.sentQualityAt) && !order.qualityApprovedAt).length;
+      return section("Calidad", "Objetivo: medir correcciones, reformulaciones, reprocesos y productos que consumen mas tiempo.", `
+        ${kpis([
+          { value: fmtNum(inQuality), label: "En analisis", kind: inQuality ? "warn" : "good" },
+          { value: fmtNum(metrics.completed), label: "Aprobados", kind: "good" },
+          { value: fmtNum(metrics.corrections), label: "Correcciones", kind: metrics.corrections ? "warn" : "good" },
+          { value: fmtNum(metrics.reformulations), label: "Reformulaciones", kind: metrics.reformulations ? "bad" : "good" },
+          { value: fmtHours(metrics.reprocessMs), label: "Tiempo en reprocesos", kind: metrics.reprocessMs ? "bad" : "good" }
+        ])}
+        <div class="grid-3" style="margin-top:18px">
+          <div class="panel">
+            <h3>Correcciones por producto</h3>
+            ${bars(groupByProduct(rows, order => order.corrections).slice(0, 10).map(item => ({ label: item.label, value: item.value, display: `${fmtNum(item.value)} corr.`, color: "yellow" })))}
+          </div>
+          <div class="panel">
+            <h3>Tiempo Calidad por producto</h3>
+            ${bars(groupByProduct(rows, order => order.qualityMs, { average: true }).slice(0, 10).map(item => ({ label: item.label, value: item.value, display: fmtHours(item.value), color: "red" })))}
+          </div>
+          <div class="panel">
+            <h3>Reprocesos por lote</h3>
+            ${bars(topLots(rows, order => order.reprocessMs || (order.corrections + order.reformulations), order => order.reprocessMs ? fmtHours(order.reprocessMs) : `${order.corrections + order.reformulations} eventos`, "red"))}
+          </div>
+        </div>
+        <div style="height:18px"></div>
+        ${orderTable(rows, "quality")}
+      `);
+    }
+
+    function renderMaintenance(rows, metrics) {
+      const open = metrics.openIssues.length;
+      const closed = metrics.allIssues.filter(issue => !issue.open).length;
+      return section("Mantenimiento", "Objetivo: medir errores, maquinas criticas, tiempo muerto y velocidad de solucion.", `
+        ${kpis([
+          { value: fmtNum(metrics.allIssues.length), label: "Reportes totales", kind: metrics.allIssues.length ? "warn" : "good" },
+          { value: fmtNum(open), label: "Reportes abiertos", kind: open ? "bad" : "good" },
+          { value: fmtNum(closed), label: "Reportes solucionados", kind: "good" },
+          { value: fmtHours(metrics.deadMs), label: "Tiempo muerto total", kind: metrics.deadMs ? "bad" : "good" },
+          { value: fmtHours(avgMs(metrics.allIssues.map(issue => issue.deadMs))), label: "Tiempo prom. solucion", kind: "warn" }
+        ])}
+        <div class="grid-2" style="margin-top:18px">
+          <div class="panel">
+            <h3>Maquina / equipo que mas se dana</h3>
+            ${bars(machineBars(rows))}
+          </div>
+          <div class="panel">
+            <h3>Area que mas reporta</h3>
+            ${bars(["MATERIA PRIMA", "PRODUCCION"].map(area => {
+              const issues = metrics.allIssues.filter(issue => issue.areaGroup === area);
+              return { label: area, value: issues.reduce((sum, issue) => sum + issue.deadMs, 0) || issues.length, display: `${issues.length} rep. | ${fmtHours(issues.reduce((sum, issue) => sum + issue.deadMs, 0))}`, color: area === "PRODUCCION" ? "red" : "yellow" };
+            }), { showZero: true })}
+          </div>
+        </div>
+        <div style="height:18px"></div>
+        ${maintenanceTable(rows)}
+      `);
+    }
+
+    function renderImprovement(rows, metrics) {
+      return section("Mejora Continua DMAIC", "Primero se crea M desde cero: data. Luego A, D, I y C.", `
+        ${kpis([
+          { value: "M", label: "Data lista para medir tiempos reales", kind: "good" },
+          { value: metrics.bottleneck.label, label: "Donde atacar primero", kind: "bad" },
+          { value: fmtHours(metrics.deadMs + metrics.reprocessMs), label: "Perdida visible", kind: metrics.deadMs + metrics.reprocessMs ? "bad" : "good" },
+          { value: fmtNum(metrics.corrections + metrics.reformulations), label: "Eventos de reproceso", kind: metrics.corrections + metrics.reformulations ? "warn" : "good" },
+          { value: fmtPct(metrics.oee), label: "KPI base OEE", kind: "warn" }
+        ])}
+        <div class="grid-3" style="margin-top:18px">
+          <div class="panel">
+            <h3>D - Dinero</h3>
+            <p class="subtitle">Se cuantifica con tiempo perdido: mantenimiento, reprocesos y ciclo excedido. Aun falta convertir hora perdida a costo hora.</p>
+          </div>
+          <div class="panel">
+            <h3>M - Data</h3>
+            <p class="subtitle">Ya se mide Materia Prima, traspaso, produccion, Calidad, mantenimiento y aprobacion final por lote/producto.</p>
+          </div>
+          <div class="panel">
+            <h3>A - Herramientas</h3>
+            <p class="subtitle">Pareto de productos, Pareto de maquinas, cuello de botella, takt time, OEE inicial, reprocesos y variabilidad por lote.</p>
+          </div>
+          <div class="panel">
+            <h3>I - IA / Automatizacion</h3>
+            <p class="subtitle">Siguiente fase: alertas automaticas cuando un PL supere el promedio, cuando un equipo repita fallas o cuando Calidad acumule correcciones.</p>
+          </div>
+          <div class="panel">
+            <h3>C - KPIs</h3>
+            <p class="subtitle">KPIs base: capacidad real, tiempo ciclo, takt, OEE, correcciones por producto, tiempo muerto, tiempo total PL y cuello de botella.</p>
+          </div>
+          <div class="panel">
+            <h3>Hipotesis causa</h3>
+            <p class="subtitle">${esc(rootCauseHypothesis(rows, metrics))}</p>
+          </div>
+        </div>
+      `);
+    }
+
+    function renderOrders(rows) {
+      return section("Ordenes PLs / Slurrys", "Vista micro por lote y producto.", orderTable(rows, "all"));
+    }
+
+    function renderReport(rows, metrics) {
+      return section("Informe ejecutivo", "Resumen con lenguaje gerencial listo para copiar.", `<div class="report" id="reportText">${esc(buildReport(rows, metrics))}</div>`);
+    }
+
+    function rootCauseHypothesis(rows, metrics) {
+      if (!rows.length) return "Sin datos suficientes.";
+      if (metrics.bottleneck.label === "Calidad" && metrics.corrections) return "El foco probable esta en variabilidad de producto, metodo de ajuste o parametros de calidad.";
+      if (metrics.bottleneck.label === "Produccion" && metrics.deadMs) return "El foco probable esta en maquinas, disponibilidad operativa y respuesta de mantenimiento.";
+      if (metrics.bottleneck.label === "Materia Prima") return "El foco probable esta en seleccion, pesaje, traslado, disponibilidad de insumos o equipos de MP.";
+      if (metrics.avgTransferMs > metrics.avgMpMs * .5) return "Existe oportunidad en coordinacion entre Materia Prima y Sala de Control.";
+      return "El proceso requiere mas datos, pero la primera lectura es reducir variabilidad y sostener captura completa por lote.";
+    }
+
+    function orderTable(rows, mode) {
+      const headers = {
+        mp: ["Lote / producto", "Inicio MP", "MP lista", "Tiempo MP", "Traspaso", "Estado"],
+        production: ["Lote / producto", "Recepcion Sala", "Inicio produccion", "Muestra Calidad", "Tiempo prod.", "Problemas"],
+        quality: ["Lote / producto", "Recepcion muestra", "Aprobacion", "Correcciones", "Reform.", "Tiempo Calidad"],
+        all: ["Lote / producto", "Estado", "MP", "Traspaso", "Produccion", "Calidad", "Problemas"]
+      }[mode] || ["Lote / producto", "Estado"];
+
+      const body = rows.slice(0, 80).map(order => {
+        const st = stage(order);
+        if (mode === "mp") return `
+          <tr>
+            <td><b>${esc(order.lot)}</b><br>${esc(order.product)}</td>
+            <td>${fmtTime(order.mpStartedAt)}</td>
+            <td>${fmtTime(order.mpSentAt)}</td>
+            <td>${fmtHours(order.mpMs)}</td>
+            <td>${fmtHours(order.transferMs)}</td>
+            <td>${badge(st.label, st.badge)}</td>
+          </tr>`;
+        if (mode === "production") return `
+          <tr>
+            <td><b>${esc(order.lot)}</b><br>${esc(order.product)}</td>
+            <td>${fmtTime(order.scReceivedAt)}</td>
+            <td>${fmtTime(order.productionStartedAt)}</td>
+            <td>${fmtTime(order.qualityReceivedAt || order.sentQualityAt)}</td>
+            <td>${fmtHours(order.productionMs)}</td>
+            <td>${order.issues.length ? badge(`${order.issues.length} rep.`, "bad") : badge("SIN REPORTE", "good")}</td>
+          </tr>`;
+        if (mode === "quality") return `
+          <tr>
+            <td><b>${esc(order.lot)}</b><br>${esc(order.product)}</td>
+            <td>${fmtTime(order.qualityReceivedAt)}</td>
+            <td>${fmtTime(order.qualityApprovedAt)}</td>
+            <td>${fmtNum(order.corrections)}</td>
+            <td>${fmtNum(order.reformulations)}</td>
+            <td>${fmtHours(order.qualityMs)}</td>
+          </tr>`;
+        return `
+          <tr>
+            <td><b>${esc(order.lot)}</b><br>${esc(order.product)}<br><small>${esc(order.type)}</small></td>
+            <td>${badge(st.label, st.badge)}</td>
+            <td>${fmtHours(order.mpMs)}</td>
+            <td>${fmtHours(order.transferMs)}</td>
+            <td>${fmtHours(order.productionMs)}</td>
+            <td>${fmtHours(order.qualityMs)}</td>
+            <td>${order.issues.length ? badge(`${order.issues.length} rep.`, order.openIssues.length ? "bad" : "warn") : badge("0", "good")}</td>
+          </tr>`;
+      }).join("");
+
+      return `<div class="table-wrap"><table>
+        <thead><tr>${headers.map(header => `<th>${esc(header)}</th>`).join("")}</tr></thead>
+        <tbody>${body || `<tr><td colspan="${headers.length}"><div class="empty">Sin ordenes para los filtros actuales.</div></td></tr>`}</tbody>
+      </table></div>`;
+    }
+
+    function maintenanceTable(rows) {
+      const issues = rows.flatMap(order => order.issues.map(issue => ({ ...issue, lot: order.lot, product: order.product })))
+        .sort((a, b) => (asDate(b.reportedAt)?.getTime() || 0) - (asDate(a.reportedAt)?.getTime() || 0));
+      const body = issues.slice(0, 80).map(issue => `
+        <tr>
+          <td>${fmtTime(issue.reportedAt)}</td>
+          <td><b>${esc(issue.lot)}</b><br>${esc(issue.product)}</td>
+          <td>${esc(issue.areaGroup)}</td>
+          <td>${esc(issue.machine)}</td>
+          <td>${esc(issue.reason)}</td>
+          <td>${fmtHours(issue.deadMs)}</td>
+          <td>${badge(issue.open ? "PENDIENTE" : "SOLUCIONADO", issue.open ? "bad" : "good")}</td>
+        </tr>
+      `).join("");
+      return `<div class="table-wrap"><table>
+        <thead><tr><th>Hora reporte</th><th>Lote / producto</th><th>Area</th><th>Maquina</th><th>Motivo</th><th>Tiempo muerto</th><th>Estado</th></tr></thead>
+        <tbody>${body || `<tr><td colspan="7"><div class="empty">Sin reportes de mantenimiento para los filtros actuales.</div></td></tr>`}</tbody>
+      </table></div>`;
+    }
+
+    function buildReport(rows, metrics) {
+      const from = el.fromDate.value || "inicio";
+      const to = el.toDate.value || "hoy";
+      return [
+        `Informe ejecutivo PLs / Slurrys | ${from} a ${to}`,
+        ``,
+        `1. Lectura general`,
+        `Se analizaron ${metrics.total} PL(s) de Slurrys. ${metrics.completed} estan aprobados por Calidad y ${metrics.active} siguen activos o pendientes.`,
+        ``,
+        `2. Capacidad`,
+        `Con una demanda diaria configurada de ${fmtNum(metrics.demand)} PL/dia y ${fmtNum(metrics.shiftHours, 1)} h disponibles, la capacidad real estimada es ${fmtNum(metrics.realCapacity, 1)} PL/dia. La capacidad ideal estimada es ${fmtNum(metrics.idealCapacity, 1)} PL/dia.`,
+        `Decision: ${metrics.decision.label}. ${metrics.decision.text}`,
+        ``,
+        `3. Cuello de botella`,
+        `El mayor tiempo promedio esta en ${metrics.bottleneck.label} con ${metrics.bottleneck.display}. El tiempo total promedio por PL cerrado es ${fmtHours(metrics.avgTotalMs)}.`,
+        ``,
+        `4. Produccion y OEE`,
+        `OEE inicial estimado: ${fmtPct(metrics.oee)}. Disponibilidad: ${fmtPct(metrics.availability)}, rendimiento: ${fmtPct(metrics.performance)}, calidad: ${fmtPct(metrics.qualityRate)}. Tiempo perdido por mantenimiento: ${fmtHours(metrics.deadMs)}.`,
+        ``,
+        `5. Calidad`,
+        `Correcciones: ${metrics.corrections}. Reformulaciones: ${metrics.reformulations}. Tiempo asociado a reprocesos: ${fmtHours(metrics.reprocessMs)}.`,
+        ``,
+        `6. Mejora continua`,
+        `Primer ataque recomendado: ${metrics.bottleneck.label}. Hipotesis: ${rootCauseHypothesis(rows, metrics)}`
+      ].join("\n");
     }
 
     function connectFirebase() {
-      if (state.unsubscribe) return;
       try {
+        el.connectionState.textContent = "Firebase conectado";
         const q = query(collection(db, COLLECTION_NAME));
+        state.unsubscribe?.();
         state.unsubscribe = onSnapshot(q, snapshot => {
           state.orders = snapshot.docs
             .map(doc => normalizeOrder(doc.data(), doc.id))
-            .filter(order => RECORD_TYPES.includes(order.recordType));
-          state.lastUpdated = new Date();
-          el.connectionState.textContent = `Conectado: ${state.orders.length} orden(es)`;
+            .filter(order => !order.recordType || RECORD_TYPES.includes(order.recordType))
+            .filter(order => order.type.includes("SLURRY") || order.type.includes("PL"));
+          el.updatedAt.textContent = fmtDate.format(new Date());
           render();
         }, error => {
-          console.error(error);
+          console.warn("No se pudo leer Firebase.", error);
           el.connectionState.textContent = "Error leyendo Firebase";
+          render();
         });
       } catch (error) {
-        console.error(error);
-        el.connectionState.textContent = "No se pudo conectar Firebase";
+        console.warn("No se pudo conectar Firebase.", error);
+        el.connectionState.textContent = "Sin conexion Firebase";
+        render();
       }
     }
 
-    function init() {
+    function setDefaultDates() {
       const today = todayISO();
-      el.fromDate.value = addDaysISO(today, -30);
       el.toDate.value = today;
+      el.fromDate.value = addDaysISO(today, -30);
+    }
+
+    function init() {
+      setDefaultDates();
+      el.demandInput.value = state.params.demand;
+      el.shiftHoursInput.value = state.params.shiftHours;
+
       document.querySelectorAll(".nav-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           state.view = btn.dataset.view;
@@ -2124,24 +1529,29 @@
           render();
         });
       });
-      [el.fromDate, el.toDate, el.statusFilter, el.areaFilter, el.searchInput].forEach(input => {
-        input.addEventListener("input", render);
-        input.addEventListener("change", render);
+
+      [el.fromDate, el.toDate, el.statusFilter, el.searchInput].forEach(input => input.addEventListener("input", render));
+      el.demandInput.addEventListener("input", () => {
+        state.params.demand = Number(el.demandInput.value) || 1;
+        saveParams();
+        render();
+      });
+      el.shiftHoursInput.addEventListener("input", () => {
+        state.params.shiftHours = Number(el.shiftHoursInput.value) || 8;
+        saveParams();
+        render();
       });
       el.refreshBtn.addEventListener("click", render);
       el.copyReportBtn.addEventListener("click", async () => {
-        if (!state.report) {
-          const rows = filteredOrders();
-          state.report = buildExecutiveReport(rows, buildMetrics(rows));
-        }
         try {
-          await navigator.clipboard.writeText(state.report);
+          await navigator.clipboard.writeText(state.lastReport || "");
           el.copyReportBtn.textContent = "Informe copiado";
-          setTimeout(() => { el.copyReportBtn.textContent = "Copiar informe"; }, 1600);
+          setTimeout(() => el.copyReportBtn.textContent = "Copiar informe", 1400);
         } catch {
-          alert("No se pudo copiar el informe automaticamente.");
+          alert(state.lastReport || "Sin informe disponible.");
         }
       });
+
       render();
       connectFirebase();
     }
