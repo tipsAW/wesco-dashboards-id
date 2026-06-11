@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard PLs / Slurrys | WESCO</title>
+  <title>Dashboard PLs | WESCO</title>
   <style>
     :root {
       --blue: #123f8c;
@@ -149,7 +149,7 @@
 
     .filters {
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px;
       padding: 18px;
       margin-top: 18px;
@@ -456,10 +456,10 @@
     <section class="hero">
       <div>
         <div class="brand"><span class="brand-mark"></span><span>WESCO PINTURAS</span></div>
-        <h1>Dashboard PLs / Slurrys</h1>
+        <h1>Dashboard PLs</h1>
         <p class="lead">
-          Tablero gerencial para responder si Wesco esta produciendo lo que puede, si Pintulac puede vender mas,
-          y donde esta el cuello de botella real: Materia Prima, Produccion, Calidad o Mantenimiento.
+          Storytelling operativo de PLs: cada lote se sigue desde Materia Prima hasta Calidad, mostrando tiempos,
+          cuellos de botella, correcciones y eventos de mantenimiento que explican el desempeno real del proceso.
         </p>
         <div class="status-line">
           <span class="chip"><span class="dot"></span><span id="connectionState">Conectando Firebase...</span></span>
@@ -497,25 +497,14 @@
         <label for="searchInput">Buscar lote / producto</label>
         <input id="searchInput" type="search" placeholder="LOTE O PRODUCTO" />
       </div>
-      <div>
-        <label for="demandInput">Demanda diaria Pintulac</label>
-        <input id="demandInput" type="number" min="1" step="1" />
-      </div>
-      <div>
-        <label for="shiftHoursInput">Horas disponibles / dia</label>
-        <input id="shiftHoursInput" type="number" min="1" step="0.5" />
-      </div>
     </section>
 
     <nav class="nav" aria-label="Vistas">
       <button class="nav-btn active" data-view="general" type="button">General</button>
-      <button class="nav-btn" data-view="capacity" type="button">Capacidad</button>
       <button class="nav-btn" data-view="mp" type="button">Materia Prima</button>
-      <button class="nav-btn" data-view="production" type="button">Produccion / OEE</button>
+      <button class="nav-btn" data-view="production" type="button">Produccion</button>
       <button class="nav-btn" data-view="quality" type="button">Calidad</button>
       <button class="nav-btn" data-view="maintenance" type="button">Mantenimiento</button>
-      <button class="nav-btn" data-view="improvement" type="button">Mejora Continua</button>
-      <button class="nav-btn" data-view="orders" type="button">Ordenes</button>
       <button class="nav-btn" data-view="report" type="button">Informe</button>
     </nav>
 
@@ -538,8 +527,6 @@
 
     const COLLECTION_NAME = "slurrys_ordenes";
     const RECORD_TYPES = ["pls_production_order", "pls_order"];
-    const PARAMS_KEY = "wesco_pls_dashboard_params_v1";
-
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
@@ -547,8 +534,7 @@
       orders: [],
       view: "general",
       unsubscribe: null,
-      lastReport: "",
-      params: loadParams()
+      lastReport: ""
     };
 
     const el = {
@@ -557,8 +543,6 @@
       toDate: document.getElementById("toDate"),
       statusFilter: document.getElementById("statusFilter"),
       searchInput: document.getElementById("searchInput"),
-      demandInput: document.getElementById("demandInput"),
-      shiftHoursInput: document.getElementById("shiftHoursInput"),
       connectionState: document.getElementById("connectionState"),
       updatedAt: document.getElementById("updatedAt"),
       refreshBtn: document.getElementById("refreshBtn"),
@@ -567,18 +551,6 @@
 
     const fmtDate = new Intl.DateTimeFormat("es-EC", { dateStyle: "short", timeStyle: "short" });
     const fmtDay = new Intl.DateTimeFormat("es-EC", { weekday: "short", day: "2-digit", month: "2-digit" });
-
-    function loadParams() {
-      try {
-        return { demand: 8, shiftHours: 8, parallel: 1, ...JSON.parse(localStorage.getItem(PARAMS_KEY) || "{}") };
-      } catch {
-        return { demand: 8, shiftHours: 8, parallel: 1 };
-      }
-    }
-
-    function saveParams() {
-      localStorage.setItem(PARAMS_KEY, JSON.stringify(state.params));
-    }
 
     function todayISO() {
       const d = new Date();
@@ -838,9 +810,6 @@
       const active = rows.filter(order => !order.qualityApprovedAt);
       const allIssues = rows.flatMap(order => order.issues);
       const openIssues = rows.flatMap(order => order.openIssues);
-      const demand = Math.max(1, Number(state.params.demand) || 1);
-      const shiftHours = Math.max(1, Number(state.params.shiftHours) || 8);
-      const availableMs = shiftHours * 36e5;
       const days = Math.max(1, new Set(rows.map(order => order.date).filter(Boolean)).size || 1);
       const completedPerDay = completed.length / days;
       const avgTotalMs = avgMs(completed.map(order => order.totalMs));
@@ -850,10 +819,6 @@
       const avgQualityMs = avgMs(rows.map(order => order.qualityMs));
       const idealCycleMs = percentile(completed.map(order => order.totalMs), .25) || avgTotalMs;
       const idealProductionMs = percentile(rows.map(order => order.productionMs), .25) || avgProductionMs;
-      const realCapacity = avgTotalMs ? availableMs / avgTotalMs : 0;
-      const idealCapacity = idealCycleMs ? availableMs / idealCycleMs : 0;
-      const taktMs = demand ? availableMs / demand : 0;
-      const actualTaktMs = completed.length ? (availableMs * days) / completed.length : 0;
       const deadMs = allIssues.reduce((sum, issue) => sum + issue.deadMs, 0);
       const availability = avgProductionMs ? Math.max(0, Math.min(100, ((avgProductionMs - (deadMs / Math.max(1, rows.length))) / avgProductionMs) * 100)) : 0;
       const performance = avgProductionMs && idealProductionMs ? Math.min(100, (idealProductionMs / avgProductionMs) * 100) : 0;
@@ -866,27 +831,25 @@
         { label: "Calidad", value: avgQualityMs, display: fmtHours(avgQualityMs), color: "red" }
       ];
       const bottleneck = [...areaTimes].sort((a, b) => b.value - a.value)[0] || areaTimes[0];
-      const decision = executiveDecision({ realCapacity, idealCapacity, completedPerDay, demand, bottleneck, openIssues });
+      const totalAreaMs = areaTimes.reduce((sum, item) => sum + item.value, 0);
+      const bottleneckShare = totalAreaMs ? (bottleneck.value / totalAreaMs) * 100 : 0;
+      const cycleVariationMs = percentile(completed.map(order => order.totalMs), .75) - percentile(completed.map(order => order.totalMs), .25);
+      const decision = executiveDecision({ rows, completed, active, bottleneck, bottleneckShare, openIssues, deadMs });
 
       return {
         total: rows.length,
         completed: completed.length,
         active: active.length,
         completedPerDay,
-        demand,
-        shiftHours,
-        availableMs,
         avgTotalMs,
         avgMpMs,
         avgTransferMs,
         avgProductionMs,
         avgQualityMs,
-        realCapacity,
-        idealCapacity,
-        taktMs,
-        actualTaktMs,
         idealCycleMs,
         idealProductionMs,
+        cycleVariationMs,
+        bottleneckShare,
         allIssues,
         openIssues,
         deadMs,
@@ -905,38 +868,38 @@
     }
 
     function executiveDecision(data) {
-      if (!data.realCapacity || !data.demand) {
+      if (!data.rows.length || !data.completed.length) {
         return {
           label: "MEDIR PRIMERO",
           kind: "warn",
-          text: "Aun faltan ciclos cerrados para comparar capacidad real contra demanda. La prioridad es alimentar datos completos."
+          text: "Aun faltan ciclos cerrados para contar la historia completa del PL desde Materia Prima hasta aprobacion de Calidad."
         };
       }
-      if (data.demand > data.realCapacity * 1.05) {
+      if (data.openIssues.length || data.deadMs) {
         return {
-          label: "CAPACIDAD",
+          label: "MANTENIMIENTO",
           kind: "bad",
-          text: `La demanda diaria supera la capacidad real estimada. El cuello de botella principal es ${data.bottleneck.label}.`
+          text: "Los reportes de mantenimiento estan explicando tiempo muerto. La prioridad es separar tiempo productivo de tiempo detenido."
         };
       }
-      if (data.realCapacity > data.demand * 1.15 && data.completedPerDay < data.demand * .9) {
+      if (data.bottleneck.label === "Calidad") {
         return {
-          label: "PUSH / DEMANDA",
+          label: "CALIDAD",
           kind: "warn",
-          text: "La capacidad real parece mayor que la salida actual. Hay que validar si Pintulac puede vender mas o si se necesita empujar plan comercial."
+          text: "La aprobacion de Calidad esta concentrando el mayor tiempo. Hay que revisar correcciones, criterios y variabilidad por producto."
         };
       }
-      if (data.openIssues.length) {
+      if (data.bottleneckShare >= 40) {
         return {
-          label: "ESTABILIDAD",
+          label: "CUELLO DE BOTELLA",
           kind: "warn",
-          text: "La capacidad existe, pero hay problemas abiertos que pueden distorsionar el flujo y generar tiempo muerto."
+          text: `El tiempo del proceso se concentra en ${data.bottleneck.label}. Esa area explica la mayor parte del ciclo del PL.`
         };
       }
       return {
-        label: "BALANCEADO",
+        label: "FLUJO CONTROLADO",
         kind: "good",
-        text: "La capacidad real, la demanda y la salida se encuentran relativamente alineadas. La mejora debe enfocarse en reducir variabilidad."
+        text: "El flujo no muestra una concentracion critica en una sola area. La mejora debe enfocarse en sostener captura y reducir variabilidad por lote."
       };
     }
 
@@ -1045,40 +1008,37 @@
 
       const views = {
         general: renderGeneral,
-        capacity: renderCapacity,
         mp: renderMp,
         production: renderProduction,
         quality: renderQuality,
         maintenance: renderMaintenance,
-        improvement: renderImprovement,
-        orders: renderOrders,
         report: renderReport
       };
 
       el.content.innerHTML = rows.length || state.orders.length
         ? views[state.view](rows, metrics)
-        : section("Sin datos de Slurrys / PLs", "La base esta conectada, pero aun no hay registros para analizar.", `<div class="empty">Cuando Materia Prima empiece a registrar lotes, este tablero se alimentara automaticamente.</div>`);
+        : section("Sin datos de PLs", "La base esta conectada, pero aun no hay registros para analizar.", `<div class="empty">Cuando Materia Prima empiece a registrar lotes, este tablero se alimentara automaticamente.</div>`);
     }
 
     function renderGeneral(rows, metrics) {
       return [
-        section("Lectura ejecutiva", "Respuesta directa a las preguntas gerenciales del sistema.", `
+        section("Lectura ejecutiva", "Historia operativa del flujo PLs: que lote se hizo, donde se consumio tiempo y que area explica la variacion.", `
           <div class="decision-card">
             <div class="decision-badge">${esc(metrics.decision.label)}</div>
             <div>
-              <h3>${esc(metrics.decision.label === "CAPACIDAD" ? "Wesco no esta produciendo todo lo que podria demandarse." : metrics.decision.label === "PUSH / DEMANDA" ? "La discusion pasa a Pintulac: demanda, venta o push." : "Lectura actual del flujo PLs.")}</h3>
+              <h3>${esc(metrics.decision.label === "MEDIR PRIMERO" ? "Todavia falta cerrar ciclos completos para leer tendencia." : "El tablero ya esta contando donde se mueve o se detiene el proceso.")}</h3>
               <p>${esc(metrics.decision.text)}</p>
             </div>
           </div>
         `),
-        section("Indicadores macro", "Capacidad, demanda, salida real y principal cuello de botella.", kpis([
+        section("Indicadores macro", "Resumen del periodo seleccionado y del desempeno real del flujo.", kpis([
           { value: fmtNum(metrics.total), label: "PLs en el periodo", kind: "warn" },
           { value: fmtNum(metrics.completed), label: "PLs aprobados por Calidad", kind: "good" },
-          { value: fmtNum(metrics.realCapacity, 1), label: "Capacidad real estimada / dia", kind: metrics.realCapacity >= metrics.demand ? "good" : "bad" },
-          { value: fmtNum(metrics.demand), label: "Demanda diaria objetivo", kind: "warn" },
+          { value: fmtNum(metrics.active), label: "PLs activos o pendientes", kind: metrics.active ? "warn" : "good" },
+          { value: fmtHours(metrics.avgTotalMs), label: "Tiempo total promedio", kind: "warn" },
           { value: metrics.bottleneck.label, label: "Cuello de botella", kind: "bad" }
         ])),
-        section("Flujo completo", "Estado de las ordenes desde Materia Prima hasta Calidad.", renderFlow(rows)),
+        section("Flujo completo", "Estado de los lotes desde Materia Prima hasta aprobacion final de Calidad.", renderFlow(rows)),
         section("Tiempos promedio por area", "Permite ver que parte del proceso consume mas tiempo del ciclo total.", `
           <div class="grid-2">
             <div class="panel">
@@ -1091,7 +1051,7 @@
             </div>
           </div>
         `),
-        section("Macro a micro", "Los productos, lotes y equipos que explican mas consumo de tiempo o problemas.", `
+        section("Macro a micro", "Productos, lotes y equipos que explican el desempeno del proceso.", `
           <div class="grid-3">
             <div class="panel">
               <h3>Productos mas lentos</h3>
@@ -1106,7 +1066,8 @@
               ${bars(machineBars(rows))}
             </div>
           </div>
-        `)
+        `),
+        section("Trazabilidad por lote", "Vista compacta para bajar del indicador general al lote/producto especifico.", orderTable(rows, "all"))
       ].join("");
     }
 
@@ -1132,57 +1093,6 @@
           <div style="margin-top:14px">${badge(`${value} orden(es)`, value ? "warn" : "")}</div>
         </div>
       `).join("")}</div>`;
-    }
-
-    function renderCapacity(rows, metrics) {
-      const capacityGap = metrics.idealCapacity - metrics.realCapacity;
-      return [
-        section("Capacidad: Meta, demanda o push", "Compara demanda estimada, capacidad real y capacidad ideal del flujo PLs.", kpis([
-          { value: fmtNum(metrics.idealCapacity, 1), label: "Capacidad ideal / dia", kind: "good" },
-          { value: fmtNum(metrics.realCapacity, 1), label: "Capacidad real / dia", kind: metrics.realCapacity >= metrics.demand ? "good" : "bad" },
-          { value: fmtNum(capacityGap, 1), label: "Brecha ideal vs real", kind: capacityGap > 0 ? "warn" : "good" },
-          { value: fmtHours(metrics.taktMs), label: "Takt time demanda", kind: "warn" },
-          { value: fmtHours(metrics.actualTaktMs), label: "Actual takt time", kind: metrics.actualTaktMs <= metrics.taktMs ? "good" : "bad" }
-        ])),
-        section("Lectura gerencial", "Respuesta a las preguntas clave de capacidad.", `
-          <div class="grid-2">
-            <div class="decision-card">
-              <div class="decision-badge">${esc(metrics.decision.label)}</div>
-              <div>
-                <h3>${esc(metrics.decision.text)}</h3>
-                <p>Si la demanda diaria de Pintulac cambia, modifica el campo superior para recalcular takt time, capacidad real e ideal.</p>
-              </div>
-            </div>
-            <div class="panel">
-              <h3>Capacidad vs demanda</h3>
-              ${bars([
-                { label: "Demanda Pintulac", value: metrics.demand, display: `${fmtNum(metrics.demand)} PL/dia`, color: "red" },
-                { label: "Capacidad real", value: metrics.realCapacity, display: `${fmtNum(metrics.realCapacity, 1)} PL/dia`, color: "blue" },
-                { label: "Capacidad ideal", value: metrics.idealCapacity, display: `${fmtNum(metrics.idealCapacity, 1)} PL/dia`, color: "green" },
-                { label: "Salida real promedio", value: metrics.completedPerDay, display: `${fmtNum(metrics.completedPerDay, 1)} PL/dia`, color: "yellow" }
-              ], { showZero: true })}
-            </div>
-          </div>
-        `),
-        section("Takt y ciclo", "Relacion entre demanda, ciclo real y ciclo ideal.", `
-          <div class="grid-3">
-            <div class="panel">
-              <h3>Ciclo por etapa</h3>
-              ${bars(metrics.areaTimes, { showZero: true })}
-            </div>
-            <div class="panel">
-              <h3>Productos que limitan capacidad</h3>
-              ${bars(groupByProduct(rows, order => order.totalMs, { average: true }).slice(0, 8).map(item => ({ label: item.label, value: item.value, display: fmtHours(item.value), color: "red" })))}
-            </div>
-            <div class="panel">
-              <h3>Preguntas respondidas</h3>
-              <p class="subtitle"><b>Wesco produce lo que puede?</b><br>${metrics.realCapacity >= metrics.demand ? "Si, para la demanda configurada la capacidad real alcanza." : "No completamente, la demanda configurada supera la capacidad real estimada."}</p>
-              <p class="subtitle"><b>Pintulac puede vender mas?</b><br>${metrics.realCapacity > metrics.demand ? "Operativamente existe margen; debe validarse mercado y venta." : "Si vende mas, primero debe aumentarse capacidad o reducir ciclo."}</p>
-              <p class="subtitle"><b>Meta, demanda o push?</b><br>${esc(metrics.decision.label)}</p>
-            </div>
-          </div>
-        `)
-      ].join("");
     }
 
     function renderMp(rows, metrics) {
@@ -1225,7 +1135,7 @@
     function renderProduction(rows, metrics) {
       const inProduction = rows.filter(order => order.productionStartedAt && !order.sentQualityAt && !order.qualityReceivedAt).length;
       const produced = rows.filter(order => order.sentQualityAt || order.qualityReceivedAt).length;
-      return section("Produccion / OEE", "Objetivo: conocer tiempo por producto, eficiencia de maquinaria, tiempo perdido y takt time real.", `
+      return section("Produccion", "Objetivo: conocer tiempo por producto, comportamiento de maquina, OEE inicial y tiempo perdido por mantenimiento.", `
         ${kpis([
           { value: fmtNum(inProduction), label: "PLs en produccion", kind: inProduction ? "warn" : "good" },
           { value: fmtNum(produced), label: "Muestras enviadas a Calidad", kind: "good" },
@@ -1258,12 +1168,12 @@
             ${bars(topLots(rows, order => order.productionMs, order => fmtHours(order.productionMs), "red"))}
           </div>
           <div class="panel">
-            <h3>Takt time</h3>
+            <h3>Tiempo de ciclo</h3>
             ${bars([
-              { label: "Takt demanda", value: metrics.taktMs, display: fmtHours(metrics.taktMs), color: "green" },
-              { label: "Actual takt", value: metrics.actualTaktMs, display: fmtHours(metrics.actualTaktMs), color: "yellow" },
+              { label: "Mejor ciclo cerrado", value: metrics.idealCycleMs, display: fmtHours(metrics.idealCycleMs), color: "green" },
               { label: "Ciclo produccion", value: metrics.avgProductionMs, display: fmtHours(metrics.avgProductionMs), color: "blue" },
-              { label: "Ciclo total", value: metrics.avgTotalMs, display: fmtHours(metrics.avgTotalMs), color: "red" }
+              { label: "Ciclo total", value: metrics.avgTotalMs, display: fmtHours(metrics.avgTotalMs), color: "red" },
+              { label: "Variacion del ciclo", value: metrics.cycleVariationMs, display: fmtHours(metrics.cycleVariationMs), color: "yellow" }
             ], { showZero: true })}
           </div>
         </div>
@@ -1328,48 +1238,6 @@
         <div style="height:18px"></div>
         ${maintenanceTable(rows)}
       `);
-    }
-
-    function renderImprovement(rows, metrics) {
-      return section("Mejora Continua DMAIC", "Primero se crea M desde cero: data. Luego A, D, I y C.", `
-        ${kpis([
-          { value: "M", label: "Data lista para medir tiempos reales", kind: "good" },
-          { value: metrics.bottleneck.label, label: "Donde atacar primero", kind: "bad" },
-          { value: fmtHours(metrics.deadMs + metrics.reprocessMs), label: "Perdida visible", kind: metrics.deadMs + metrics.reprocessMs ? "bad" : "good" },
-          { value: fmtNum(metrics.corrections + metrics.reformulations), label: "Eventos de reproceso", kind: metrics.corrections + metrics.reformulations ? "warn" : "good" },
-          { value: fmtPct(metrics.oee), label: "KPI base OEE", kind: "warn" }
-        ])}
-        <div class="grid-3" style="margin-top:18px">
-          <div class="panel">
-            <h3>D - Dinero</h3>
-            <p class="subtitle">Se cuantifica con tiempo perdido: mantenimiento, reprocesos y ciclo excedido. Aun falta convertir hora perdida a costo hora.</p>
-          </div>
-          <div class="panel">
-            <h3>M - Data</h3>
-            <p class="subtitle">Ya se mide Materia Prima, traspaso, produccion, Calidad, mantenimiento y aprobacion final por lote/producto.</p>
-          </div>
-          <div class="panel">
-            <h3>A - Herramientas</h3>
-            <p class="subtitle">Pareto de productos, Pareto de maquinas, cuello de botella, takt time, OEE inicial, reprocesos y variabilidad por lote.</p>
-          </div>
-          <div class="panel">
-            <h3>I - IA / Automatizacion</h3>
-            <p class="subtitle">Siguiente fase: alertas automaticas cuando un PL supere el promedio, cuando un equipo repita fallas o cuando Calidad acumule correcciones.</p>
-          </div>
-          <div class="panel">
-            <h3>C - KPIs</h3>
-            <p class="subtitle">KPIs base: capacidad real, tiempo ciclo, takt, OEE, correcciones por producto, tiempo muerto, tiempo total PL y cuello de botella.</p>
-          </div>
-          <div class="panel">
-            <h3>Hipotesis causa</h3>
-            <p class="subtitle">${esc(rootCauseHypothesis(rows, metrics))}</p>
-          </div>
-        </div>
-      `);
-    }
-
-    function renderOrders(rows) {
-      return section("Ordenes PLs / Slurrys", "Vista micro por lote y producto.", orderTable(rows, "all"));
     }
 
     function renderReport(rows, metrics) {
@@ -1464,25 +1332,29 @@
       const from = el.fromDate.value || "inicio";
       const to = el.toDate.value || "hoy";
       return [
-        `Informe ejecutivo PLs / Slurrys | ${from} a ${to}`,
+        `Informe ejecutivo PLs | ${from} a ${to}`,
         ``,
         `1. Lectura general`,
-        `Se analizaron ${metrics.total} PL(s) de Slurrys. ${metrics.completed} estan aprobados por Calidad y ${metrics.active} siguen activos o pendientes.`,
+        `Se analizaron ${metrics.total} PL(s). Los PLs son producto intermedio para la fabricacion de pinturas; por eso la lectura se centra en trazabilidad, tiempos de proceso, liberacion de Calidad y estabilidad operativa.`,
+        `${metrics.completed} PL(s) estan aprobados por Calidad y ${metrics.active} siguen activos o pendientes.`,
         ``,
-        `2. Capacidad`,
-        `Con una demanda diaria configurada de ${fmtNum(metrics.demand)} PL/dia y ${fmtNum(metrics.shiftHours, 1)} h disponibles, la capacidad real estimada es ${fmtNum(metrics.realCapacity, 1)} PL/dia. La capacidad ideal estimada es ${fmtNum(metrics.idealCapacity, 1)} PL/dia.`,
-        `Decision: ${metrics.decision.label}. ${metrics.decision.text}`,
+        `2. Historia del flujo`,
+        `El tiempo total promedio de un PL cerrado es ${fmtHours(metrics.avgTotalMs)}. El cuello de botella actual es ${metrics.bottleneck.label}, con ${metrics.bottleneck.display} promedio y una concentracion estimada de ${fmtPct(metrics.bottleneckShare)} del tiempo medido por area.`,
+        `Lectura ejecutiva: ${metrics.decision.label}. ${metrics.decision.text}`,
         ``,
-        `3. Cuello de botella`,
-        `El mayor tiempo promedio esta en ${metrics.bottleneck.label} con ${metrics.bottleneck.display}. El tiempo total promedio por PL cerrado es ${fmtHours(metrics.avgTotalMs)}.`,
+        `3. Materia Prima`,
+        `Materia Prima tarda en promedio ${fmtHours(metrics.avgMpMs)} en preparacion y ${fmtHours(metrics.avgTransferMs)} en el traspaso hacia Sala de Control. Este bloque permite identificar si el retraso nace en seleccion, pesaje, traslado o coordinacion entre areas.`,
         ``,
         `4. Produccion y OEE`,
-        `OEE inicial estimado: ${fmtPct(metrics.oee)}. Disponibilidad: ${fmtPct(metrics.availability)}, rendimiento: ${fmtPct(metrics.performance)}, calidad: ${fmtPct(metrics.qualityRate)}. Tiempo perdido por mantenimiento: ${fmtHours(metrics.deadMs)}.`,
+        `Produccion tarda en promedio ${fmtHours(metrics.avgProductionMs)}. OEE inicial estimado: ${fmtPct(metrics.oee)}. Disponibilidad: ${fmtPct(metrics.availability)}, rendimiento: ${fmtPct(metrics.performance)}, calidad: ${fmtPct(metrics.qualityRate)}. Tiempo muerto asociado a mantenimiento: ${fmtHours(metrics.deadMs)}.`,
         ``,
         `5. Calidad`,
-        `Correcciones: ${metrics.corrections}. Reformulaciones: ${metrics.reformulations}. Tiempo asociado a reprocesos: ${fmtHours(metrics.reprocessMs)}.`,
+        `Calidad tarda en promedio ${fmtHours(metrics.avgQualityMs)}. Correcciones: ${metrics.corrections}. Reformulaciones: ${metrics.reformulations}. Tiempo asociado a reprocesos: ${fmtHours(metrics.reprocessMs)}.`,
         ``,
-        `6. Mejora continua`,
+        `6. Mantenimiento`,
+        `Reportes totales: ${metrics.allIssues.length}. Reportes abiertos: ${metrics.openIssues.length}. El impacto se interpreta como tiempo muerto dentro del flujo productivo, no como una actividad aislada.`,
+        ``,
+        `7. Foco recomendado`,
         `Primer ataque recomendado: ${metrics.bottleneck.label}. Hipotesis: ${rootCauseHypothesis(rows, metrics)}`
       ].join("\n");
     }
@@ -1519,8 +1391,6 @@
 
     function init() {
       setDefaultDates();
-      el.demandInput.value = state.params.demand;
-      el.shiftHoursInput.value = state.params.shiftHours;
 
       document.querySelectorAll(".nav-btn").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -1531,16 +1401,6 @@
       });
 
       [el.fromDate, el.toDate, el.statusFilter, el.searchInput].forEach(input => input.addEventListener("input", render));
-      el.demandInput.addEventListener("input", () => {
-        state.params.demand = Number(el.demandInput.value) || 1;
-        saveParams();
-        render();
-      });
-      el.shiftHoursInput.addEventListener("input", () => {
-        state.params.shiftHours = Number(el.shiftHoursInput.value) || 8;
-        saveParams();
-        render();
-      });
       el.refreshBtn.addEventListener("click", render);
       el.copyReportBtn.addEventListener("click", async () => {
         try {
