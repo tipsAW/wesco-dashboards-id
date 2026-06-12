@@ -336,6 +336,36 @@
 
     .panel h3 { margin-bottom: 10px; }
 
+    .compare-controls {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .delta-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .delta-item {
+      display: grid;
+      grid-template-columns: minmax(170px, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fbfdff;
+      color: var(--muted);
+      font-weight: 850;
+    }
+
+    .delta-item strong {
+      color: var(--blue);
+      font-size: 18px;
+    }
+
     .bar-list { display: grid; gap: 12px; }
     .bar-row {
       display: grid;
@@ -803,6 +833,7 @@
       <button class="nav-btn" data-view="production" type="button">Produccion</button>
       <button class="nav-btn" data-view="quality" type="button">Calidad</button>
       <button class="nav-btn" data-view="maintenance" type="button">Mantenimiento</button>
+      <button class="nav-btn" data-view="improvement" type="button">Mejora Continua</button>
       <button class="nav-btn" data-view="report" type="button">Informe</button>
     </nav>
 
@@ -834,7 +865,8 @@
       orders: [],
       view: "general",
       unsubscribe: null,
-      lastReport: ""
+      lastReport: "",
+      improvement: null
     };
 
     const el = {
@@ -864,6 +896,13 @@
       return d.toISOString().slice(0, 10);
     }
 
+    function diffDaysInclusive(fromIso, toIso) {
+      const from = new Date(`${fromIso}T00:00:00`);
+      const to = new Date(`${toIso}T00:00:00`);
+      const diff = Math.round((to - from) / 86400000) + 1;
+      return Number.isFinite(diff) && diff > 0 ? diff : 1;
+    }
+
     function asDate(value) {
       if (!value) return null;
       if (typeof value?.toDate === "function") return value.toDate();
@@ -886,9 +925,18 @@
     function hours(ms) { return ms / 36e5; }
 
     function fmtHours(ms) {
-      const h = hours(ms);
-      if (!Number.isFinite(h) || h <= 0) return "0,00 h";
-      return `${h.toFixed(2).replace(".", ",")} h`;
+      const totalMin = Math.round(Number(ms || 0) / 60000);
+      if (!Number.isFinite(totalMin) || totalMin <= 0) return "0 min";
+      if (totalMin < 60) return `${totalMin} min`;
+      const h = Math.floor(totalMin / 60);
+      const min = totalMin % 60;
+      return min ? `${h}h${String(min).padStart(2, "0")}min` : `${h}h`;
+    }
+
+    function fmtSignedHours(ms) {
+      const n = Number(ms || 0);
+      if (!n) return "0 min";
+      return `${n > 0 ? "+" : "-"}${fmtHours(Math.abs(n))}`;
     }
 
     function fmtNum(value, decimals = 0) {
@@ -1297,6 +1345,96 @@
         .map(item => ({ label: item.label, value: item.value, display: `${item.value} ordenes | ${item.completed} aprob.`, color: "blue" }));
     }
 
+    function improvementDefaults() {
+      const afterTo = el.toDate.value || todayISO();
+      const afterFrom = el.fromDate.value || addDaysISO(afterTo, -6);
+      const days = diffDaysInclusive(afterFrom, afterTo);
+      const beforeTo = addDaysISO(afterFrom, -1);
+      const beforeFrom = addDaysISO(beforeTo, 1 - days);
+      return { beforeFrom, beforeTo, afterFrom, afterTo };
+    }
+
+    function improvementRange() {
+      if (!state.improvement) state.improvement = improvementDefaults();
+      return state.improvement;
+    }
+
+    function rowsForRange(from, to) {
+      return state.orders.filter(order => withinDate(order, from, to));
+    }
+
+    function improvementPeriodPanel(title, help, fromKey, toKey, rows, metrics) {
+      const cfg = improvementRange();
+      const productTime = groupByProduct(rows, order => order.totalMs, { average: true })
+        .slice(0, 6)
+        .map(item => ({ label: item.label, value: item.value, display: fmtHours(item.value) }));
+      return `
+        <div class="panel">
+          <h3>${esc(title)}</h3>
+          <p class="subtitle" style="margin-bottom:12px">${esc(help)}</p>
+          <div class="compare-controls">
+            <div>
+              <label>Desde</label>
+              <input type="date" data-mc-field="${fromKey}" value="${esc(cfg[fromKey])}">
+            </div>
+            <div>
+              <label>Hasta</label>
+              <input type="date" data-mc-field="${toKey}" value="${esc(cfg[toKey])}">
+            </div>
+          </div>
+          ${kpis([
+            { value: fmtNum(metrics.total), label: "PLs medidos" },
+            { value: fmtNum(metrics.completed), label: "PLs aprobados" },
+            { value: fmtHours(metrics.avgTotalMs), label: "Tiempo total promedio" },
+            { value: fmtHours(metrics.deadMs), label: "Tiempo muerto mant." },
+            { value: fmtNum(metrics.corrections + metrics.reformulations), label: "Reprocesos" }
+          ])}
+          <div class="grid-2" style="margin-top:14px">
+            <div class="panel">
+              <h3>Tiempo por area</h3>
+              ${bars(metrics.areaTimes, { showZero: true })}
+            </div>
+            <div class="panel">
+              <h3>Productos con mayor tiempo</h3>
+              ${bars(productTime)}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function improvementDeltaPanel(beforeMetrics, afterMetrics) {
+      const changes = [
+        ["PLs medidos", afterMetrics.total - beforeMetrics.total],
+        ["PLs aprobados", afterMetrics.completed - beforeMetrics.completed],
+        ["Tiempo total promedio", afterMetrics.avgTotalMs - beforeMetrics.avgTotalMs, "time"],
+        ["Tiempo muerto mantenimiento", afterMetrics.deadMs - beforeMetrics.deadMs, "time"],
+        ["Reprocesos", (afterMetrics.corrections + afterMetrics.reformulations) - (beforeMetrics.corrections + beforeMetrics.reformulations)]
+      ];
+      return `
+        <div class="panel">
+          <h3>Cambios entre periodos</h3>
+          <div class="delta-list">
+            ${changes.map(([label, value, type]) => `
+              <div class="delta-item">
+                <span>${esc(label)}</span>
+                <strong>${type === "time" ? fmtSignedHours(value) : `${value > 0 ? "+" : ""}${fmtNum(value)}`}</strong>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function bindImprovementActions() {
+      document.querySelectorAll("[data-mc-field]").forEach(input => {
+        input.addEventListener("input", event => {
+          state.improvement = { ...improvementRange(), [event.target.dataset.mcField]: event.target.value };
+          render();
+        });
+      });
+    }
+
     function badge(text, kind = "") {
       return `<span class="badge ${kind}">${esc(text)}</span>`;
     }
@@ -1312,6 +1450,7 @@
         production: renderProduction,
         quality: renderQuality,
         maintenance: renderMaintenance,
+        improvement: renderImprovement,
         report: renderReport
       };
 
@@ -1319,6 +1458,7 @@
         ? views[state.view](rows, metrics)
         : section("Sin datos de PLs", "La base esta conectada, pero aun no hay registros para analizar.", `<div class="empty">Cuando Materia Prima empiece a registrar lotes, este tablero se alimentara automaticamente.</div>`);
       bindReportActions();
+      bindImprovementActions();
     }
 
     function bindReportActions() {
@@ -1665,6 +1805,36 @@
         </div>
         <div style="height:18px"></div>
         ${maintenanceTable(rows)}
+      `);
+    }
+
+    function renderImprovement() {
+      const cfg = improvementRange();
+      const beforeRows = rowsForRange(cfg.beforeFrom, cfg.beforeTo);
+      const afterRows = rowsForRange(cfg.afterFrom, cfg.afterTo);
+      const beforeMetrics = buildMetrics(beforeRows);
+      const afterMetrics = buildMetrics(afterRows);
+      return section("Mejora Continua", "Comparacion de dos lapsos para ver si el proceso completo de PLs mejora, empeora o cambia su cuello de botella.", `
+        <div class="grid-2">
+          ${improvementPeriodPanel("Antes", "Linea base historica para comparar desempeno, cargas y tiempos.", "beforeFrom", "beforeTo", beforeRows, beforeMetrics)}
+          ${improvementPeriodPanel("Despues", "Periodo actual o futuro para validar el impacto de las acciones.", "afterFrom", "afterTo", afterRows, afterMetrics)}
+        </div>
+        <div class="grid-2" style="margin-top:18px">
+          ${improvementDeltaPanel(beforeMetrics, afterMetrics)}
+          <div class="panel">
+            <h3>Lectura de mejora</h3>
+            <div class="executive-panel" style="box-shadow:none">
+              <span class="status-pill ${esc(afterMetrics.decision.kind)}">${esc(afterMetrics.decision.label)}</span>
+              <h3>${esc(afterMetrics.bottleneck.label)}</h3>
+              <p>
+                En el periodo despues, el mayor consumo de tiempo esta en ${esc(afterMetrics.bottleneck.label)}.
+                El ciclo promedio cambio ${esc(fmtSignedHours(afterMetrics.avgTotalMs - beforeMetrics.avgTotalMs))}
+                frente al periodo antes. Esta vista convierte la trazabilidad diaria en agenda de mejora: donde sube tiempo,
+                donde baja reproceso y que area explica la variacion.
+              </p>
+            </div>
+          </div>
+        </div>
       `);
     }
 
