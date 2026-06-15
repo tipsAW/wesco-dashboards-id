@@ -547,7 +547,7 @@
 
     .report-kpis {
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 6px;
     }
 
@@ -772,7 +772,7 @@
         border-radius: 12px;
       }
 
-      .report-kpis { grid-template-columns: repeat(6, 1fr); }
+      .report-kpis { grid-template-columns: repeat(7, 1fr); }
       .report-flow { grid-template-columns: repeat(4, 1fr); }
       .report-highlight { grid-template-columns: 1fr 1fr; }
       .print-only { display: block; }
@@ -1030,12 +1030,20 @@
 
     function normalizeObservation(observation, order) {
       const area = String(observation.area || observation.sourceArea || "").toUpperCase();
+      const reportedAt = lastOf(observation.reportedAt, observation.createdAt, observation.time);
+      const closedAt = lastOf(observation.validatedAt, observation.resolvedAt, observation.closedAt);
+      const status = String(observation.status || "").toUpperCase();
+      const open = !closedAt && !["SOLUCIONADO", "VALIDADO", "CLOSED", "CERRADO"].includes(status);
+      const end = closedAt || (open ? new Date().toISOString() : "");
       return {
         area,
         areaGroup: area.includes("MATERIA") || area === "MP" ? "MATERIA PRIMA" : "PRODUCCION",
         stage: String(observation.stage || observation.etapa || "").toUpperCase(),
         detail: String(observation.detail || observation.observation || observation.observacion || observation.comment || "-").toUpperCase(),
-        reportedAt: lastOf(observation.reportedAt, observation.createdAt, observation.time),
+        reportedAt,
+        closedAt,
+        open,
+        stoppedMs: reportedAt && end ? msBetween(reportedAt, end) : 0,
         lot: order.lot || order.lote || "-",
         product: order.product || order.producto || "-"
       };
@@ -1175,6 +1183,8 @@
       const allIssues = rows.flatMap(order => order.issues);
       const openIssues = rows.flatMap(order => order.openIssues);
       const observations = rows.flatMap(order => order.observations.map(observation => ({ ...observation, lot: order.lot, product: order.product })));
+      const openObservations = observations.filter(observation => observation.open);
+      const observationStoppedMs = observations.reduce((sum, observation) => sum + Number(observation.stoppedMs || 0), 0);
       const days = Math.max(1, new Set(rows.map(order => order.date).filter(Boolean)).size || 1);
       const completedPerDay = completed.length / days;
       const avgTotalMs = avgMs(completed.map(order => order.totalMs));
@@ -1218,6 +1228,8 @@
         allIssues,
         openIssues,
         observations,
+        openObservations,
+        observationStoppedMs,
         deadMs,
         availability,
         performance,
@@ -1431,7 +1443,8 @@
             { value: fmtHours(metrics.avgTotalMs), label: "Tiempo total promedio" },
             { value: fmtHours(metrics.deadMs), label: "Tiempo muerto mant." },
             { value: fmtNum(metrics.corrections + metrics.reformulations), label: "Reprocesos" },
-            { value: fmtNum(metrics.observations.length), label: "Observaciones" }
+            { value: fmtNum(metrics.observations.length), label: "Observaciones" },
+            { value: fmtNum(metrics.openObservations.length), label: "Obs. abiertas" }
           ])}
           <div class="grid-2" style="margin-top:14px">
             <div class="panel">
@@ -1454,7 +1467,8 @@
         ["Tiempo total promedio", afterMetrics.avgTotalMs - beforeMetrics.avgTotalMs, "time"],
         ["Tiempo muerto mantenimiento", afterMetrics.deadMs - beforeMetrics.deadMs, "time"],
         ["Reprocesos", (afterMetrics.corrections + afterMetrics.reformulations) - (beforeMetrics.corrections + beforeMetrics.reformulations)],
-        ["Observaciones operativas", afterMetrics.observations.length - beforeMetrics.observations.length]
+        ["Observaciones operativas", afterMetrics.observations.length - beforeMetrics.observations.length],
+        ["Tiempo detenido observaciones", afterMetrics.observationStoppedMs - beforeMetrics.observationStoppedMs, "time"]
       ];
       return `
         <div class="panel">
@@ -1650,7 +1664,8 @@
           { value: fmtNum(metrics.active), label: "PLs activos o pendientes", kind: metrics.active ? "warn" : "good" },
           { value: fmtHours(metrics.avgTotalMs), label: "Tiempo total promedio" },
           { value: metrics.bottleneck.label, label: "Mayor consumo de tiempo" },
-          { value: fmtNum(metrics.observations.length), label: "Observaciones operativas", kind: metrics.observations.length ? "warn" : "good" }
+          { value: fmtNum(metrics.observations.length), label: "Observaciones operativas", kind: metrics.observations.length ? "warn" : "good" },
+          { value: fmtNum(metrics.openObservations.length), label: "Observaciones abiertas", kind: metrics.openObservations.length ? "bad" : "good" }
         ])),
         section("Flujo completo", "Estado de los lotes desde Materia Prima hasta aprobacion final de Calidad.", renderFlow(rows)),
         section("Tiempos promedio por area", "Permite ver que parte del proceso consume mas tiempo del ciclo total.", `
@@ -1696,6 +1711,20 @@
               ${bars(observationBars(rows, "PRODUCCION"), { showZero: true })}
             </div>
           </div>
+          <div class="grid-2" style="margin-top:18px">
+            <div class="panel">
+              <h3>Tiempo detenido por observaciones</h3>
+              ${bars(["MATERIA PRIMA", "PRODUCCION"].map(area => {
+                const obs = metrics.observations.filter(item => item.areaGroup === area);
+                const stopped = obs.reduce((sum, item) => sum + Number(item.stoppedMs || 0), 0);
+                return { label: area, value: stopped, display: `${fmtHours(stopped)} | ${obs.length} obs.`, color: "yellow" };
+              }), { showZero: true })}
+            </div>
+            <div class="panel">
+              <h3>Observaciones abiertas</h3>
+              ${observationTable(rows, "", true)}
+            </div>
+          </div>
         `),
         section("Trazabilidad por lote", "Vista compacta para bajar del indicador general al lote/producto especifico.", orderTable(rows, "all"))
       ].join("");
@@ -1736,7 +1765,8 @@
           { value: fmtNum(ready), label: "Listos para Sala", kind: "good" },
           { value: fmtHours(metrics.avgMpMs), label: "Tiempo promedio MP", kind: "warn" },
           { value: fmtHours(metrics.avgTransferMs), label: "Tiempo promedio traspaso", kind: "warn" },
-          { value: fmtNum(metrics.observations.filter(item => item.areaGroup === "MATERIA PRIMA").length), label: "Observaciones MP", kind: "warn" }
+          { value: fmtNum(metrics.observations.filter(item => item.areaGroup === "MATERIA PRIMA").length), label: "Observaciones MP", kind: "warn" },
+          { value: fmtNum(metrics.openObservations.filter(item => item.areaGroup === "MATERIA PRIMA").length), label: "Obs. abiertas MP", kind: metrics.openObservations.some(item => item.areaGroup === "MATERIA PRIMA") ? "bad" : "good" }
         ])}
         <div class="grid-2" style="margin-top:18px">
           <div class="panel">
@@ -1783,7 +1813,8 @@
           { value: fmtHours(metrics.avgProductionMs), label: "Produccion promedio", kind: "warn" },
           { value: fmtPct(metrics.oee), label: "OEE inicial estimado", kind: metrics.oee >= 70 ? "good" : "warn" },
           { value: fmtHours(metrics.deadMs), label: "Tiempo perdido mantenimiento", kind: metrics.deadMs ? "bad" : "good" },
-          { value: fmtNum(metrics.observations.filter(item => item.areaGroup === "PRODUCCION").length), label: "Observaciones produccion", kind: "warn" }
+          { value: fmtNum(metrics.observations.filter(item => item.areaGroup === "PRODUCCION").length), label: "Observaciones produccion", kind: "warn" },
+          { value: fmtNum(metrics.openObservations.filter(item => item.areaGroup === "PRODUCCION").length), label: "Obs. abiertas produccion", kind: metrics.openObservations.some(item => item.areaGroup === "PRODUCCION") ? "bad" : "good" }
         ])}
         <div class="grid-3" style="margin-top:18px">
           <div class="panel">
@@ -1968,6 +1999,7 @@
             ${reportKpi(metrics.bottleneck.label, "Mayor consumo de tiempo")}
             ${reportKpi(fmtHours(metrics.deadMs + metrics.reprocessMs), "Perdida visible")}
             ${reportKpi(fmtNum(metrics.observations.length), "Observaciones")}
+            ${reportKpi(fmtNum(metrics.openObservations.length), "Obs. abiertas")}
           </section>
 
           <section class="report-block">
@@ -2179,9 +2211,10 @@
       </table></div>`;
     }
 
-    function observationTable(rows, area = "") {
+    function observationTable(rows, area = "", openOnly = false) {
       const observations = rows.flatMap(order => (order.observations || []).map(observation => ({ ...observation, lot: order.lot, product: order.product })))
         .filter(observation => !area || observation.areaGroup === area)
+        .filter(observation => !openOnly || observation.open)
         .sort((a, b) => (asDate(b.reportedAt)?.getTime() || 0) - (asDate(a.reportedAt)?.getTime() || 0));
       const body = observations.slice(0, 40).map(observation => `
         <tr>
@@ -2190,11 +2223,13 @@
           <td>${esc(observation.areaGroup)}</td>
           <td>${esc(observationCategory(observation.detail))}</td>
           <td>${esc(observation.detail)}</td>
+          <td>${fmtHours(observation.stoppedMs)}</td>
+          <td>${badge(observation.open ? "PENDIENTE" : "SOLUCIONADA", observation.open ? "bad" : "good")}</td>
         </tr>
       `).join("");
       return `<div class="table-wrap"><table>
-        <thead><tr><th>Hora</th><th>Lote / producto</th><th>Area</th><th>Categoria</th><th>Observacion</th></tr></thead>
-        <tbody>${body || `<tr><td colspan="5"><div class="empty">Sin observaciones para los filtros actuales.</div></td></tr>`}</tbody>
+        <thead><tr><th>Hora</th><th>Lote / producto</th><th>Area</th><th>Categoria</th><th>Observacion</th><th>Tiempo detenido</th><th>Estado</th></tr></thead>
+        <tbody>${body || `<tr><td colspan="7"><div class="empty">Sin observaciones para los filtros actuales.</div></td></tr>`}</tbody>
       </table></div>`;
     }
 
@@ -2217,7 +2252,7 @@
         ``,
         `4. Produccion y OEE`,
         `Produccion tarda en promedio ${fmtHours(metrics.avgProductionMs)}. OEE inicial estimado: ${fmtPct(metrics.oee)}. Disponibilidad: ${fmtPct(metrics.availability)}, rendimiento: ${fmtPct(metrics.performance)}, calidad: ${fmtPct(metrics.qualityRate)}. Tiempo muerto asociado a mantenimiento: ${fmtHours(metrics.deadMs)}.`,
-        `Observaciones operativas registradas: ${metrics.observations.length}. Estas explican esperas o demoras no atribuibles a mantenimiento.`,
+        `Observaciones operativas registradas: ${metrics.observations.length}. Abiertas: ${metrics.openObservations.length}. Tiempo detenido asociado: ${fmtHours(metrics.observationStoppedMs)}. Estas explican esperas o demoras no atribuibles a mantenimiento.`,
         ``,
         `5. Calidad`,
         `Calidad tarda en promedio ${fmtHours(metrics.avgQualityMs)}. Correcciones: ${metrics.corrections}. Reformulaciones: ${metrics.reformulations}. Tiempo asociado a reprocesos: ${fmtHours(metrics.reprocessMs)}.`,
