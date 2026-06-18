@@ -447,7 +447,7 @@
 
     .flow {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
     }
 
@@ -576,7 +576,7 @@
 
     .report-flow {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 7px;
     }
 
@@ -773,7 +773,7 @@
       }
 
       .report-kpis { grid-template-columns: repeat(7, 1fr); }
-      .report-flow { grid-template-columns: repeat(4, 1fr); }
+      .report-flow { grid-template-columns: repeat(5, 1fr); }
       .report-highlight { grid-template-columns: 1fr 1fr; }
       .print-only { display: block; }
     }
@@ -1022,6 +1022,7 @@
         startedAt: decision.startedAt || "",
         decidedAt,
         durationMs: Number(decision.durationMs || 0),
+        subject: String(decision.subject || decision.parameter || decision.correctionType || "").toUpperCase(),
         responsible: String(decision.responsible || "").toUpperCase(),
         situation: String(decision.situation || "").toUpperCase(),
         action: String(decision.action || "").toUpperCase()
@@ -1070,7 +1071,7 @@
       const scReceivedAt = lastOf(sc.receivedAt, raw.scReceivedAt);
       const productionStartedAt = lastOf(sc.productionStartedAt, raw.scStartedAt);
       const sentQualityAt = lastOf(sc.sentQualityAt, sc.sampleSentAt, raw.sentQualityAt);
-      const qualityReceivedAt = lastOf(quality.receivedAt, quality.lastReceivedAt, raw.qualityReceivedAt, sentQualityAt);
+      const qualityReceivedAt = lastOf(quality.receivedAt, quality.lastReceivedAt, raw.qualityReceivedAt);
       const qualityApprovedAt = lastOf(quality.approvedAt, raw.qualityApprovedAt, raw.finalApprovedAt);
 
       const lot = String(lastOf(raw.lot, raw.lote, raw.orderNumber, raw.orden, id) || "-").toUpperCase();
@@ -1090,6 +1091,7 @@
       const transferMs = msBetween(mpSentAt, scReceivedAt);
       const productionEnd = lastOf(sentQualityAt, qualityReceivedAt);
       const productionMs = msBetween(productionStartedAt, productionEnd);
+      const qualityWaitMs = msBetween(sentQualityAt, qualityReceivedAt);
       const qualityMs = msBetween(qualityReceivedAt, qualityApprovedAt);
       const totalMs = msBetween(lastOf(registeredAt, mpStartedAt), qualityApprovedAt);
       const deadMs = issues.reduce((sum, issue) => sum + issue.deadMs, 0);
@@ -1122,6 +1124,7 @@
         mpMs,
         transferMs,
         productionMs,
+        qualityWaitMs,
         productiveMs,
         qualityMs,
         totalMs,
@@ -1132,7 +1135,8 @@
 
     function stage(order) {
       if (order.qualityApprovedAt) return { area: "COMPLETADO", label: "APROBADO", badge: "good" };
-      if (order.qualityReceivedAt || order.sentQualityAt) return { area: "CALIDAD", label: "CALIDAD", badge: "warn" };
+      if (order.qualityReceivedAt) return { area: "CALIDAD", label: "CALIDAD", badge: "warn" };
+      if (order.sentQualityAt) return { area: "ESPERA CALIDAD", label: "ESPERA CALIDAD", badge: "warn" };
       if (order.productionStartedAt || order.scReceivedAt) return { area: "PRODUCCION", label: "PRODUCCION", badge: "warn" };
       if (order.mpSentAt) return { area: "TRASPASO", label: "ESPERA SALA", badge: "warn" };
       if (order.mpStartedAt) return { area: "MATERIA PRIMA", label: "MATERIA PRIMA", badge: "warn" };
@@ -1191,6 +1195,7 @@
       const avgMpMs = avgMs(rows.map(order => order.mpMs));
       const avgTransferMs = avgMs(rows.map(order => order.transferMs));
       const avgProductionMs = avgMs(rows.map(order => order.productionMs));
+      const avgQualityWaitMs = avgMs(rows.map(order => order.qualityWaitMs));
       const avgQualityMs = avgMs(rows.map(order => order.qualityMs));
       const idealCycleMs = percentile(completed.map(order => order.totalMs), .25) || avgTotalMs;
       const idealProductionMs = percentile(rows.map(order => order.productionMs), .25) || avgProductionMs;
@@ -1203,6 +1208,7 @@
         { label: "Materia Prima", value: avgMpMs, display: fmtHours(avgMpMs), color: "yellow" },
         { label: "Traspaso MP-Sala", value: avgTransferMs, display: fmtHours(avgTransferMs) },
         { label: "Produccion", value: avgProductionMs, display: fmtHours(avgProductionMs), color: "blue" },
+        { label: "Espera Sala-Calidad", value: avgQualityWaitMs, display: fmtHours(avgQualityWaitMs), color: "yellow" },
         { label: "Calidad", value: avgQualityMs, display: fmtHours(avgQualityMs) }
       ];
       const bottleneck = [...areaTimes].sort((a, b) => b.value - a.value)[0] || areaTimes[0];
@@ -1220,6 +1226,7 @@
         avgMpMs,
         avgTransferMs,
         avgProductionMs,
+        avgQualityWaitMs,
         avgQualityMs,
         idealCycleMs,
         idealProductionMs,
@@ -1383,6 +1390,46 @@
         .sort((a, b) => b[1] - a[1])
         .slice(0, 8)
         .map(([label, value]) => ({ label, value, display: `${fmtNum(value)} obs.`, color: "yellow" }));
+    }
+
+    function correctionSubjectBars(rows, mode = "count") {
+      const map = new Map();
+      rows.forEach(order => order.decisions
+        .filter(decision => decision.kind === "CORRECCION")
+        .forEach(decision => {
+          const label = decision.subject || "SIN CLASIFICAR";
+          if(!map.has(label)) map.set(label, {count:0, time:0});
+          const item = map.get(label);
+          item.count += 1;
+          item.time += Number(decision.durationMs || 0);
+        }));
+      return [...map.entries()]
+        .map(([label, item]) => ({
+          label,
+          value: mode === "time" ? item.time : item.count,
+          display: mode === "time" ? fmtHours(item.time) : `${fmtNum(item.count)} corr.`,
+          color: "yellow"
+        }))
+        .sort((a,b) => b.value - a.value)
+        .slice(0,10);
+    }
+
+    function correctionDetailTable(rows) {
+      const details = rows.flatMap(order => order.decisions
+        .filter(decision => decision.kind === "CORRECCION")
+        .map(decision => ({...decision, lot:order.lot, product:order.product})))
+        .sort((a,b) => (asDate(b.decidedAt)?.getTime() || 0) - (asDate(a.decidedAt)?.getTime() || 0));
+      const body = details.slice(0,50).map(decision => `<tr>
+        <td>${fmtTime(decision.decidedAt)}</td>
+        <td><b>${esc(decision.lot)}</b><br>${esc(decision.product)}</td>
+        <td>${esc(decision.subject || "SIN CLASIFICAR")}</td>
+        <td>${esc(decision.action || "-")}</td>
+        <td>${fmtHours(decision.durationMs)}</td>
+      </tr>`).join("");
+      return `<div class="table-wrap"><table>
+        <thead><tr><th>Hora</th><th>Lote / producto</th><th>Correccion de</th><th>Accion realizada</th><th>Tiempo analisis</th></tr></thead>
+        <tbody>${body || `<tr><td colspan="5"><div class="empty">Sin correcciones detalladas para los filtros actuales.</div></td></tr>`}</tbody>
+      </table></div>`;
     }
 
     function dailyBars(rows) {
@@ -1735,6 +1782,7 @@
         mp: rows.filter(order => stage(order).area === "MATERIA PRIMA").length,
         transfer: rows.filter(order => stage(order).area === "TRASPASO").length,
         production: rows.filter(order => stage(order).area === "PRODUCCION").length,
+        qualityWait: rows.filter(order => stage(order).area === "ESPERA CALIDAD").length,
         quality: rows.filter(order => stage(order).area === "CALIDAD").length,
         completed: rows.filter(order => stage(order).area === "COMPLETADO").length
       };
@@ -1742,6 +1790,7 @@
         ["Materia Prima", "Registro, seleccion, pesaje y traslado de insumos.", counts.mp],
         ["Traspaso", "Tiempo entre MP lista y recepcion en Sala de Control.", counts.transfer],
         ["Produccion", "Inicio de produccion, problemas y tiempo de maquina.", counts.production],
+        ["Entrega a Calidad", "Muestra entregada y pendiente de recepcion fisica.", counts.qualityWait],
         ["Calidad", "Recepcion de muestra, analisis, correcciones y aprobacion.", counts.quality],
         ["Aprobado", "PL liberado con trazabilidad completa.", counts.completed]
       ];
@@ -1811,6 +1860,7 @@
           { value: fmtNum(inProduction), label: "PLs en produccion", kind: inProduction ? "warn" : "good" },
           { value: fmtNum(produced), label: "Muestras enviadas a Calidad", kind: "good" },
           { value: fmtHours(metrics.avgProductionMs), label: "Produccion promedio", kind: "warn" },
+          { value: fmtHours(metrics.avgQualityWaitMs), label: "Espera Sala-Calidad", kind: "warn" },
           { value: fmtPct(metrics.oee), label: "OEE inicial estimado", kind: metrics.oee >= 70 ? "good" : "warn" },
           { value: fmtHours(metrics.deadMs), label: "Tiempo perdido mantenimiento", kind: metrics.deadMs ? "bad" : "good" },
           { value: fmtNum(metrics.observations.filter(item => item.areaGroup === "PRODUCCION").length), label: "Observaciones produccion", kind: "warn" },
@@ -1866,14 +1916,17 @@
     }
 
     function renderQuality(rows, metrics) {
-      const inQuality = rows.filter(order => (order.qualityReceivedAt || order.sentQualityAt) && !order.qualityApprovedAt).length;
+      const waitingReception = rows.filter(order => order.sentQualityAt && !order.qualityReceivedAt).length;
+      const inQuality = rows.filter(order => order.qualityReceivedAt && !order.qualityApprovedAt).length;
       return section("Calidad", "Objetivo: medir correcciones, reformulaciones, reprocesos y productos que consumen mas tiempo.", `
         ${kpis([
+          { value: fmtNum(waitingReception), label: "Muestras por recibir", kind: waitingReception ? "warn" : "good" },
           { value: fmtNum(inQuality), label: "En analisis", kind: inQuality ? "warn" : "good" },
           { value: fmtNum(metrics.completed), label: "Aprobados", kind: "good" },
           { value: fmtNum(metrics.corrections), label: "Correcciones", kind: metrics.corrections ? "warn" : "good" },
           { value: fmtNum(metrics.reformulations), label: "Reformulaciones", kind: metrics.reformulations ? "bad" : "good" },
-          { value: fmtHours(metrics.reprocessMs), label: "Tiempo en reprocesos", kind: metrics.reprocessMs ? "bad" : "good" }
+          { value: fmtHours(metrics.reprocessMs), label: "Tiempo en reprocesos", kind: metrics.reprocessMs ? "bad" : "good" },
+          { value: fmtHours(metrics.avgQualityWaitMs), label: "Espera promedio de muestra", kind: "warn" }
         ])}
         <div class="grid-3" style="margin-top:18px">
           <div class="panel">
@@ -1889,6 +1942,22 @@
             ${bars(topLots(rows, order => order.reprocessMs || (order.corrections + order.reformulations), order => order.reprocessMs ? fmtHours(order.reprocessMs) : `${order.corrections + order.reformulations} eventos`))}
           </div>
         </div>
+        <div class="grid-3" style="margin-top:18px">
+          <div class="panel">
+            <h3>Correcciones por parametro</h3>
+            ${bars(correctionSubjectBars(rows, "count"), { showZero: true })}
+          </div>
+          <div class="panel">
+            <h3>Tiempo por tipo de correccion</h3>
+            ${bars(correctionSubjectBars(rows, "time"), { showZero: true })}
+          </div>
+          <div class="panel">
+            <h3>Espera Sala de Control -> Calidad</h3>
+            ${bars(groupByProduct(rows, order => order.qualityWaitMs, { average: true }).slice(0,10).map(item => ({label:item.label,value:item.value,display:fmtHours(item.value),color:"yellow"})), { showZero: true })}
+          </div>
+        </div>
+        <div style="height:18px"></div>
+        ${correctionDetailTable(rows)}
         <div style="height:18px"></div>
         ${orderTable(rows, "quality")}
       `);
@@ -1957,7 +2026,7 @@
       const from = el.fromDate.value || "inicio";
       const to = el.toDate.value || "hoy";
       const topProducts = groupByProduct(rows, order => order.totalMs, { average: true }).slice(0, 4);
-      const topCorrections = groupByProduct(rows, order => order.corrections + order.reformulations).slice(0, 4);
+      const topCorrections = correctionSubjectBars(rows, "count").slice(0, 4);
       const topMachines = machineBars(rows).slice(0, 4);
       return section("Informe gerencial PLs", "Documento A4 listo para imprimir o guardar como PDF.", `
         <div class="print-actions no-print">
@@ -2020,7 +2089,7 @@
 
           <section class="report-highlight">
             <div class="report-block">
-              <h3>5. Calidad</h3>
+              <h3>5. Correcciones por parametro</h3>
               ${reportBars(topCorrections.map(item => ({ label: item.label, value: item.value, display: `${fmtNum(item.value)} eventos` })))}
             </div>
             <div class="report-block">
@@ -2065,6 +2134,7 @@
         ["Materia Prima", "Preparacion y traslado.", metrics.avgMpMs],
         ["Traspaso", "MP lista a recepcion.", metrics.avgTransferMs],
         ["Produccion", "Sala de control / SCADA.", metrics.avgProductionMs],
+        ["Entrega", "Muestra a recepcion Calidad.", metrics.avgQualityWaitMs],
         ["Calidad", "Analisis y aprobacion.", metrics.avgQualityMs]
       ];
       return `<div class="report-flow">${steps.map(([title, text, value]) => `
@@ -2136,9 +2206,9 @@
     function orderTable(rows, mode) {
       const headers = {
         mp: ["Lote / producto", "Inicio MP", "MP lista", "Tiempo MP", "Traspaso", "Obs.", "Estado"],
-        production: ["Lote / producto", "Recepcion Sala", "Inicio produccion", "Muestra Calidad", "Tiempo prod.", "Problemas", "Obs."],
-        quality: ["Lote / producto", "Recepcion muestra", "Aprobacion", "Correcciones", "Reform.", "Tiempo Calidad"],
-        all: ["Lote / producto", "Estado", "MP", "Traspaso", "Produccion", "Calidad", "Problemas", "Obs."]
+        production: ["Lote / producto", "Recepcion Sala", "Inicio produccion", "Entrega muestra", "Recepcion Calidad", "Tiempo prod.", "Espera Calidad", "Problemas", "Obs."],
+        quality: ["Lote / producto", "Entrega muestra", "Recepcion", "Espera", "Aprobacion", "Correcciones", "Correccion principal", "Tiempo Calidad"],
+        all: ["Lote / producto", "Estado", "MP", "Traspaso", "Produccion", "Espera Calidad", "Calidad", "Problemas", "Obs."]
       }[mode] || ["Lote / producto", "Estado"];
 
       const body = rows.slice(0, 80).map(order => {
@@ -2158,18 +2228,22 @@
             <td><b>${esc(order.lot)}</b><br>${esc(order.product)}</td>
             <td>${fmtTime(order.scReceivedAt)}</td>
             <td>${fmtTime(order.productionStartedAt)}</td>
-            <td>${fmtTime(order.qualityReceivedAt || order.sentQualityAt)}</td>
+            <td>${fmtTime(order.sentQualityAt)}</td>
+            <td>${fmtTime(order.qualityReceivedAt)}</td>
             <td>${fmtHours(order.productionMs)}</td>
+            <td>${fmtHours(order.qualityWaitMs)}</td>
             <td>${order.issues.length ? badge(`${order.issues.length} rep.`, "bad") : badge("SIN REPORTE", "good")}</td>
             <td>${fmtNum((order.observations || []).filter(item => item.areaGroup === "PRODUCCION").length)}</td>
           </tr>`;
         if (mode === "quality") return `
           <tr>
             <td><b>${esc(order.lot)}</b><br>${esc(order.product)}</td>
+            <td>${fmtTime(order.sentQualityAt)}</td>
             <td>${fmtTime(order.qualityReceivedAt)}</td>
+            <td>${fmtHours(order.qualityWaitMs)}</td>
             <td>${fmtTime(order.qualityApprovedAt)}</td>
             <td>${fmtNum(order.corrections)}</td>
-            <td>${fmtNum(order.reformulations)}</td>
+            <td>${esc(order.decisions.filter(item => item.kind === "CORRECCION").map(item => item.subject || "SIN CLASIFICAR").join(", ") || "-")}</td>
             <td>${fmtHours(order.qualityMs)}</td>
           </tr>`;
         return `
@@ -2179,6 +2253,7 @@
             <td>${fmtHours(order.mpMs)}</td>
             <td>${fmtHours(order.transferMs)}</td>
             <td>${fmtHours(order.productionMs)}</td>
+            <td>${fmtHours(order.qualityWaitMs)}</td>
             <td>${fmtHours(order.qualityMs)}</td>
             <td>${order.issues.length ? badge(`${order.issues.length} rep.`, order.openIssues.length ? "bad" : "warn") : badge("0", "good")}</td>
             <td>${fmtNum((order.observations || []).length)}</td>
@@ -2251,11 +2326,11 @@
         `Materia Prima tarda en promedio ${fmtHours(metrics.avgMpMs)} en preparacion y ${fmtHours(metrics.avgTransferMs)} en el traspaso hacia Sala de Control. Este bloque permite identificar si el retraso nace en seleccion, pesaje, traslado o coordinacion entre areas.`,
         ``,
         `4. Produccion y OEE`,
-        `Produccion tarda en promedio ${fmtHours(metrics.avgProductionMs)}. OEE inicial estimado: ${fmtPct(metrics.oee)}. Disponibilidad: ${fmtPct(metrics.availability)}, rendimiento: ${fmtPct(metrics.performance)}, calidad: ${fmtPct(metrics.qualityRate)}. Tiempo muerto asociado a mantenimiento: ${fmtHours(metrics.deadMs)}.`,
+        `Produccion tarda en promedio ${fmtHours(metrics.avgProductionMs)} y la espera entre entrega de muestra y recepcion de Calidad es ${fmtHours(metrics.avgQualityWaitMs)}. OEE inicial estimado: ${fmtPct(metrics.oee)}. Disponibilidad: ${fmtPct(metrics.availability)}, rendimiento: ${fmtPct(metrics.performance)}, calidad: ${fmtPct(metrics.qualityRate)}. Tiempo muerto asociado a mantenimiento: ${fmtHours(metrics.deadMs)}.`,
         `Observaciones operativas registradas: ${metrics.observations.length}. Abiertas: ${metrics.openObservations.length}. Tiempo detenido asociado: ${fmtHours(metrics.observationStoppedMs)}. Estas explican esperas o demoras no atribuibles a mantenimiento.`,
         ``,
         `5. Calidad`,
-        `Calidad tarda en promedio ${fmtHours(metrics.avgQualityMs)}. Correcciones: ${metrics.corrections}. Reformulaciones: ${metrics.reformulations}. Tiempo asociado a reprocesos: ${fmtHours(metrics.reprocessMs)}.`,
+        `Calidad tarda en promedio ${fmtHours(metrics.avgQualityMs)}. Correcciones: ${metrics.corrections}. Reformulaciones: ${metrics.reformulations}. Tiempo asociado a reprocesos: ${fmtHours(metrics.reprocessMs)}. Principal tipo de correccion: ${correctionSubjectBars(rows,"count")[0]?.label || "sin datos"}.`,
         ``,
         `6. Mantenimiento`,
         `Reportes totales: ${metrics.allIssues.length}. Reportes abiertos: ${metrics.openIssues.length}. El impacto se interpreta como tiempo muerto dentro del flujo productivo, no como una actividad aislada.`,
