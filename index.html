@@ -1006,7 +1006,11 @@ function drawProcessPie(data,totalHours){
   const add=(tag,attrs,text='')=>{ let n=document.createElementNS('http://www.w3.org/2000/svg',tag); Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v)); if(text) n.textContent=text; svg.appendChild(n); return n; };
   const top=data.slice(0,6), rest=data.slice(6).reduce((s,d)=>s+d.value,0), slices=rest>0?top.concat([{label:'Otros procesos',value:rest}]):top;
   let angle=-Math.PI/2; slices.forEach((d,i)=>{ let a=(d.value/(totalHours||1))*Math.PI*2; let x1=cx+Math.cos(angle)*r, y1=cy+Math.sin(angle)*r; let x2=cx+Math.cos(angle+a)*r, y2=cy+Math.sin(angle+a)*r; let large=a>Math.PI?1:0; let path=`M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} Z`; add('path',{d:path,fill:PIE_COLORS[i%PIE_COLORS.length],stroke:'#fff','stroke-width':2}); angle+=a; });
-  add('circle',{cx,cy,r:34,fill:'#fff'}); add('text',{x:cx,y:cy-1,'text-anchor':'middle','font-size':19,fill:'#26489a','font-weight':900},fmt(totalHours,1)); add('text',{x:cx,y:cy+16,'text-anchor':'middle','font-size':10.5,fill:'#627291'},'horas');
+  const centerValue=fmt(totalHours,1);
+  const centerFontSize=centerValue.length<=6?19:centerValue.length===7?15.5:centerValue.length===8?13.5:11.5;
+  const centerAttrs={x:cx,y:cy-1,'text-anchor':'middle','font-size':centerFontSize,fill:'#26489a','font-weight':900};
+  if(centerValue.length>7){ centerAttrs.textLength=56; centerAttrs.lengthAdjust='spacingAndGlyphs'; }
+  add('circle',{cx,cy,r:34,fill:'#fff'}); add('text',centerAttrs,centerValue); add('text',{x:cx,y:cy+16,'text-anchor':'middle','font-size':10.5,fill:'#627291'},'horas');
   slices.forEach((d,i)=>{ let y=30+i*18; add('rect',{x:206,y:y-10,width:10,height:10,rx:2,fill:PIE_COLORS[i%PIE_COLORS.length]}); add('text',{x:222,y:y,'font-size':9.6,fill:'#152443','font-weight':700},`${trunc(d.label,23)} · ${fmt((d.value/(totalHours||1))*100,0)}%`); });
   el.appendChild(svg);
 }
