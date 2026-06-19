@@ -4,12 +4,8 @@ Sitio estatico para publicar el sistema maestro WESCO.
 
 ## Archivos
 
-- `index.html`: acceso protegido al sistema maestro y dashboards I+D.
+- `index.html`: portada del sistema maestro y dashboards I+D.
 - `pls.html`: registro operativo PLs por area.
-
-## Acceso
-
-Codigo de ingreso: `MIA381`.
 
 Colecciones Firebase Firestore:
 

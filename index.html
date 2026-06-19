@@ -17,15 +17,6 @@
 button,input{font:inherit} .hidden{display:none!important}
 .btn{border:none;border-radius:12px;padding:11px 16px;font-weight:800;cursor:pointer;transition:.14s ease} .btn:hover{transform:translateY(-1px)}
 .primary{background:var(--blue);color:#fff} .secondary{background:#fff;color:var(--blue);border:1px solid var(--line)} .yellow{background:var(--yellow);color:#19284c}
-#authPage{display:none;min-height:100vh;align-items:center;justify-content:center;padding:28px}
-body.authLocked #authPage{display:flex}
-body.authLocked #masterHub,body.authLocked #filtersPage,body.authLocked .pageWrap{display:none!important}
-.authCard{width:min(430px,100%);background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:26px;padding:34px 32px;box-shadow:var(--shadow);text-align:center}
-.authCard h1{margin:0;color:var(--blue-dark);font-size:32px;line-height:1.05}
-.authCard p{margin:10px 0 22px;color:var(--muted);font-size:13px;line-height:1.45}
-.authCard input{width:100%;border:1px solid var(--line);border-radius:14px;padding:13px 14px;text-align:center;font-weight:900;color:var(--blue-dark);letter-spacing:.08em;background:#fff;text-transform:uppercase}
-.authCard .btn{width:100%;margin-top:12px}
-.authError{min-height:18px;margin-top:10px;color:var(--red);font-size:12px;font-weight:900}
 #masterHub{display:none;min-height:100vh;align-items:center;justify-content:center;padding:28px}
 .masterShell{width:min(1160px,100%);background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:30px;padding:30px;box-shadow:0 24px 70px rgba(21,36,67,.16);position:relative;overflow:hidden}
 .masterShell:before{content:"";position:absolute;inset:auto -80px -130px auto;width:360px;height:360px;border-radius:999px;background:radial-gradient(circle,rgba(242,205,0,.24),rgba(242,205,0,0) 65%);pointer-events:none}
@@ -70,20 +61,11 @@ body.authLocked #masterHub,body.authLocked #filtersPage,body.authLocked .pageWra
 #improvementSheet{width:1123px;height:794px;border-radius:18px;page:dashPage}.improveInner{height:100%;padding:14px 15px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px}.miniFields{display:grid;grid-template-columns:1fr 1fr;gap:7px}.miniFields label{display:block;color:var(--muted);font-size:8.5px;font-weight:900;text-transform:uppercase;margin-bottom:3px}.miniFields input{width:100%;height:38px;border:1px solid var(--line);border-radius:10px;padding:5px 7px;background:#fff;font-size:14px;color:#061b4f}.mcSplit{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:0}.mcPeriod{border:1px solid var(--line);border-radius:16px;background:#fbfcff;padding:9px;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:7px;min-height:0;overflow:hidden}.mcPeriod.before{border-left:5px solid #9fb1d8}.mcPeriod.after{border-left:5px solid var(--blue)}.mcPeriodHead{display:grid;grid-template-columns:minmax(150px,1fr) 330px;align-items:start;gap:8px}.mcPeriodHead h3{margin:0;color:var(--blue-dark);font-size:16px;line-height:1}.mcPeriodHead p{margin:4px 0 0;color:var(--muted);font-size:9px;line-height:1.24;max-width:170px}.mcKpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.mcKpi{border:1px solid var(--line);border-radius:12px;background:#fff;padding:7px 8px;min-height:58px;overflow:hidden}.mcKpi span{display:block;color:var(--muted);font-size:7.8px;font-weight:900;text-transform:uppercase;line-height:1.08}.mcKpi b{display:block;color:var(--blue-dark);font-size:14.2px;line-height:1.05;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mcKpi small{display:block;color:var(--muted);font-size:8px;line-height:1.13;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mcKpi:nth-child(5){grid-column:1/-1;min-height:50px}.mcKpi:nth-child(5) b{font-size:15px}.deltaGood{color:var(--green)!important}.deltaBad{color:var(--red)!important}.mcCharts{display:grid;grid-template-rows:1fr 1fr;gap:8px;min-height:0}.compareCard{border:1px solid var(--line);border-radius:15px;background:#fff;padding:9px;display:flex;flex-direction:column;min-height:0}.compareCard h3{margin:0;color:var(--blue-dark);font-size:12.5px}.compareCard p{margin:3px 0 6px;color:var(--muted);font-size:8.9px;line-height:1.18}.compareChart{flex:1;min-height:0;border-radius:12px;background:#fbfcff;overflow:hidden}.compareChart svg{width:100%;height:100%;display:block}.compareSummary{display:grid;grid-template-columns:1fr 1fr;gap:9px}.summaryBox{border:1px solid var(--line);border-radius:12px;background:#fafcff;padding:8px 9px;font-size:10px;line-height:1.24}.summaryBox b{color:var(--blue-dark)}
 #emptyState{display:none;align-items:center;justify-content:center;text-align:center;font-weight:800;color:var(--muted);border:1px dashed var(--line);border-radius:12px;background:#fbfcff;height:100%}
 @page dashPage{size:A4 landscape;margin:8mm} @page analysisPage{size:A4 portrait;margin:8mm}
-@media print{body{background:#fff!important} #authPage,#filtersPage,.topbar{display:none!important} .pageWrap{padding:0!important;display:block!important} .sheet{box-shadow:none!important;border:none!important;border-radius:0!important} body.printDash #analysisWrap,body.printDash #managerWrap,body.printDash #improvementWrap,body.printDash #productDetailWrap{display:none!important} body.printManager #dashboardWrap,body.printManager #analysisWrap,body.printManager #improvementWrap,body.printManager #productDetailWrap{display:none!important} body.printAnalysis #dashboardWrap,body.printAnalysis #managerWrap,body.printAnalysis #improvementWrap,body.printAnalysis #productDetailWrap{display:none!important} body.printImprove #dashboardWrap,body.printImprove #managerWrap,body.printImprove #analysisWrap,body.printImprove #productDetailWrap{display:none!important} body.printDetail #dashboardWrap,body.printDetail #managerWrap,body.printDetail #analysisWrap,body.printDetail #improvementWrap{display:none!important} }
+@media print{body{background:#fff!important} #filtersPage,.topbar{display:none!important} .pageWrap{padding:0!important;display:block!important} .sheet{box-shadow:none!important;border:none!important;border-radius:0!important} body.printDash #analysisWrap,body.printDash #managerWrap,body.printDash #improvementWrap,body.printDash #productDetailWrap{display:none!important} body.printManager #dashboardWrap,body.printManager #analysisWrap,body.printManager #improvementWrap,body.printManager #productDetailWrap{display:none!important} body.printAnalysis #dashboardWrap,body.printAnalysis #managerWrap,body.printAnalysis #improvementWrap,body.printAnalysis #productDetailWrap{display:none!important} body.printImprove #dashboardWrap,body.printImprove #managerWrap,body.printImprove #analysisWrap,body.printImprove #productDetailWrap{display:none!important} body.printDetail #dashboardWrap,body.printDetail #managerWrap,body.printDetail #analysisWrap,body.printDetail #improvementWrap{display:none!important} }
 .drillHint{font-size:9px;fill:#627291;font-weight:800}.drillCursor{cursor:pointer}.detailSheet{width:1123px;height:794px;border-radius:18px;padding:15px}.detailInner{height:100%;display:grid;grid-template-rows:auto auto auto minmax(0,255px) minmax(0,1fr) auto;gap:10px}.detailControls{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:14px;border:1px solid var(--line);border-radius:14px;background:#fbfcff;padding:10px}.detailControls>div:first-child{display:flex;justify-content:center;align-items:center}.detailControls .field{width:min(100%,310px);justify-self:center}.detailControls input{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}.detailKpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:stretch}.detailKpi{border:1px solid var(--line);border-radius:14px;background:#fff;padding:9px 10px;min-height:72px}.detailKpi span{display:block;color:var(--muted);font-size:9.4px;font-weight:900;text-transform:uppercase;line-height:1.18}.detailKpi b{display:block;color:var(--blue-dark);font-size:18px;line-height:1.05;margin-top:6px}.detailKpi small{display:block;color:var(--muted);font-size:9.5px;line-height:1.18;margin-top:4px}.detailGrid{display:grid;grid-template-columns:1.08fr .92fr;gap:9px;min-height:0}.detailFull{min-height:0}.detailCard{border:1px solid var(--line);border-radius:15px;background:#fff;padding:9px;display:flex;flex-direction:column;min-height:0}.detailCard h3{margin:0;color:var(--blue-dark);font-size:14.2px}.detailCard p{margin:3px 0 6px;color:var(--muted);font-size:9.8px;line-height:1.18}.detailChart,.paretoChart{flex:1;min-height:0;border-radius:12px;background:#fbfcff;overflow:hidden}.detailChart svg,.paretoChart svg{width:100%;height:100%;display:block}.detailTableWrap{flex:1;overflow:hidden;border:1px solid #e4eaf5;border-radius:12px}.detailTableWrap table{font-size:10.5px}.detailTableWrap th,.detailTableWrap td{padding:5.7px 7px}.detailTableWrap th{font-size:9.4px}.detailFooter{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:10px}.detailFooter strong{color:var(--blue-dark)}
 </style>
 </head>
-<body class="authLocked">
-<section id="authPage">
-  <div class="authCard">
-    <h1>Bienvenido</h1>
-    <p>Ingresa tu código de acceso para continuar.</p>
-    <input id="dashboardAccessCode" type="password" autocomplete="off" placeholder="Código" />
-    <button class="btn primary" id="dashboardAccessBtn" type="button">Ingresar</button>
-    <div class="authError" id="dashboardAccessError"></div>
-  </div>
-</section>
+<body>
 <section id="masterHub">
   <div class="masterShell">
     <div class="masterHead">
@@ -543,8 +525,6 @@ const firebaseConfig = {
 };
 const COLLECTION_NAME = "wesco_id_activities";
 const PLS_RECORD_TYPE = "pls_order";
-const DASHBOARD_ACCESS_CODE = "MIA381";
-const DASHBOARD_ACCESS_KEY = "wesco_dashboard_access_ok_v1";
 const STORAGE_KEY = "wesco_dashboard_activities_cache_v1";
 const REFORM_COST_KEY = "wesco_reformulacion_costo_estimado_v1";
 let DATA = [];
@@ -1556,29 +1536,10 @@ function show(page){
   document.body.classList.add(page==='analysis'?'printAnalysis':(page==='manager'?'printManager':(page==='improve'?'printImprove':(page==='detail'?'printDetail':'printDash'))));
   if(page!=='filters') setTimeout(page==='detail'?renderProductDetail:renderDashboard,50);
 }
-function unlockDashboard(){
-  sessionStorage.setItem(DASHBOARD_ACCESS_KEY, "1");
-  document.body.classList.remove('authLocked');
-  $('authPage').style.display='none';
-  $('dashboardAccessError').textContent='';
-  showMasterHub();
-}
 function showMasterHub(){
-  document.body.classList.remove('authLocked');
-  $('authPage').style.display='none';
   $('masterHub').style.display='flex';
   $('filtersPage').style.display='none';
   ['dashboardWrap','managerWrap','productDetailWrap','improvementWrap','analysisWrap'].forEach(id=>$(id).style.display='none');
-}
-function validateDashboardAccess(){
-  const code = ($('dashboardAccessCode').value || '').trim().toUpperCase();
-  if(code !== DASHBOARD_ACCESS_CODE){
-    $('dashboardAccessError').textContent = 'Código incorrecto.';
-    $('dashboardAccessCode').value = '';
-    $('dashboardAccessCode').focus();
-    return;
-  }
-  unlockDashboard();
 }
 function handleDateChange(e){
   const start = $('startDate');
@@ -1631,13 +1592,10 @@ $('saveManagerPdf').onclick=()=>exportElement('managerSheet','dashboard_gerencia
 $('saveImprovePdf').onclick=()=>exportElement('improvementSheet','mejora_continua_wesco_v1.pdf','landscape');
 $('saveAnalysisPdf').onclick=()=>exportElement('analysisSheet','informe_gerencial_wesco_v3.pdf','portrait');
 $('saveDetailPdf').onclick=()=>exportElement('productDetailSheet',`detalle_${processFileSlug(currentDetailProcess)}_producto_wesco_v1.pdf`,'landscape');
-$('dashboardAccessBtn').onclick=validateDashboardAccess;
-$('dashboardAccessCode').addEventListener('keydown',e=>{ if(e.key==='Enter') validateDashboardAccess(); });
 $('openIdDashboards').onclick=()=>show('filters');
 $('openPlsRegistry').onclick=()=>{ location.href='pls.html'; };
 $('backMaster').onclick=showMasterHub;
-if(sessionStorage.getItem(DASHBOARD_ACCESS_KEY)==='1') unlockDashboard();
-else setTimeout(()=>$('dashboardAccessCode').focus(),80);
+showMasterHub();
 if(location.hash==='#dashboard') show('dash');
 if(location.hash==='#manager') show('manager');
 if(location.hash==='#improvement') show('improve');
